@@ -3473,12 +3473,15 @@ async function runRefresh() {
     // later from a dashboard that quietly stopped changing.
     const summary = trippedCircuits.map((c) => `${c.provider} (${c.signature})`).join(', ');
     console.warn(`Provider circuit opened: ${summary} — remaining tenants skipped, their jobs carried forward.`);
+    // A warning outage alone (FeedHealth.isWarningOutage) is pushed as a warning, not an alarm.
+    const onlyWarnings = trippedCircuits.every((c) => FeedHealth.isWarningOutage(c));
     await pushNtfy({
-      title: `Radar provider outage: ${summary}`,
+      title: `${onlyWarnings ? 'Radar warning, vendor outage' : 'Radar provider outage'}: ${summary}`,
       body: trippedCircuits
-        .map((c) => `• ${c.provider}: multiple unrelated tenants returned ${c.signature}; remaining tenants not queried`)
+        .map((c) => `• ${c.provider}: multiple unrelated tenants returned ${c.signature}; remaining tenants not queried`
+          + (FeedHealth.isWarningOutage(c) ? ' (warning only: the run is not degraded by it)' : ''))
         .join('\n'),
-      tags: 'rotating_light'
+      tags: onlyWarnings ? 'warning' : 'rotating_light'
     });
   }
 
@@ -3538,16 +3541,20 @@ async function runRefresh() {
 
 function criticalRefreshProblems(report, { maxErrored = 10 } = {}) {
   const problems = [];
+  // A warning outage (FeedHealth.isWarningOutage: iCIMS down for everyone)
+  // neither counts toward the errored employers nor degrades the run as a
+  // circuit; refreshWarnings reports it instead.
+  const split = FeedHealth.outageSplit(report);
   // Persistent individual outages alarm in deadman-check.js and the dashboard.
   // They must not prevent judging fresh jobs from the other healthy sources.
-  if (Number(report?.errored_employers || 0) >= maxErrored) {
-    problems.push(`${report.errored_employers} employers errored (>= ${maxErrored})`);
+  if (split.errored >= maxErrored) {
+    problems.push(`${split.errored} employers errored (>= ${maxErrored})`);
   }
   if (Array.isArray(report?.recall_anomalies) && report.recall_anomalies.length) {
     problems.push(`${report.recall_anomalies.length} zero-job recall anomaly(ies)`);
   }
-  if (Array.isArray(report?.provider_circuits) && report.provider_circuits.length) {
-    const providers = report.provider_circuits
+  if (split.critical.length) {
+    const providers = split.critical
       .map((entry) => entry?.provider || 'unknown provider')
       .join(', ');
     problems.push(`provider circuit(s) opened: ${providers}`);
@@ -3571,9 +3578,20 @@ function criticalRefreshProblems(report, { maxErrored = 10 } = {}) {
   return problems;
 }
 
+// What a run reports as a warning but does not fail on (see FeedHealth.isWarningOutage).
+function refreshWarnings(report) {
+  const split = FeedHealth.outageSplit(report);
+  return split.warnings.map((circuit) => {
+    const tenants = (report?.employers || []).filter((entry) => entry.ats_provider === circuit.provider && entry.error).length;
+    return `${circuit.provider} outage (${circuit.signature} from multiple tenants): ${tenants} tenant(s) not read, previous jobs carried forward`;
+  });
+}
+
 if (require.main === module) {
   runRefresh()
     .then((report) => {
+      // ::warning:: puts it on the run's Actions page without failing the run.
+      for (const warning of refreshWarnings(report)) console.log(`::warning::${warning}`);
       const problems = criticalRefreshProblems(report);
       if (problems.length) {
         console.error(`Refresh completed in a degraded state:\n- ${problems.join('\n- ')}`);
@@ -3691,5 +3709,6 @@ module.exports = {
   validateEmployer,
   ATS_FETCHERS,
   criticalRefreshProblems,
+  refreshWarnings,
   runRefresh
 };
