@@ -5067,6 +5067,166 @@ function testRefreshHealthGate() {
   }).some((problem) => problem.includes('statement timeout')));
 }
 
+async function testWorkdaySlowReading() {
+  const radar = require('../radar/scripts/refresh.js');
+  const {
+    workdayCluster, workdayJobPath, workdayKnownPostings, createWorkdayGate, workdayReadOrder,
+    workdayReadingReport, unreadFeedPrefixes, retryAfterMs, fetchWorkdayJobs, setWorkdayRunForTest
+  } = radar;
+
+  // The throttle is per cluster, so tenants on one cluster share a lane.
+  assert.strictEqual(workdayCluster('njit.wd108.myworkdayjobs.com'), 'wd108.myworkdayjobs.com');
+  assert.strictEqual(workdayCluster('wd5.myworkdaysite.com'), 'wd5.myworkdaysite.com');
+  const tenant = (token, host) => ({ ats_provider: 'workday', ats_token: token, ats_config: { host, tenant: token, site: 'External' } });
+  assert.strictEqual(hostLane(tenant('stjude', 'stjude.wd1.myworkdayjobs.com')), 'workday:wd1.myworkdayjobs.com');
+  assert.strictEqual(
+    hostLane(tenant('stjude', 'stjude.wd1.myworkdayjobs.com')),
+    hostLane(tenant('msk', 'msk.wd1.myworkdayjobs.com')),
+    'two tenants on wd1 must not be read at the same time'
+  );
+  assert.notStrictEqual(
+    hostLane(tenant('stjude', 'stjude.wd1.myworkdayjobs.com')),
+    hostLane(tenant('uchicago', 'uchicago.wd5.myworkdayjobs.com'))
+  );
+
+  // The list's externalPath and the stored url name the same posting.
+  assert.strictEqual(
+    workdayJobPath('https://cmu.wd115.myworkdayjobs.com/en-US/CMU/job/Pittsburgh-PA/Research-Assistant_2024403?src=x'),
+    workdayJobPath('/job/Pittsburgh-PA/Research-Assistant_2024403')
+  );
+  assert.strictEqual(workdayJobPath('https://example.edu/careers'), '');
+
+  assert.strictEqual(retryAfterMs('120'), 120000);
+  assert.strictEqual(retryAfterMs(''), 0);
+  assert.strictEqual(retryAfterMs('soon'), 0);
+
+  // Gate: spacing, cool-down after a 429, finished after too many, and time.
+  let now = 0;
+  const waits = [];
+  const gate = createWorkdayGate({
+    gapMs: 3000, cooldownMs: 600000, maxCooldowns: 2, deadline: 3600000,
+    clock: () => now, wait: async (ms) => { waits.push(ms); now += ms; }
+  });
+  await gate.acquire('wd1');
+  await gate.acquire('wd1');
+  assert.deepStrictEqual(waits, [3000], 'a second request on a cluster waits for the gap');
+  await gate.acquire('wd5');
+  assert.deepStrictEqual(waits, [3000], 'another cluster does not wait behind wd1');
+  gate.refused('wd1');
+  await gate.acquire('wd1');
+  assert.strictEqual(waits[waits.length - 1], 600000, 'a 429 pauses the cluster for the cool-down');
+  gate.refused('wd1', 900000);
+  await gate.acquire('wd1');
+  assert.strictEqual(waits[waits.length - 1], 900000, 'a longer Retry-After wins');
+  gate.refused('wd1');
+  await assert.rejects(() => gate.acquire('wd1'), (error) => error.workdayRest && error.skipped && /kept answering 429/.test(error.message));
+  now = 3600000;
+  await assert.rejects(() => gate.acquire('wd5'), (error) => error.workdayRest && /time/.test(error.message));
+  gate.finished('wd1', true);
+  gate.finished('wd5', false);
+  const summary = gate.summary();
+  assert.deepStrictEqual(summary.map((row) => [row.cluster, row.read, row.rested, row.refused, row.finished_early]),
+    [['wd1', 0, 1, 3, true], ['wd5', 1, 0, 0, false]]);
+
+  // A gated tenant read: the known posting keeps its description (no detail
+  // request), the new one is fetched, and a 429 on the way is waited out.
+  const employer = { id: 'example-u', name: 'Example U', ...tenant('exampleu', 'exampleu.wd1.myworkdayjobs.com') };
+  const previousJobs = [{
+    id: 'workday:exampleu:JR1', employer_id: 'example-u', source: 'workday', source_job_id: 'JR1',
+    title: 'Research Data Analyst', location: 'Chicago, IL', department: '',
+    url: 'https://exampleu.wd1.myworkdayjobs.com/External/job/Chicago/Research-Data-Analyst_JR1',
+    description_text: 'Analyze research data.', posted_or_updated_at: '2026-12-01T00:00:00.000Z'
+  }];
+  const response = (status, body) => ({
+    ok: status >= 200 && status < 300, status, statusText: status === 429 ? 'Too Many Requests' : 'OK',
+    headers: { get: () => null }, json: async () => body
+  });
+  const originalFetch = globalThis.fetch;
+  const requests = [];
+  let detailRefusals = 1;
+  globalThis.fetch = async (url, init = {}) => {
+    requests.push(`${init.method || 'GET'} ${url}`);
+    if (String(url).endsWith('/jobs')) {
+      return response(200, { total: 2, jobPostings: [
+        { title: 'Research Data Analyst', externalPath: '/job/Chicago/Research-Data-Analyst_JR1', bulletFields: ['JR1'] },
+        { title: 'Research Coordinator', externalPath: '/job/Chicago/Research-Coordinator_JR2', bulletFields: ['JR2'] }
+      ] });
+    }
+    if (detailRefusals > 0) {
+      detailRefusals -= 1;
+      return response(429, {});
+    }
+    return response(200, { jobPostingInfo: { title: 'Research Coordinator', jobReqId: 'JR2', jobDescription: '<p>Coordinate studies.</p>', externalUrl: 'https://exampleu.wd1.myworkdayjobs.com/External/job/Chicago/Research-Coordinator_JR2' } });
+  };
+  try {
+    const quietGate = createWorkdayGate({ gapMs: 0, cooldownMs: 0, maxCooldowns: 2, wait: async () => {} });
+    setWorkdayRunForTest({ gate: quietGate, known: workdayKnownPostings(previousJobs) });
+    const jobs = await fetchWorkdayJobs(employer);
+    assert.deepStrictEqual(jobs.map((job) => job.id).sort(), ['workday:exampleu:JR1', 'workday:exampleu:JR2']);
+    assert.strictEqual(jobs.find((job) => job.id === 'workday:exampleu:JR1').description_text, 'Analyze research data.');
+    assert(!requests.some((request) => request.includes('Research-Data-Analyst_JR1')), 'a known posting must not cost a detail request');
+    assert.strictEqual(requests.filter((request) => request.includes('Research-Coordinator_JR2')).length, 2, 'the refused detail is asked again after the pause');
+    assert.strictEqual(quietGate.summary()[0].refused, 1);
+
+    // A cluster that keeps refusing makes the tenant REST: skipped, no error,
+    // so its jobs are carried forward and nothing counts as a failure.
+    detailRefusals = 10;
+    const strictGate = createWorkdayGate({ gapMs: 0, cooldownMs: 0, maxCooldowns: 1, wait: async () => {} });
+    setWorkdayRunForTest({ gate: strictGate, known: new Map() });
+    const rested = await fetchEmployerJobs(employer);
+    assert.strictEqual(rested.skipped, true);
+    assert.strictEqual(rested.error, null);
+    assert.deepStrictEqual(rested.jobs, [], 'a part-read tenant must not report a partial list');
+  } finally {
+    setWorkdayRunForTest(null);
+    globalThis.fetch = originalFetch;
+  }
+
+  // One unread feed of a two-feed employer keeps its jobs; the read feed's
+  // vanished posting still closes.
+  const prefixes = unreadFeedPrefixes({ feeds: [
+    { ats_provider: 'workday', ats_token: 'rochester', ok: true, skipped: true },
+    { ats_provider: 'interfolio', ats_token: '123', ok: true, skipped: false }
+  ] });
+  assert.deepStrictEqual(prefixes, ['workday:rochester:']);
+  const lifecycle = applyJobLifecycle({
+    previousJobs: [
+      { id: 'workday:rochester:R1', employer_id: 'rochester', status: 'active' },
+      { id: 'interfolio:123:9', employer_id: 'rochester', status: 'active' }
+    ],
+    fetchedJobs: [],
+    employerOutcomes: new Map([['rochester', { attempted: true, ok: true, carryPrefixes: prefixes }]]),
+    now: '2026-12-19T00:00:00.000Z'
+  });
+  assert.strictEqual(lifecycle.find((job) => job.id === 'workday:rochester:R1').status, 'active');
+  assert.strictEqual(lifecycle.find((job) => job.id === 'interfolio:123:9').status, 'closed');
+
+  // Least recently read first; never read first of all; ties keep registry order.
+  const order = workdayReadOrder(
+    [{ id: 'a' }, { id: 'b' }, { id: 'c' }, { id: 'd' }],
+    { employers: [
+      { employer_id: 'a', feed_health: [{ ats_provider: 'workday', last_success_at: '2026-12-19T00:00:00Z' }] },
+      { employer_id: 'b', feed_health: [{ ats_provider: 'workday', last_success_at: '2026-11-15T00:00:00Z' }] },
+      { employer_id: 'd', feed_health: [{ ats_provider: 'workday', last_success_at: '2026-11-15T00:00:00Z' }] }
+    ] }
+  );
+  assert.deepStrictEqual(order.map((employer) => employer.id), ['c', 'b', 'd', 'a']);
+
+  // Resting tenants do not degrade a run; Workday reading nothing for days does.
+  const rows = [
+    { ats_provider: 'workday', skipped: false, error: null, feed_health: [{ ats_provider: 'workday', last_success_at: '2026-12-19T05:00:00.000Z' }] },
+    { ats_provider: 'workday', skipped: true, error: null, feed_health: [{ ats_provider: 'workday', last_success_at: '2026-11-15T00:00:00.000Z' }] }
+  ];
+  const reading = workdayReadingReport(rows, null);
+  assert.strictEqual(reading.read, 1);
+  assert.strictEqual(reading.rested, 1);
+  assert.strictEqual(reading.newest_success_at, '2026-12-19T05:00:00.000Z');
+  const healthy = { errored_employers: 0, recall_anomalies: [], provider_circuits: [], supabase_sync_status: 'ok' };
+  assert.deepStrictEqual(criticalRefreshProblems({ ...healthy, refreshed_at: '2026-12-19T06:00:00.000Z', workday_reading: reading }), []);
+  assert(criticalRefreshProblems({ ...healthy, refreshed_at: '2026-12-23T06:00:00.000Z', workday_reading: reading })
+    .some((problem) => /no Workday tenant read/.test(problem)));
+}
+
 async function testDigestRequiresSupabaseInProduction() {
   await assert.rejects(
     () => loadDigestJobs({
@@ -5236,6 +5396,7 @@ async function main() {
   testRegistryValidates();
   testDeadmanExitContract();
   testRefreshHealthGate();
+  await testWorkdaySlowReading();
   await testDigestRequiresSupabaseInProduction();
   await testAdpPagingContract();
 
