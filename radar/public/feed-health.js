@@ -62,5 +62,36 @@
     return Math.min(60000, Math.max(0, Number.isFinite(requested) ? requested : baseMs * 2 ** attempt));
   }
 
-  return { FAILURE_THRESHOLD, updateFeedHealth, failures, persistentFailures, forJob, retryDelay };
+  /* Vendor outages that WARN instead of degrading a run (owner's call,
+   * 2026-12-19: "make iCIMS outages a warning"). When one of these providers'
+   * circuit opens on a server error (HTTP 5xx) from several unrelated tenants,
+   * the vendor itself is down: from about 2026-12-17 every *.icims.com career
+   * site, iCIMS's own included, answered 504 to everyone. The refresh already
+   * carries those tenants' jobs forward; degrading the run only stopped the
+   * healthy sources from being judged. A 429 or a challenge page (non-json) on
+   * these providers still degrades the run, and other vendors are unchanged. */
+  const OUTAGE_WARNING_PROVIDERS = ['icims'];
+
+  function isWarningOutage(circuit) {
+    return OUTAGE_WARNING_PROVIDERS.includes(circuit && circuit.provider)
+      && /^http:5\d\d$/.test(String((circuit && circuit.signature) || ''));
+  }
+
+  // A report's open circuits and errored-employer count, split into what
+  // degrades a run and what is only a warning outage.
+  function outageSplit(report) {
+    const circuits = Array.isArray(report && report.provider_circuits) ? report.provider_circuits : [];
+    const warnings = circuits.filter(isWarningOutage);
+    const outageProviders = new Set(warnings.map((circuit) => circuit.provider));
+    const outageErrored = ((report && report.employers) || [])
+      .filter((entry) => entry.error && outageProviders.has(entry.ats_provider)).length;
+    return {
+      critical: circuits.filter((circuit) => !isWarningOutage(circuit)),
+      warnings,
+      outageErrored,
+      errored: Math.max(0, Number((report && report.errored_employers) || 0) - outageErrored)
+    };
+  }
+
+  return { FAILURE_THRESHOLD, updateFeedHealth, failures, persistentFailures, forJob, retryDelay, OUTAGE_WARNING_PROVIDERS, isWarningOutage, outageSplit };
 }));

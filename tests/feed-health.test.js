@@ -56,3 +56,34 @@ test('backoff accepts both Retry-After formats and permanent errors are not retr
   assert.equal(isRetryableFetchError({ status: 408 }), true);
   for (const status of [400, 401, 403, 404, 422]) assert.equal(isRetryableFetchError({ status }), false);
 });
+
+test('an iCIMS-wide 5xx outage warns but does not degrade the run', () => {
+  const { refreshWarnings } = require('../radar/scripts/refresh.js');
+  const icims = (id, error) => ({ employer_id: id, name: id, ats_provider: 'icims', error });
+  const employers = [
+    ...Array.from({ length: 7 }, (_, i) => icims(`i${i}`, 'iCIMS listing unreachable: search paging failed (HTTP 504 Gateway Time-out)')),
+    ...Array.from({ length: 15 }, (_, i) => icims(`c${i}`, 'icims circuit open (http:504 from multiple tenants) — not queried')),
+    { employer_id: 'w1', name: 'w1', ats_provider: 'workday', error: 'HTTP 404 Not Found' }
+  ];
+  const outage = {
+    errored_employers: 23, recall_anomalies: [], supabase_sync_status: 'ok', employers,
+    provider_circuits: [{ provider: 'icims', signature: 'http:504' }]
+  };
+  const split = health.outageSplit(outage);
+  assert.equal(split.outageErrored, 22);
+  assert.equal(split.errored, 1);
+  assert.deepEqual(split.critical, []);
+  assert.deepEqual(criticalRefreshProblems(outage), [], 'the iCIMS outage alone must not degrade the run');
+  assert.equal(refreshWarnings(outage).length, 1);
+  assert.match(refreshWarnings(outage)[0], /icims outage \(http:504.*22 tenant/);
+
+  // Still degrading: an iCIMS 429 or challenge page, another vendor's outage,
+  // and enough errors elsewhere.
+  for (const circuit of [{ provider: 'icims', signature: 'http:429' }, { provider: 'icims', signature: 'non-json' }, { provider: 'oracle', signature: 'http:504' }]) {
+    assert(criticalRefreshProblems({ ...outage, provider_circuits: [circuit] }).some((problem) => /circuit/.test(problem)),
+      `${circuit.provider} ${circuit.signature} must still degrade the run`);
+  }
+  const others = Array.from({ length: 10 }, (_, i) => ({ employer_id: `o${i}`, ats_provider: 'oracle', error: 'HTTP 500' }));
+  assert(criticalRefreshProblems({ ...outage, errored_employers: 33, employers: [...employers, ...others] })
+    .some((problem) => /11 employers errored/.test(problem)));
+});

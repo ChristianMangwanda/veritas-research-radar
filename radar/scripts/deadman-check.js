@@ -78,18 +78,24 @@ async function main() {
       problems.push(`last refresh was ${ageHours.toFixed(1)}h ago (> ${maxAgeHours}h) — the pipeline may be stuck`);
     }
   }
-  if (report.errored_employers >= maxErrored) {
-    problems.push(`${report.errored_employers} employer(s) errored on the last refresh (>= ${maxErrored})`);
+  // A warning outage (FeedHealth.isWarningOutage: iCIMS down for everyone) is
+  // logged below, not alerted, and its tenants do not count as errored.
+  const split = FeedHealth.outageSplit(report);
+  if (split.errored >= maxErrored) {
+    problems.push(`${split.errored} employer(s) errored on the last refresh (>= ${maxErrored})`);
   }
   if (Array.isArray(report.recall_anomalies) && report.recall_anomalies.length) {
     const names = report.recall_anomalies.map((a) => a.name).join(', ');
     problems.push(`${report.recall_anomalies.length} zero-job recall anomaly(ies): ${names}`);
   }
-  if (Array.isArray(report.provider_circuits) && report.provider_circuits.length) {
-    const providers = report.provider_circuits
+  if (split.critical.length) {
+    const providers = split.critical
       .map((entry) => entry?.provider || 'unknown provider')
       .join(', ');
-    problems.push(`${report.provider_circuits.length} provider circuit(s) opened: ${providers}`);
+    problems.push(`${split.critical.length} provider circuit(s) opened: ${providers}`);
+  }
+  for (const circuit of split.warnings) {
+    console.log(`Warning: ${circuit.provider} outage (${circuit.signature}); its tenants are carried forward.`);
   }
   if (report.supabase_sync_aborted) {
     problems.push(`Supabase sync aborted: ${report.supabase_sync_aborted}`);
