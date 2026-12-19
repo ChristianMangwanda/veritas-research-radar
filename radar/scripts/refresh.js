@@ -207,6 +207,36 @@ const WORKDAY_PAGE_LIMIT = 20;
 const WORKDAY_MAX_PAGES = 50;
 const WORKDAY_MAX_DETAIL_FETCHES = 400;
 const WORKDAY_DETAIL_DELAY_MS = 250;
+/* Slow Workday reading (2026-12-19). Workday's Cloudflare front lets a Node
+ * client make a short burst of requests on its busiest clusters (wd1, wd5, wd3,
+ * wd103, wd115), then answers 429 for about ten minutes. From 2026-11-15 every
+ * refresh read 3 to 8 of the 186 Workday tenants before the provider circuit
+ * opened, so most tenants were not read for over a month, and the run was marked
+ * failed every time. Workday is now read inside that allowance instead:
+ * - one tenant at a time per CLUSTER (hostLane), one request every
+ *   WORKDAY_REQUEST_GAP_MS on that cluster;
+ * - a 429 pauses that cluster for WORKDAY_COOLDOWN_MS (or Retry-After, if longer)
+ *   and the same request is tried again; after WORKDAY_MAX_COOLDOWNS pauses the
+ *   cluster is finished for the run;
+ * - Workday reading stops WORKDAY_BUDGET_MINUTES after it starts;
+ * - a tenant that was not read (cluster finished, time used up) RESTS: it is
+ *   reported as skipped, so its jobs are carried forward and the run is not
+ *   degraded by it;
+ * - the least recently read tenants go first, so every tenant gets its turn
+ *   over a few runs;
+ * - a posting already in the table keeps its description instead of a detail
+ *   request on every run, so a tenant costs its list pages plus its NEW postings.
+ * This never uses a faster or disguised client: the point is to stay inside
+ * what Workday allows. All four numbers can be tuned by env without a change. */
+const WORKDAY_REQUEST_GAP_MS = envNumber('WORKDAY_REQUEST_GAP_MS', 3000);
+const WORKDAY_COOLDOWN_MS = envNumber('WORKDAY_COOLDOWN_MS', 10 * 60 * 1000);
+const WORKDAY_MAX_COOLDOWNS = envNumber('WORKDAY_MAX_COOLDOWNS', 2);
+const WORKDAY_BUDGET_MINUTES = envNumber('WORKDAY_BUDGET_MINUTES', 45);
+// Lanes already keep each cluster to one tenant at a time; this only bounds how
+// many clusters are read at once (there are about ten).
+const WORKDAY_CLUSTER_CONCURRENCY = Math.max(1, envNumber('WORKDAY_CLUSTER_CONCURRENCY', 10));
+// No Workday tenant read for this long is a real outage, not a rest.
+const WORKDAY_STALE_ALARM_HOURS = 72;
 // Oracle Fusion HCM "CandidateExperience" REST feed (Stanford, Mayo, Northwestern…).
 // Same shape as Workday: a large flat requisition list, description behind a
 // per-job detail call — so title-prefilter before spending detail requests.
@@ -334,6 +364,15 @@ async function writeJson(filePath, value) {
 
 function sleep(ms) {
   return new Promise((resolve) => setTimeout(resolve, ms));
+}
+
+// A non-negative number from the environment, or the fallback when it is unset,
+// empty or not a number. (A function declaration, so the constants above can
+// use it.)
+function envNumber(name, fallback) {
+  const raw = process.env[name];
+  const value = Number(raw);
+  return raw !== undefined && raw !== '' && Number.isFinite(value) && value >= 0 ? value : fallback;
 }
 
 function hostOf(url) {
@@ -611,6 +650,50 @@ function dedupeCrossSource(jobs) {
   return jobs.filter((job) => sourceTier(job) === bestTier.get(keyOf(job)));
 }
 
+/* One feed of a multi-feed employer can rest or fail while another feed is read
+ * (University of Rochester: Workday staff board plus Interfolio faculty board).
+ * The employer then counts as read, so without these prefixes the unread feed's
+ * previous jobs were closed. They are carried forward instead. */
+function unreadFeedPrefixes(result) {
+  return (result?.feeds || [])
+    .filter((feed) => feed.skipped || !feed.ok)
+    .map((feed) => `${feed.ats_provider}:${feed.ats_token}:`);
+}
+
+// Least recently read Workday tenants first (never read counts as oldest);
+// registry order breaks ties, so the rotation is stable.
+function workdayReadOrder(workdayEmployers, previousReport) {
+  const lastRead = new Map();
+  for (const entry of previousReport?.employers || []) {
+    const feed = (entry.feed_health || []).find((health) => health.ats_provider === 'workday');
+    lastRead.set(entry.employer_id, Date.parse(feed?.last_success_at || '') || 0);
+  }
+  return workdayEmployers
+    .map((employer, index) => ({ employer, index, at: lastRead.get(employer.id) || 0 }))
+    .sort((a, b) => a.at - b.at || a.index - b.index)
+    .map((entry) => entry.employer);
+}
+
+function workdayReadingReport(employerReports, gate) {
+  const rows = employerReports.filter((entry) => entry.ats_provider === 'workday');
+  const lastReads = rows
+    .map((entry) => (entry.feed_health || []).find((health) => health.ats_provider === 'workday')?.last_success_at)
+    .filter(Boolean)
+    .sort();
+  return {
+    tenants: rows.length,
+    read: rows.filter((entry) => !entry.skipped && !entry.error).length,
+    rested: rows.filter((entry) => entry.skipped).length,
+    errored: rows.filter((entry) => entry.error).length,
+    request_gap_ms: WORKDAY_REQUEST_GAP_MS,
+    cooldown_ms: WORKDAY_COOLDOWN_MS,
+    budget_minutes: WORKDAY_BUDGET_MINUTES,
+    newest_success_at: lastReads.length ? lastReads[lastReads.length - 1] : null,
+    oldest_success_at: lastReads.length ? lastReads[0] : null,
+    clusters: gate ? gate.summary() : []
+  };
+}
+
 function applyJobLifecycle({ previousJobs, fetchedJobs, employerOutcomes, now, retentionDays = CLOSED_RETENTION_DAYS }) {
   const nowMs = Date.parse(now);
   const retentionMs = retentionDays * 24 * 60 * 60 * 1000;
@@ -626,7 +709,8 @@ function applyJobLifecycle({ previousJobs, fetchedJobs, employerOutcomes, now, r
     if (fetchedIds.has(previous.id)) continue;
     const outcome = employerOutcomes.get(previous.employer_id);
     if (!outcome) continue;
-    if (!outcome.attempted || !outcome.ok) {
+    const feedUnread = (outcome.carryPrefixes || []).some((prefix) => String(previous.id).startsWith(prefix));
+    if (!outcome.attempted || !outcome.ok || feedUnread) {
       if (previous.status === 'closed' && isExpired(previous.closed_at)) continue;
       jobs.push(previous);
       continue;
@@ -979,14 +1063,167 @@ function mapWorkdayJob(listItem, detailInfo, employer) {
   };
 }
 
+// Workday clusters are the shared hosts behind the per-tenant names:
+// njit.wd108.myworkdayjobs.com -> wd108.myworkdayjobs.com. The throttle is per
+// cluster, so pacing and lanes key on it.
+function workdayCluster(host) {
+  const parts = String(host || '').toLowerCase().split('.').filter(Boolean);
+  return parts.length > 3 ? parts.slice(-3).join('.') : parts.join('.');
+}
+
+// "/job/<location>/<title>_<req>" identifies a posting in both the list
+// (externalPath) and the stored url, whatever site prefix or locale the url has.
+function workdayJobPath(url) {
+  const text = String(url || '').split(/[?#]/)[0];
+  const at = text.toLowerCase().indexOf('/job/');
+  if (at === -1) return '';
+  let tail = text.slice(at);
+  try { tail = decodeURIComponent(tail); } catch { /* keep as is */ }
+  return tail.toLowerCase();
+}
+
+// Previous Workday postings with a description, by employer and posting path.
+function workdayKnownPostings(previousJobs) {
+  const known = new Map();
+  for (const job of previousJobs || []) {
+    if (job?.source !== 'workday' || !job.description_text) continue;
+    const jobPath = workdayJobPath(job.url);
+    if (jobPath) known.set(`${job.employer_id}|${jobPath}`, job);
+  }
+  return known;
+}
+
+// A posting still on the list keeps the details it was stored with.
+function reuseWorkdayJob(previous, employer) {
+  return {
+    id: previous.id,
+    employer_id: employer.id,
+    title: previous.title || 'Untitled role',
+    department: previous.department || '',
+    location: previous.location || 'Unspecified',
+    url: previous.url,
+    description_text: previous.description_text,
+    posted_or_updated_at: previous.posted_or_updated_at || null,
+    source: 'workday',
+    source_job_id: String(previous.source_job_id || String(previous.id).split(':').slice(2).join(':'))
+  };
+}
+
+function workdayRestError(message) {
+  return Object.assign(new Error(message), { skipped: true, workdayRest: true });
+}
+
+function retryAfterMs(raw, now = Date.now()) {
+  if (raw === undefined || raw === null || raw === '') return 0;
+  const seconds = Number(raw);
+  if (Number.isFinite(seconds)) return Math.max(0, seconds * 1000);
+  const at = Date.parse(raw);
+  return Number.isFinite(at) ? Math.max(0, at - now) : 0;
+}
+
+/**
+ * Per-cluster spacing and cool-down for one refresh run (see
+ * WORKDAY_REQUEST_GAP_MS). acquire() resolves when the cluster may take its
+ * next request, and throws a rest error once the cluster is finished for the
+ * run or the Workday time is used up.
+ */
+function createWorkdayGate({
+  gapMs = WORKDAY_REQUEST_GAP_MS,
+  cooldownMs = WORKDAY_COOLDOWN_MS,
+  maxCooldowns = WORKDAY_MAX_COOLDOWNS,
+  deadline = Infinity,
+  clock = () => Date.now(),
+  wait = sleep
+} = {}) {
+  const clusters = new Map();
+  const stateOf = (cluster) => {
+    if (!clusters.has(cluster)) {
+      clusters.set(cluster, { nextAt: 0, cooldowns: 0, closed: false, served: 0, refused: 0, read: 0, rested: 0 });
+    }
+    return clusters.get(cluster);
+  };
+  const timeUp = () => workdayRestError('workday reading time for this run used up; resting, previous jobs carried forward');
+  return {
+    async acquire(cluster) {
+      const state = stateOf(cluster);
+      for (;;) {
+        if (state.closed) {
+          throw workdayRestError(`workday ${cluster} kept answering 429 this run; resting, previous jobs carried forward`);
+        }
+        const now = clock();
+        if (now >= deadline) throw timeUp();
+        if (state.nextAt <= now) {
+          state.nextAt = now + gapMs;
+          return;
+        }
+        if (state.nextAt >= deadline) throw timeUp();
+        await wait(state.nextAt - now);
+      }
+    },
+    served(cluster) {
+      stateOf(cluster).served += 1;
+    },
+    refused(cluster, retryAfter = 0) {
+      const state = stateOf(cluster);
+      state.refused += 1;
+      state.cooldowns += 1;
+      if (state.cooldowns > maxCooldowns) {
+        state.closed = true;
+        return;
+      }
+      state.nextAt = Math.max(state.nextAt, clock() + Math.max(cooldownMs, retryAfter));
+    },
+    finished(cluster, rested) {
+      const state = stateOf(cluster);
+      if (rested) state.rested += 1;
+      else state.read += 1;
+    },
+    summary() {
+      return [...clusters.entries()]
+        .map(([cluster, s]) => ({ cluster, read: s.read, rested: s.rested, served: s.served, refused: s.refused, finished_early: s.closed }))
+        .sort((a, b) => a.cluster.localeCompare(b.cluster));
+    }
+  };
+}
+
+// Set by runRefresh while it reads Workday: { gate, known }. Without it (tests,
+// one-off callers) Workday is fetched the old way.
+let workdayRun = null;
+
+async function workdayRequest(cluster, url, options = {}) {
+  const run = workdayRun;
+  if (!run) return fetchJson(url, options);
+  let retried = false;
+  for (;;) {
+    await run.gate.acquire(cluster);
+    try {
+      const payload = await fetchJson(url, { ...options, retries: 0 });
+      run.gate.served(cluster);
+      return payload;
+    } catch (error) {
+      if (error.status === 429) {
+        run.gate.refused(cluster, retryAfterMs(error.retryAfter));
+        continue;
+      }
+      if (!retried && isRetryableFetchError(error)) {
+        retried = true;
+        continue;
+      }
+      throw error;
+    }
+  }
+}
+
 async function fetchWorkdayJobs(employer) {
   const { host, tenant, site } = employer.ats_config;
   const base = `https://${host}/wday/cxs/${encodeURIComponent(tenant)}/${encodeURIComponent(site)}`;
+  const cluster = workdayCluster(host);
+  const known = workdayRun?.known || null;
 
   const listings = [];
   let total = Infinity;
   for (let page = 0; page < WORKDAY_MAX_PAGES && page * WORKDAY_PAGE_LIMIT < total; page += 1) {
-    const payload = await fetchJson(`${base}/jobs`, {
+    const payload = await workdayRequest(cluster, `${base}/jobs`, {
       method: 'POST',
       body: {
         appliedFacets: {},
@@ -1015,13 +1252,22 @@ async function fetchWorkdayJobs(employer) {
 
   const jobs = [];
   for (const listItem of relevant) {
+    const previous = known && known.get(`${employer.id}|${workdayJobPath(listItem.externalPath)}`);
+    if (previous) {
+      jobs.push(reuseWorkdayJob(previous, employer));
+      continue;
+    }
     try {
-      const detail = await fetchJson(`${base}${listItem.externalPath}`);
+      const detail = await workdayRequest(cluster, `${base}${listItem.externalPath}`);
       jobs.push(mapWorkdayJob(listItem, detail?.jobPostingInfo, employer));
     } catch (error) {
+      // A rest must end the whole tenant read: carrying on would report a list
+      // missing the refused postings, and the lifecycle would close them.
+      if (error.workdayRest) throw error;
       console.warn(`Workday detail fetch failed for ${employer.id} ${listItem.externalPath}: ${error.message}`);
     }
-    await sleep(WORKDAY_DETAIL_DELAY_MS);
+    // The gate spaces gated requests; the old fixed pause stays for one-off callers.
+    if (!workdayRun) await sleep(WORKDAY_DETAIL_DELAY_MS);
   }
   jobs.prefiltered_count = excluded;
   jobs.prefilter_survived_count = filtered.length;
@@ -2728,6 +2974,11 @@ function hostLane(employer) {
    * server and lets four of them hammer it at once. Key it on the host it
    * really is. */
   if (feeds[0].ats_provider === 'adp') return `adp:${ADP_HOST}`;
+  /* Workday tenants have their own host names, but Workday throttles per
+   * cluster (wd1, wd5, ...), so a cluster is read one tenant at a time. */
+  if (feeds[0].ats_provider === 'workday' && employer.ats_config?.host) {
+    return `workday:${workdayCluster(employer.ats_config.host)}`;
+  }
   // The primary feed decides the lane; a secondary feed on a busy host is rare
   // enough that serializing on the primary is the right trade.
   return `${feeds[0].ats_provider}:${feeds[0].ats_token ?? ''}`;
@@ -2921,7 +3172,7 @@ async function runRefresh() {
   const pace = createProviderPacer();
   const breaker = createProviderBreaker();
   const completed = { count: 0 };
-  const outcomes = await runPooled(employers, async (employer) => {
+  const readEmployer = async (employer) => {
     // This provider is already known to be answering the same way for everyone.
     // Reporting it as an error (not "skipped") is what makes applyJobLifecycle
     // carry the employer's existing jobs forward instead of tombstoning them.
@@ -2956,20 +3207,48 @@ async function runRefresh() {
       console.log(`  ...${completed.count}/${employers.length} employers fetched`);
     }
     return { employer, result, enriched };
-  }, {
-    concurrency: REFRESH_CONCURRENCY,
-    perProvider: REFRESH_PROVIDER_CONCURRENCY,
-    laneOf: hostLane,
-    groupOf: providerLane
-  });
+  };
 
-  console.log(`Fetched ${employers.length} employers with concurrency ${REFRESH_CONCURRENCY} (per provider ${REFRESH_PROVIDER_CONCURRENCY})`);
+  // Workday is read in its own slow pass (see WORKDAY_REQUEST_GAP_MS), alongside
+  // the other providers so its pauses never hold their workers.
+  const isWorkday = (employer) => employer.ats_provider === 'workday';
+  const workdayEmployers = workdayReadOrder(employers.filter(isWorkday), previousReport);
+  const workdayGate = createWorkdayGate({ deadline: Date.now() + WORKDAY_BUDGET_MINUTES * 60 * 1000 });
+  workdayRun = { gate: workdayGate, known: workdayKnownPostings(previousJobs) };
+  let passes;
+  try {
+    // allSettled, not all: the gate must stay in place until BOTH passes have
+    // stopped, or a pass still running would fall back to ungated requests.
+    passes = await Promise.allSettled([
+      runPooled(employers.filter((employer) => !isWorkday(employer)), readEmployer, {
+        concurrency: REFRESH_CONCURRENCY,
+        perProvider: REFRESH_PROVIDER_CONCURRENCY,
+        laneOf: hostLane,
+        groupOf: providerLane
+      }),
+      runPooled(workdayEmployers, readEmployer, {
+        concurrency: WORKDAY_CLUSTER_CONCURRENCY,
+        perProvider: WORKDAY_CLUSTER_CONCURRENCY,
+        laneOf: hostLane,
+        groupOf: providerLane
+      })
+    ]);
+  } finally {
+    workdayRun = null;
+  }
+  const failedPass = passes.find((pass) => pass.status === 'rejected');
+  if (failedPass) throw failedPass.reason;
+  const outcomeOf = new Map(passes.flatMap((pass) => pass.value).map((outcome) => [outcome.employer, outcome]));
+  const outcomes = employers.map((employer) => outcomeOf.get(employer));
+
+  console.log(`Fetched ${employers.length} employers with concurrency ${REFRESH_CONCURRENCY} (per provider ${REFRESH_PROVIDER_CONCURRENCY}); `
+    + `Workday read slowly, ${WORKDAY_REQUEST_GAP_MS} ms between requests per cluster, for at most ${WORKDAY_BUDGET_MINUTES} min`);
 
   // Registry order, not completion order — refresh-report.json is committed,
   // so its row order must stay stable across runs.
   for (const { employer, result, enriched } of outcomes) {
     fetchedJobs.push(...enriched);
-    employerOutcomes.set(employer.id, { attempted: !result.skipped, ok: !result.error });
+    employerOutcomes.set(employer.id, { attempted: !result.skipped, ok: !result.error, carryPrefixes: unreadFeedPrefixes(result) });
     employerReports.push({
       employer_id: employer.id,
       name: employer.name,
@@ -3136,6 +3415,7 @@ async function runRefresh() {
     recall_anomalies: recallAnomalies,
     prefilter_anomalies: prefilterAnomalies,
     provider_circuits: breaker.tripped(),
+    workday_reading: workdayReadingReport(employerReports, workdayGate),
     sources: {
       greenhouse: 'https://developers.greenhouse.io/job-board.html',
       lever: 'https://github.com/lever/postings-api',
@@ -3278,6 +3558,16 @@ function criticalRefreshProblems(report, { maxErrored = 10 } = {}) {
   if (report?.supabase_sync_status === 'failed') {
     problems.push(`Supabase sync failed: ${report.supabase_sync_error || 'no reason recorded'}`);
   }
+  // Resting Workday tenants are expected; Workday reading nothing at all for
+  // days is not.
+  const reading = report?.workday_reading;
+  if (reading && reading.tenants > 0) {
+    const newest = Date.parse(reading.newest_success_at || '');
+    const at = Date.parse(report.refreshed_at || '') || Date.now();
+    if (!Number.isFinite(newest) || at - newest > WORKDAY_STALE_ALARM_HOURS * 60 * 60 * 1000) {
+      problems.push(`no Workday tenant read for more than ${WORKDAY_STALE_ALARM_HOURS} hours`);
+    }
+  }
   return problems;
 }
 
@@ -3362,6 +3652,16 @@ module.exports = {
   fetchAshbyJobs,
   fetchSmartRecruitersJobs,
   fetchWorkdayJobs,
+  workdayCluster,
+  workdayJobPath,
+  workdayKnownPostings,
+  reuseWorkdayJob,
+  createWorkdayGate,
+  workdayReadOrder,
+  workdayReadingReport,
+  unreadFeedPrefixes,
+  retryAfterMs,
+  setWorkdayRunForTest: (run) => { workdayRun = run; },
   fetchOracleJobs,
   mapOracleJob,
   fetchText,
