@@ -1,19 +1,19 @@
 {
-  "refreshed_at": "2026-12-25T23:11:35.019Z",
+  "refreshed_at": "2026-12-26T06:08:31.160Z",
   "employer_count": 547,
   "ats_enabled_employer_count": 527,
-  "job_count": 26679,
-  "active_job_count": 19689,
-  "closed_job_count": 6990,
-  "newly_closed_count": 19,
-  "errored_employers": 22,
+  "job_count": 26693,
+  "active_job_count": 19682,
+  "closed_job_count": 7011,
+  "newly_closed_count": 32,
+  "errored_employers": 21,
   "recall_anomalies": [],
   "prefilter_anomalies": [
     {
       "employer_id": "bank-street-college-of-education",
       "name": "Bank Street College of Education",
       "ats_provider": "oracle",
-      "prefiltered_count": 50,
+      "prefiltered_count": 51,
       "prefilter_survived_count": 1,
       "fetched_jobs": 0
     },
@@ -69,13 +69,13 @@
   "provider_circuits": [],
   "workday_reading": {
     "tenants": 186,
-    "read": 29,
-    "rested": 157,
+    "read": 30,
+    "rested": 156,
     "errored": 0,
     "request_gap_ms": 3000,
     "cooldown_ms": 600000,
     "budget_minutes": 45,
-    "newest_success_at": "2026-12-25T23:11:35.019Z",
+    "newest_success_at": "2026-12-26T06:08:31.160Z",
     "oldest_success_at": "2026-11-15T19:06:25.529Z",
     "clusters": [
       {
@@ -106,7 +106,7 @@
         "cluster": "wd115.myworkdayjobs.com",
         "read": 0,
         "rested": 0,
-        "served": 0,
+        "served": 11,
         "refused": 3,
         "finished_early": true
       },
@@ -138,7 +138,7 @@
         "cluster": "wd501.myworkdayjobs.com",
         "read": 0,
         "rested": 0,
-        "served": 11,
+        "served": 33,
         "refused": 3,
         "finished_early": true
       },
@@ -146,7 +146,7 @@
         "cluster": "wd503.myworkdayjobs.com",
         "read": 0,
         "rested": 0,
-        "served": 9,
+        "served": 13,
         "refused": 3,
         "finished_early": true
       },
@@ -232,7 +232,7 @@
           "error": null,
           "skipped": false,
           "consecutive_failures": 0,
-          "last_success_at": "2026-12-25T23:11:35.019Z",
+          "last_success_at": "2026-12-26T06:08:31.160Z",
           "first_failure_at": null,
           "persistent_failure": false
         }
@@ -256,7 +256,7 @@
           "error": null,
           "skipped": false,
           "consecutive_failures": 0,
-          "last_success_at": "2026-12-25T23:11:35.019Z",
+          "last_success_at": "2026-12-26T06:08:31.160Z",
           "first_failure_at": null,
           "persistent_failure": false
         }
@@ -304,7 +304,7 @@
           "error": null,
           "skipped": false,
           "consecutive_failures": 0,
-          "last_success_at": "2026-12-25T23:11:35.019Z",
+          "last_success_at": "2026-12-26T06:08:31.160Z",
           "first_failure_at": null,
           "persistent_failure": false
         }
@@ -328,7 +328,7 @@
           "error": null,
           "skipped": false,
           "consecutive_failures": 0,
-          "last_success_at": "2026-12-25T23:11:35.019Z",
+          "last_success_at": "2026-12-26T06:08:31.160Z",
           "first_failure_at": null,
           "persistent_failure": false
         }
@@ -389,7 +389,7 @@
           "error": null,
           "skipped": false,
           "consecutive_failures": 0,
-          "last_success_at": "2026-12-25T23:11:35.019Z",
+          "last_success_at": "2026-12-26T06:08:31.160Z",
           "first_failure_at": null,
           "persistent_failure": false
         }
@@ -426,7 +426,7 @@
           "error": null,
           "skipped": false,
           "consecutive_failures": 0,
-          "last_success_at": "2026-12-25T23:11:35.019Z",
+          "last_success_at": "2026-12-26T06:08:31.160Z",
           "first_failure_at": null,
           "persistent_failure": false
         }
@@ -489,7 +489,7 @@
           "error": null,
           "skipped": false,
           "consecutive_failures": 0,
-          "last_success_at": "2026-12-25T23:11:35.019Z",
+          "last_success_at": "2026-12-26T06:08:31.160Z",
           "first_failure_at": null,
           "persistent_failure": false
         }
@@ -537,7 +537,7 @@
           "error": null,
           "skipped": false,
           "consecutive_failures": 0,
-          "last_success_at": "2026-12-25T23:11:35.019Z",
+          "last_success_at": "2026-12-26T06:08:31.160Z",
           "first_failure_at": null,
           "persistent_failure": false
         }
@@ -561,7 +561,7 @@
           "error": null,
           "skipped": false,
           "consecutive_failures": 0,
-          "last_success_at": "2026-12-25T23:11:35.019Z",
+          "last_success_at": "2026-12-26T06:08:31.160Z",
           "first_failure_at": null,
           "persistent_failure": false
         }
@@ -651,7 +651,7 @@
           "error": null,
           "skipped": false,
           "consecutive_failures": 0,
-          "last_success_at": "2026-12-25T23:11:35.019Z",
+          "last_success_at": "2026-12-26T06:08:31.160Z",
           "first_failure_at": null,
           "persistent_failure": false
         },
@@ -661,7 +661,7 @@
           "error": null,
           "skipped": false,
           "consecutive_failures": 0,
-          "last_success_at": "2026-12-25T23:11:35.019Z",
+          "last_success_at": "2026-12-26T06:08:31.160Z",
           "first_failure_at": null,
           "persistent_failure": false
         }
@@ -685,7 +685,7 @@
           "error": null,
           "skipped": false,
           "consecutive_failures": 0,
-          "last_success_at": "2026-12-25T23:11:35.019Z",
+          "last_success_at": "2026-12-26T06:08:31.160Z",
           "first_failure_at": null,
           "persistent_failure": false
         }
@@ -709,7 +709,7 @@
           "error": null,
           "skipped": false,
           "consecutive_failures": 0,
-          "last_success_at": "2026-12-25T23:11:35.019Z",
+          "last_success_at": "2026-12-26T06:08:31.160Z",
           "first_failure_at": null,
           "persistent_failure": false
         }
@@ -733,7 +733,7 @@
           "error": null,
           "skipped": false,
           "consecutive_failures": 0,
-          "last_success_at": "2026-12-25T23:11:35.019Z",
+          "last_success_at": "2026-12-26T06:08:31.160Z",
           "first_failure_at": null,
           "persistent_failure": false
         }
@@ -757,7 +757,7 @@
           "error": null,
           "skipped": false,
           "consecutive_failures": 0,
-          "last_success_at": "2026-12-25T23:11:35.019Z",
+          "last_success_at": "2026-12-26T06:08:31.160Z",
           "first_failure_at": null,
           "persistent_failure": false
         }
@@ -781,7 +781,7 @@
           "error": null,
           "skipped": false,
           "consecutive_failures": 0,
-          "last_success_at": "2026-12-25T23:11:35.019Z",
+          "last_success_at": "2026-12-26T06:08:31.160Z",
           "first_failure_at": null,
           "persistent_failure": false
         }
@@ -805,7 +805,7 @@
           "error": null,
           "skipped": false,
           "consecutive_failures": 0,
-          "last_success_at": "2026-12-25T23:11:35.019Z",
+          "last_success_at": "2026-12-26T06:08:31.160Z",
           "first_failure_at": null,
           "persistent_failure": false
         }
@@ -829,7 +829,7 @@
           "error": null,
           "skipped": false,
           "consecutive_failures": 0,
-          "last_success_at": "2026-12-25T23:11:35.019Z",
+          "last_success_at": "2026-12-26T06:08:31.160Z",
           "first_failure_at": null,
           "persistent_failure": false
         }
@@ -853,7 +853,7 @@
           "error": null,
           "skipped": false,
           "consecutive_failures": 0,
-          "last_success_at": "2026-12-25T23:11:35.019Z",
+          "last_success_at": "2026-12-26T06:08:31.160Z",
           "first_failure_at": null,
           "persistent_failure": false
         }
@@ -877,7 +877,7 @@
           "error": null,
           "skipped": false,
           "consecutive_failures": 0,
-          "last_success_at": "2026-12-25T23:11:35.019Z",
+          "last_success_at": "2026-12-26T06:08:31.160Z",
           "first_failure_at": null,
           "persistent_failure": false
         }
@@ -927,7 +927,7 @@
           "error": null,
           "skipped": false,
           "consecutive_failures": 0,
-          "last_success_at": "2026-12-25T23:11:35.019Z",
+          "last_success_at": "2026-12-26T06:08:31.160Z",
           "first_failure_at": null,
           "persistent_failure": false
         }
@@ -939,7 +939,7 @@
       "ats_provider": "oracle",
       "ats_token": "mayo",
       "fetched_jobs": 242,
-      "prefiltered_count": 1227,
+      "prefiltered_count": 1226,
       "prefilter_survived_count": 242,
       "skipped": false,
       "error": null,
@@ -951,7 +951,7 @@
           "error": null,
           "skipped": false,
           "consecutive_failures": 0,
-          "last_success_at": "2026-12-25T23:11:35.019Z",
+          "last_success_at": "2026-12-26T06:08:31.160Z",
           "first_failure_at": null,
           "persistent_failure": false
         }
@@ -1004,7 +1004,7 @@
       "prefilter_survived_count": null,
       "skipped": false,
       "error": null,
-      "closed_jobs": 880,
+      "closed_jobs": 892,
       "feed_health": [
         {
           "ats_provider": "usajobs",
@@ -1012,7 +1012,7 @@
           "error": null,
           "skipped": false,
           "consecutive_failures": 0,
-          "last_success_at": "2026-12-25T23:11:35.019Z",
+          "last_success_at": "2026-12-26T06:08:31.160Z",
           "first_failure_at": null,
           "persistent_failure": false
         }
@@ -1208,7 +1208,7 @@
           "error": null,
           "skipped": false,
           "consecutive_failures": 0,
-          "last_success_at": "2026-12-25T23:11:35.019Z",
+          "last_success_at": "2026-12-26T06:08:31.160Z",
           "first_failure_at": null,
           "persistent_failure": false
         }
@@ -1284,7 +1284,7 @@
           "error": null,
           "skipped": false,
           "consecutive_failures": 0,
-          "last_success_at": "2026-12-25T23:11:35.019Z",
+          "last_success_at": "2026-12-26T06:08:31.160Z",
           "first_failure_at": null,
           "persistent_failure": false
         }
@@ -1428,7 +1428,7 @@
           "error": null,
           "skipped": false,
           "consecutive_failures": 0,
-          "last_success_at": "2026-12-25T23:11:35.019Z",
+          "last_success_at": "2026-12-26T06:08:31.160Z",
           "first_failure_at": null,
           "persistent_failure": false
         }
@@ -1500,7 +1500,7 @@
           "error": null,
           "skipped": false,
           "consecutive_failures": 0,
-          "last_success_at": "2026-12-25T23:11:35.019Z",
+          "last_success_at": "2026-12-26T06:08:31.160Z",
           "first_failure_at": null,
           "persistent_failure": false
         }
@@ -1655,12 +1655,12 @@
       "name": "Clemson University",
       "ats_provider": "workday",
       "ats_token": "clemson",
-      "fetched_jobs": 5,
+      "fetched_jobs": 4,
       "prefiltered_count": 61,
-      "prefilter_survived_count": 6,
+      "prefilter_survived_count": 5,
       "skipped": false,
       "error": null,
-      "closed_jobs": 4,
+      "closed_jobs": 5,
       "feed_health": [
         {
           "ats_provider": "workday",
@@ -1668,7 +1668,7 @@
           "error": null,
           "skipped": false,
           "consecutive_failures": 0,
-          "last_success_at": "2026-12-25T23:11:35.019Z",
+          "last_success_at": "2026-12-26T06:08:31.160Z",
           "first_failure_at": null,
           "persistent_failure": false
         }
@@ -1792,7 +1792,7 @@
           "error": null,
           "skipped": false,
           "consecutive_failures": 0,
-          "last_success_at": "2026-12-25T23:11:35.019Z",
+          "last_success_at": "2026-12-26T06:08:31.160Z",
           "first_failure_at": null,
           "persistent_failure": false
         }
@@ -1840,7 +1840,7 @@
           "error": null,
           "skipped": false,
           "consecutive_failures": 0,
-          "last_success_at": "2026-12-25T23:11:35.019Z",
+          "last_success_at": "2026-12-26T06:08:31.160Z",
           "first_failure_at": null,
           "persistent_failure": false
         }
@@ -2008,7 +2008,7 @@
           "error": null,
           "skipped": false,
           "consecutive_failures": 0,
-          "last_success_at": "2026-12-25T23:11:35.019Z",
+          "last_success_at": "2026-12-26T06:08:31.160Z",
           "first_failure_at": null,
           "persistent_failure": false
         }
@@ -2080,7 +2080,7 @@
           "error": null,
           "skipped": false,
           "consecutive_failures": 0,
-          "last_success_at": "2026-12-25T23:11:35.019Z",
+          "last_success_at": "2026-12-26T06:08:31.160Z",
           "first_failure_at": null,
           "persistent_failure": false
         }
@@ -2296,7 +2296,7 @@
           "error": null,
           "skipped": false,
           "consecutive_failures": 0,
-          "last_success_at": "2026-12-25T23:11:35.019Z",
+          "last_success_at": "2026-12-26T06:08:31.160Z",
           "first_failure_at": null,
           "persistent_failure": false
         }
@@ -2320,7 +2320,7 @@
           "error": null,
           "skipped": false,
           "consecutive_failures": 0,
-          "last_success_at": "2026-12-25T23:11:35.019Z",
+          "last_success_at": "2026-12-26T06:08:31.160Z",
           "first_failure_at": null,
           "persistent_failure": false
         }
@@ -2440,7 +2440,7 @@
           "error": null,
           "skipped": false,
           "consecutive_failures": 0,
-          "last_success_at": "2026-12-25T23:11:35.019Z",
+          "last_success_at": "2026-12-26T06:08:31.160Z",
           "first_failure_at": null,
           "persistent_failure": false
         }
@@ -2680,7 +2680,7 @@
           "error": null,
           "skipped": false,
           "consecutive_failures": 0,
-          "last_success_at": "2026-12-25T23:11:35.019Z",
+          "last_success_at": "2026-12-26T06:08:31.160Z",
           "first_failure_at": null,
           "persistent_failure": false
         }
@@ -2776,7 +2776,7 @@
           "error": null,
           "skipped": false,
           "consecutive_failures": 0,
-          "last_success_at": "2026-12-25T23:11:35.019Z",
+          "last_success_at": "2026-12-26T06:08:31.160Z",
           "first_failure_at": null,
           "persistent_failure": false
         }
@@ -3051,10 +3051,10 @@
       "name": "Regis University",
       "ats_provider": "workday",
       "ats_token": "regis",
-      "fetched_jobs": 13,
-      "prefiltered_count": 6,
-      "prefilter_survived_count": 13,
-      "skipped": false,
+      "fetched_jobs": 0,
+      "prefiltered_count": 0,
+      "prefilter_survived_count": null,
+      "skipped": true,
       "error": null,
       "closed_jobs": 6,
       "feed_health": [
@@ -3062,7 +3062,7 @@
           "ats_provider": "workday",
           "ats_token": "regis",
           "error": null,
-          "skipped": false,
+          "skipped": true,
           "consecutive_failures": 0,
           "last_success_at": "2026-12-25T23:11:35.019Z",
           "first_failure_at": null,
@@ -3136,7 +3136,7 @@
           "error": null,
           "skipped": false,
           "consecutive_failures": 0,
-          "last_success_at": "2026-12-25T23:11:35.019Z",
+          "last_success_at": "2026-12-26T06:08:31.160Z",
           "first_failure_at": null,
           "persistent_failure": false
         }
@@ -3184,7 +3184,7 @@
           "error": null,
           "skipped": false,
           "consecutive_failures": 0,
-          "last_success_at": "2026-12-25T23:11:35.019Z",
+          "last_success_at": "2026-12-26T06:08:31.160Z",
           "first_failure_at": null,
           "persistent_failure": false
         }
@@ -3232,7 +3232,7 @@
           "error": null,
           "skipped": false,
           "consecutive_failures": 0,
-          "last_success_at": "2026-12-25T23:11:35.019Z",
+          "last_success_at": "2026-12-26T06:08:31.160Z",
           "first_failure_at": null,
           "persistent_failure": false
         }
@@ -3328,7 +3328,7 @@
           "error": null,
           "skipped": false,
           "consecutive_failures": 0,
-          "last_success_at": "2026-12-25T23:11:35.019Z",
+          "last_success_at": "2026-12-26T06:08:31.160Z",
           "first_failure_at": null,
           "persistent_failure": false
         }
@@ -3411,10 +3411,10 @@
       "name": "Willamette University",
       "ats_provider": "workday",
       "ats_token": "willamette",
-      "fetched_jobs": 1,
-      "prefiltered_count": 7,
-      "prefilter_survived_count": 1,
-      "skipped": false,
+      "fetched_jobs": 0,
+      "prefiltered_count": 0,
+      "prefilter_survived_count": null,
+      "skipped": true,
       "error": null,
       "closed_jobs": 0,
       "feed_health": [
@@ -3422,7 +3422,7 @@
           "ats_provider": "workday",
           "ats_token": "willamette",
           "error": null,
-          "skipped": false,
+          "skipped": true,
           "consecutive_failures": 0,
           "last_success_at": "2026-12-25T23:11:35.019Z",
           "first_failure_at": null,
@@ -3616,7 +3616,7 @@
           "error": null,
           "skipped": false,
           "consecutive_failures": 0,
-          "last_success_at": "2026-12-25T23:11:35.019Z",
+          "last_success_at": "2026-12-26T06:08:31.160Z",
           "first_failure_at": null,
           "persistent_failure": false
         }
@@ -3832,7 +3832,7 @@
           "error": null,
           "skipped": false,
           "consecutive_failures": 0,
-          "last_success_at": "2026-12-25T23:11:35.019Z",
+          "last_success_at": "2026-12-26T06:08:31.160Z",
           "first_failure_at": null,
           "persistent_failure": false
         }
@@ -3922,7 +3922,7 @@
           "error": null,
           "skipped": false,
           "consecutive_failures": 0,
-          "last_success_at": "2026-12-25T23:11:35.019Z",
+          "last_success_at": "2026-12-26T06:08:31.160Z",
           "first_failure_at": null,
           "persistent_failure": false
         },
@@ -3932,7 +3932,7 @@
           "error": null,
           "skipped": false,
           "consecutive_failures": 0,
-          "last_success_at": "2026-12-25T23:11:35.019Z",
+          "last_success_at": "2026-12-26T06:08:31.160Z",
           "first_failure_at": null,
           "persistent_failure": false
         }
@@ -3943,12 +3943,12 @@
       "name": "University of North Carolina at Chapel Hill",
       "ats_provider": "peopleadmin",
       "ats_token": "unc",
-      "fetched_jobs": 458,
+      "fetched_jobs": 454,
       "prefiltered_count": 0,
       "prefilter_survived_count": null,
       "skipped": false,
       "error": null,
-      "closed_jobs": 503,
+      "closed_jobs": 507,
       "feed_health": [
         {
           "ats_provider": "peopleadmin",
@@ -3956,7 +3956,7 @@
           "error": null,
           "skipped": false,
           "consecutive_failures": 0,
-          "last_success_at": "2026-12-25T23:11:35.019Z",
+          "last_success_at": "2026-12-26T06:08:31.160Z",
           "first_failure_at": null,
           "persistent_failure": false
         }
@@ -3980,7 +3980,7 @@
           "error": null,
           "skipped": false,
           "consecutive_failures": 0,
-          "last_success_at": "2026-12-25T23:11:35.019Z",
+          "last_success_at": "2026-12-26T06:08:31.160Z",
           "first_failure_at": null,
           "persistent_failure": false
         }
@@ -4004,7 +4004,7 @@
           "error": null,
           "skipped": false,
           "consecutive_failures": 0,
-          "last_success_at": "2026-12-25T23:11:35.019Z",
+          "last_success_at": "2026-12-26T06:08:31.160Z",
           "first_failure_at": null,
           "persistent_failure": false
         }
@@ -4028,7 +4028,7 @@
           "error": null,
           "skipped": false,
           "consecutive_failures": 0,
-          "last_success_at": "2026-12-25T23:11:35.019Z",
+          "last_success_at": "2026-12-26T06:08:31.160Z",
           "first_failure_at": null,
           "persistent_failure": false
         }
@@ -4052,7 +4052,7 @@
           "error": null,
           "skipped": false,
           "consecutive_failures": 0,
-          "last_success_at": "2026-12-25T23:11:35.019Z",
+          "last_success_at": "2026-12-26T06:08:31.160Z",
           "first_failure_at": null,
           "persistent_failure": false
         }
@@ -4076,7 +4076,7 @@
           "error": null,
           "skipped": false,
           "consecutive_failures": 0,
-          "last_success_at": "2026-12-25T23:11:35.019Z",
+          "last_success_at": "2026-12-26T06:08:31.160Z",
           "first_failure_at": null,
           "persistent_failure": false
         }
@@ -4100,7 +4100,7 @@
           "error": null,
           "skipped": false,
           "consecutive_failures": 0,
-          "last_success_at": "2026-12-25T23:11:35.019Z",
+          "last_success_at": "2026-12-26T06:08:31.160Z",
           "first_failure_at": null,
           "persistent_failure": false
         }
@@ -4124,7 +4124,7 @@
           "error": null,
           "skipped": false,
           "consecutive_failures": 0,
-          "last_success_at": "2026-12-25T23:11:35.019Z",
+          "last_success_at": "2026-12-26T06:08:31.160Z",
           "first_failure_at": null,
           "persistent_failure": false
         }
@@ -4148,7 +4148,7 @@
           "error": null,
           "skipped": false,
           "consecutive_failures": 0,
-          "last_success_at": "2026-12-25T23:11:35.019Z",
+          "last_success_at": "2026-12-26T06:08:31.160Z",
           "first_failure_at": null,
           "persistent_failure": false
         }
@@ -4172,7 +4172,7 @@
           "error": null,
           "skipped": false,
           "consecutive_failures": 0,
-          "last_success_at": "2026-12-25T23:11:35.019Z",
+          "last_success_at": "2026-12-26T06:08:31.160Z",
           "first_failure_at": null,
           "persistent_failure": false
         }
@@ -4196,7 +4196,7 @@
           "error": null,
           "skipped": false,
           "consecutive_failures": 0,
-          "last_success_at": "2026-12-25T23:11:35.019Z",
+          "last_success_at": "2026-12-26T06:08:31.160Z",
           "first_failure_at": null,
           "persistent_failure": false
         }
@@ -4220,7 +4220,7 @@
           "error": null,
           "skipped": false,
           "consecutive_failures": 0,
-          "last_success_at": "2026-12-25T23:11:35.019Z",
+          "last_success_at": "2026-12-26T06:08:31.160Z",
           "first_failure_at": null,
           "persistent_failure": false
         }
@@ -4244,7 +4244,7 @@
           "error": null,
           "skipped": false,
           "consecutive_failures": 0,
-          "last_success_at": "2026-12-25T23:11:35.019Z",
+          "last_success_at": "2026-12-26T06:08:31.160Z",
           "first_failure_at": null,
           "persistent_failure": false
         }
@@ -4268,7 +4268,7 @@
           "error": null,
           "skipped": false,
           "consecutive_failures": 0,
-          "last_success_at": "2026-12-25T23:11:35.019Z",
+          "last_success_at": "2026-12-26T06:08:31.160Z",
           "first_failure_at": null,
           "persistent_failure": false
         }
@@ -4292,7 +4292,7 @@
           "error": null,
           "skipped": false,
           "consecutive_failures": 0,
-          "last_success_at": "2026-12-25T23:11:35.019Z",
+          "last_success_at": "2026-12-26T06:08:31.160Z",
           "first_failure_at": null,
           "persistent_failure": false
         }
@@ -4316,7 +4316,7 @@
           "error": null,
           "skipped": false,
           "consecutive_failures": 0,
-          "last_success_at": "2026-12-25T23:11:35.019Z",
+          "last_success_at": "2026-12-26T06:08:31.160Z",
           "first_failure_at": null,
           "persistent_failure": false
         }
@@ -4340,7 +4340,7 @@
           "error": null,
           "skipped": false,
           "consecutive_failures": 0,
-          "last_success_at": "2026-12-25T23:11:35.019Z",
+          "last_success_at": "2026-12-26T06:08:31.160Z",
           "first_failure_at": null,
           "persistent_failure": false
         }
@@ -4364,7 +4364,7 @@
           "error": null,
           "skipped": false,
           "consecutive_failures": 0,
-          "last_success_at": "2026-12-25T23:11:35.019Z",
+          "last_success_at": "2026-12-26T06:08:31.160Z",
           "first_failure_at": null,
           "persistent_failure": false
         }
@@ -4388,7 +4388,7 @@
           "error": null,
           "skipped": false,
           "consecutive_failures": 0,
-          "last_success_at": "2026-12-25T23:11:35.019Z",
+          "last_success_at": "2026-12-26T06:08:31.160Z",
           "first_failure_at": null,
           "persistent_failure": false
         }
@@ -4412,7 +4412,7 @@
           "error": null,
           "skipped": false,
           "consecutive_failures": 0,
-          "last_success_at": "2026-12-25T23:11:35.019Z",
+          "last_success_at": "2026-12-26T06:08:31.160Z",
           "first_failure_at": null,
           "persistent_failure": false
         }
@@ -4436,7 +4436,7 @@
           "error": null,
           "skipped": false,
           "consecutive_failures": 0,
-          "last_success_at": "2026-12-25T23:11:35.019Z",
+          "last_success_at": "2026-12-26T06:08:31.160Z",
           "first_failure_at": null,
           "persistent_failure": false
         }
@@ -4460,7 +4460,7 @@
           "error": null,
           "skipped": false,
           "consecutive_failures": 0,
-          "last_success_at": "2026-12-25T23:11:35.019Z",
+          "last_success_at": "2026-12-26T06:08:31.160Z",
           "first_failure_at": null,
           "persistent_failure": false
         }
@@ -4502,7 +4502,7 @@
           "error": null,
           "skipped": false,
           "consecutive_failures": 0,
-          "last_success_at": "2026-12-25T23:11:35.019Z",
+          "last_success_at": "2026-12-26T06:08:31.160Z",
           "first_failure_at": null,
           "persistent_failure": false
         },
@@ -4512,7 +4512,7 @@
           "error": null,
           "skipped": false,
           "consecutive_failures": 0,
-          "last_success_at": "2026-12-25T23:11:35.019Z",
+          "last_success_at": "2026-12-26T06:08:31.160Z",
           "first_failure_at": null,
           "persistent_failure": false
         }
@@ -4536,7 +4536,7 @@
           "error": null,
           "skipped": false,
           "consecutive_failures": 0,
-          "last_success_at": "2026-12-25T23:11:35.019Z",
+          "last_success_at": "2026-12-26T06:08:31.160Z",
           "first_failure_at": null,
           "persistent_failure": false
         }
@@ -4560,7 +4560,7 @@
           "error": null,
           "skipped": false,
           "consecutive_failures": 0,
-          "last_success_at": "2026-12-25T23:11:35.019Z",
+          "last_success_at": "2026-12-26T06:08:31.160Z",
           "first_failure_at": null,
           "persistent_failure": false
         }
@@ -4584,7 +4584,7 @@
           "error": null,
           "skipped": false,
           "consecutive_failures": 0,
-          "last_success_at": "2026-12-25T23:11:35.019Z",
+          "last_success_at": "2026-12-26T06:08:31.160Z",
           "first_failure_at": null,
           "persistent_failure": false
         }
@@ -4608,7 +4608,7 @@
           "error": null,
           "skipped": false,
           "consecutive_failures": 0,
-          "last_success_at": "2026-12-25T23:11:35.019Z",
+          "last_success_at": "2026-12-26T06:08:31.160Z",
           "first_failure_at": null,
           "persistent_failure": false
         }
@@ -4632,7 +4632,7 @@
           "error": null,
           "skipped": false,
           "consecutive_failures": 0,
-          "last_success_at": "2026-12-25T23:11:35.019Z",
+          "last_success_at": "2026-12-26T06:08:31.160Z",
           "first_failure_at": null,
           "persistent_failure": false
         }
@@ -4656,7 +4656,7 @@
           "error": null,
           "skipped": false,
           "consecutive_failures": 0,
-          "last_success_at": "2026-12-25T23:11:35.019Z",
+          "last_success_at": "2026-12-26T06:08:31.160Z",
           "first_failure_at": null,
           "persistent_failure": false
         }
@@ -4680,7 +4680,7 @@
           "error": null,
           "skipped": false,
           "consecutive_failures": 0,
-          "last_success_at": "2026-12-25T23:11:35.019Z",
+          "last_success_at": "2026-12-26T06:08:31.160Z",
           "first_failure_at": null,
           "persistent_failure": false
         }
@@ -4704,7 +4704,7 @@
           "error": null,
           "skipped": false,
           "consecutive_failures": 0,
-          "last_success_at": "2026-12-25T23:11:35.019Z",
+          "last_success_at": "2026-12-26T06:08:31.160Z",
           "first_failure_at": null,
           "persistent_failure": false
         }
@@ -4728,7 +4728,7 @@
           "error": null,
           "skipped": false,
           "consecutive_failures": 0,
-          "last_success_at": "2026-12-25T23:11:35.019Z",
+          "last_success_at": "2026-12-26T06:08:31.160Z",
           "first_failure_at": null,
           "persistent_failure": false
         }
@@ -4752,7 +4752,7 @@
           "error": null,
           "skipped": false,
           "consecutive_failures": 0,
-          "last_success_at": "2026-12-25T23:11:35.019Z",
+          "last_success_at": "2026-12-26T06:08:31.160Z",
           "first_failure_at": null,
           "persistent_failure": false
         }
@@ -4776,7 +4776,7 @@
           "error": null,
           "skipped": false,
           "consecutive_failures": 0,
-          "last_success_at": "2026-12-25T23:11:35.019Z",
+          "last_success_at": "2026-12-26T06:08:31.160Z",
           "first_failure_at": null,
           "persistent_failure": false
         }
@@ -4800,7 +4800,7 @@
           "error": null,
           "skipped": false,
           "consecutive_failures": 0,
-          "last_success_at": "2026-12-25T23:11:35.019Z",
+          "last_success_at": "2026-12-26T06:08:31.160Z",
           "first_failure_at": null,
           "persistent_failure": false
         }
@@ -4811,12 +4811,12 @@
       "name": "University of Kentucky",
       "ats_provider": "peopleadmin",
       "ats_token": "ukjobs.uky.edu",
-      "fetched_jobs": 913,
+      "fetched_jobs": 912,
       "prefiltered_count": 0,
       "prefilter_survived_count": null,
       "skipped": false,
       "error": null,
-      "closed_jobs": 1458,
+      "closed_jobs": 1459,
       "feed_health": [
         {
           "ats_provider": "peopleadmin",
@@ -4824,7 +4824,7 @@
           "error": null,
           "skipped": false,
           "consecutive_failures": 0,
-          "last_success_at": "2026-12-25T23:11:35.019Z",
+          "last_success_at": "2026-12-26T06:08:31.160Z",
           "first_failure_at": null,
           "persistent_failure": false
         }
@@ -4848,7 +4848,7 @@
           "error": null,
           "skipped": false,
           "consecutive_failures": 0,
-          "last_success_at": "2026-12-25T23:11:35.019Z",
+          "last_success_at": "2026-12-26T06:08:31.160Z",
           "first_failure_at": null,
           "persistent_failure": false
         }
@@ -4872,7 +4872,7 @@
           "error": null,
           "skipped": false,
           "consecutive_failures": 0,
-          "last_success_at": "2026-12-25T23:11:35.019Z",
+          "last_success_at": "2026-12-26T06:08:31.160Z",
           "first_failure_at": null,
           "persistent_failure": false
         }
@@ -4896,7 +4896,7 @@
           "error": null,
           "skipped": false,
           "consecutive_failures": 0,
-          "last_success_at": "2026-12-25T23:11:35.019Z",
+          "last_success_at": "2026-12-26T06:08:31.160Z",
           "first_failure_at": null,
           "persistent_failure": false
         }
@@ -4920,7 +4920,7 @@
           "error": null,
           "skipped": false,
           "consecutive_failures": 0,
-          "last_success_at": "2026-12-25T23:11:35.019Z",
+          "last_success_at": "2026-12-26T06:08:31.160Z",
           "first_failure_at": null,
           "persistent_failure": false
         }
@@ -4944,7 +4944,7 @@
           "error": null,
           "skipped": false,
           "consecutive_failures": 0,
-          "last_success_at": "2026-12-25T23:11:35.019Z",
+          "last_success_at": "2026-12-26T06:08:31.160Z",
           "first_failure_at": null,
           "persistent_failure": false
         }
@@ -4968,7 +4968,7 @@
           "error": null,
           "skipped": false,
           "consecutive_failures": 0,
-          "last_success_at": "2026-12-25T23:11:35.019Z",
+          "last_success_at": "2026-12-26T06:08:31.160Z",
           "first_failure_at": null,
           "persistent_failure": false
         }
@@ -4992,7 +4992,7 @@
           "error": null,
           "skipped": false,
           "consecutive_failures": 0,
-          "last_success_at": "2026-12-25T23:11:35.019Z",
+          "last_success_at": "2026-12-26T06:08:31.160Z",
           "first_failure_at": null,
           "persistent_failure": false
         }
@@ -5016,7 +5016,7 @@
           "error": null,
           "skipped": false,
           "consecutive_failures": 0,
-          "last_success_at": "2026-12-25T23:11:35.019Z",
+          "last_success_at": "2026-12-26T06:08:31.160Z",
           "first_failure_at": null,
           "persistent_failure": false
         }
@@ -5040,7 +5040,7 @@
           "error": null,
           "skipped": false,
           "consecutive_failures": 0,
-          "last_success_at": "2026-12-25T23:11:35.019Z",
+          "last_success_at": "2026-12-26T06:08:31.160Z",
           "first_failure_at": null,
           "persistent_failure": false
         }
@@ -5064,7 +5064,7 @@
           "error": null,
           "skipped": false,
           "consecutive_failures": 0,
-          "last_success_at": "2026-12-25T23:11:35.019Z",
+          "last_success_at": "2026-12-26T06:08:31.160Z",
           "first_failure_at": null,
           "persistent_failure": false
         }
@@ -5088,7 +5088,7 @@
           "error": null,
           "skipped": false,
           "consecutive_failures": 0,
-          "last_success_at": "2026-12-25T23:11:35.019Z",
+          "last_success_at": "2026-12-26T06:08:31.160Z",
           "first_failure_at": null,
           "persistent_failure": false
         }
@@ -5112,7 +5112,7 @@
           "error": null,
           "skipped": false,
           "consecutive_failures": 0,
-          "last_success_at": "2026-12-25T23:11:35.019Z",
+          "last_success_at": "2026-12-26T06:08:31.160Z",
           "first_failure_at": null,
           "persistent_failure": false
         }
@@ -5136,7 +5136,7 @@
           "error": null,
           "skipped": false,
           "consecutive_failures": 0,
-          "last_success_at": "2026-12-25T23:11:35.019Z",
+          "last_success_at": "2026-12-26T06:08:31.160Z",
           "first_failure_at": null,
           "persistent_failure": false
         }
@@ -5160,7 +5160,7 @@
           "error": null,
           "skipped": false,
           "consecutive_failures": 0,
-          "last_success_at": "2026-12-25T23:11:35.019Z",
+          "last_success_at": "2026-12-26T06:08:31.160Z",
           "first_failure_at": null,
           "persistent_failure": false
         }
@@ -5184,7 +5184,7 @@
           "error": null,
           "skipped": false,
           "consecutive_failures": 0,
-          "last_success_at": "2026-12-25T23:11:35.019Z",
+          "last_success_at": "2026-12-26T06:08:31.160Z",
           "first_failure_at": null,
           "persistent_failure": false
         }
@@ -5221,7 +5221,7 @@
           "error": null,
           "skipped": false,
           "consecutive_failures": 0,
-          "last_success_at": "2026-12-25T23:11:35.019Z",
+          "last_success_at": "2026-12-26T06:08:31.160Z",
           "first_failure_at": null,
           "persistent_failure": false
         }
@@ -5245,7 +5245,7 @@
           "error": null,
           "skipped": false,
           "consecutive_failures": 0,
-          "last_success_at": "2026-12-25T23:11:35.019Z",
+          "last_success_at": "2026-12-26T06:08:31.160Z",
           "first_failure_at": null,
           "persistent_failure": false
         }
@@ -5269,7 +5269,7 @@
           "error": null,
           "skipped": false,
           "consecutive_failures": 0,
-          "last_success_at": "2026-12-25T23:11:35.019Z",
+          "last_success_at": "2026-12-26T06:08:31.160Z",
           "first_failure_at": null,
           "persistent_failure": false
         }
@@ -5293,7 +5293,7 @@
           "error": null,
           "skipped": false,
           "consecutive_failures": 0,
-          "last_success_at": "2026-12-25T23:11:35.019Z",
+          "last_success_at": "2026-12-26T06:08:31.160Z",
           "first_failure_at": null,
           "persistent_failure": false
         }
@@ -5317,7 +5317,7 @@
           "error": null,
           "skipped": false,
           "consecutive_failures": 0,
-          "last_success_at": "2026-12-25T23:11:35.019Z",
+          "last_success_at": "2026-12-26T06:08:31.160Z",
           "first_failure_at": null,
           "persistent_failure": false
         }
@@ -5341,7 +5341,7 @@
           "error": null,
           "skipped": false,
           "consecutive_failures": 0,
-          "last_success_at": "2026-12-25T23:11:35.019Z",
+          "last_success_at": "2026-12-26T06:08:31.160Z",
           "first_failure_at": null,
           "persistent_failure": false
         }
@@ -5365,7 +5365,7 @@
           "error": null,
           "skipped": false,
           "consecutive_failures": 0,
-          "last_success_at": "2026-12-25T23:11:35.019Z",
+          "last_success_at": "2026-12-26T06:08:31.160Z",
           "first_failure_at": null,
           "persistent_failure": false
         }
@@ -5389,7 +5389,7 @@
           "error": null,
           "skipped": false,
           "consecutive_failures": 0,
-          "last_success_at": "2026-12-25T23:11:35.019Z",
+          "last_success_at": "2026-12-26T06:08:31.160Z",
           "first_failure_at": null,
           "persistent_failure": false
         }
@@ -5413,7 +5413,7 @@
           "error": null,
           "skipped": false,
           "consecutive_failures": 0,
-          "last_success_at": "2026-12-25T23:11:35.019Z",
+          "last_success_at": "2026-12-26T06:08:31.160Z",
           "first_failure_at": null,
           "persistent_failure": false
         }
@@ -5437,7 +5437,7 @@
           "error": null,
           "skipped": false,
           "consecutive_failures": 0,
-          "last_success_at": "2026-12-25T23:11:35.019Z",
+          "last_success_at": "2026-12-26T06:08:31.160Z",
           "first_failure_at": null,
           "persistent_failure": false
         }
@@ -5461,7 +5461,7 @@
           "error": null,
           "skipped": false,
           "consecutive_failures": 0,
-          "last_success_at": "2026-12-25T23:11:35.019Z",
+          "last_success_at": "2026-12-26T06:08:31.160Z",
           "first_failure_at": null,
           "persistent_failure": false
         }
@@ -5485,7 +5485,7 @@
           "error": null,
           "skipped": false,
           "consecutive_failures": 0,
-          "last_success_at": "2026-12-25T23:11:35.019Z",
+          "last_success_at": "2026-12-26T06:08:31.160Z",
           "first_failure_at": null,
           "persistent_failure": false
         }
@@ -5509,7 +5509,7 @@
           "error": null,
           "skipped": false,
           "consecutive_failures": 0,
-          "last_success_at": "2026-12-25T23:11:35.019Z",
+          "last_success_at": "2026-12-26T06:08:31.160Z",
           "first_failure_at": null,
           "persistent_failure": false
         }
@@ -5533,7 +5533,7 @@
           "error": null,
           "skipped": false,
           "consecutive_failures": 0,
-          "last_success_at": "2026-12-25T23:11:35.019Z",
+          "last_success_at": "2026-12-26T06:08:31.160Z",
           "first_failure_at": null,
           "persistent_failure": false
         }
@@ -5557,7 +5557,7 @@
           "error": null,
           "skipped": false,
           "consecutive_failures": 0,
-          "last_success_at": "2026-12-25T23:11:35.019Z",
+          "last_success_at": "2026-12-26T06:08:31.160Z",
           "first_failure_at": null,
           "persistent_failure": false
         }
@@ -5581,7 +5581,7 @@
           "error": null,
           "skipped": false,
           "consecutive_failures": 0,
-          "last_success_at": "2026-12-25T23:11:35.019Z",
+          "last_success_at": "2026-12-26T06:08:31.160Z",
           "first_failure_at": null,
           "persistent_failure": false
         }
@@ -5605,7 +5605,7 @@
           "error": null,
           "skipped": false,
           "consecutive_failures": 0,
-          "last_success_at": "2026-12-25T23:11:35.019Z",
+          "last_success_at": "2026-12-26T06:08:31.160Z",
           "first_failure_at": null,
           "persistent_failure": false
         }
@@ -5629,7 +5629,7 @@
           "error": null,
           "skipped": false,
           "consecutive_failures": 0,
-          "last_success_at": "2026-12-25T23:11:35.019Z",
+          "last_success_at": "2026-12-26T06:08:31.160Z",
           "first_failure_at": null,
           "persistent_failure": false
         }
@@ -5653,7 +5653,7 @@
           "error": null,
           "skipped": false,
           "consecutive_failures": 0,
-          "last_success_at": "2026-12-25T23:11:35.019Z",
+          "last_success_at": "2026-12-26T06:08:31.160Z",
           "first_failure_at": null,
           "persistent_failure": false
         }
@@ -5677,7 +5677,7 @@
           "error": null,
           "skipped": false,
           "consecutive_failures": 0,
-          "last_success_at": "2026-12-25T23:11:35.019Z",
+          "last_success_at": "2026-12-26T06:08:31.160Z",
           "first_failure_at": null,
           "persistent_failure": false
         }
@@ -5701,7 +5701,7 @@
           "error": null,
           "skipped": false,
           "consecutive_failures": 0,
-          "last_success_at": "2026-12-25T23:11:35.019Z",
+          "last_success_at": "2026-12-26T06:08:31.160Z",
           "first_failure_at": null,
           "persistent_failure": false
         }
@@ -5725,7 +5725,7 @@
           "error": null,
           "skipped": false,
           "consecutive_failures": 0,
-          "last_success_at": "2026-12-25T23:11:35.019Z",
+          "last_success_at": "2026-12-26T06:08:31.160Z",
           "first_failure_at": null,
           "persistent_failure": false
         }
@@ -5749,7 +5749,7 @@
           "error": null,
           "skipped": false,
           "consecutive_failures": 0,
-          "last_success_at": "2026-12-25T23:11:35.019Z",
+          "last_success_at": "2026-12-26T06:08:31.160Z",
           "first_failure_at": null,
           "persistent_failure": false
         }
@@ -5773,7 +5773,7 @@
           "error": null,
           "skipped": false,
           "consecutive_failures": 0,
-          "last_success_at": "2026-12-25T23:11:35.019Z",
+          "last_success_at": "2026-12-26T06:08:31.160Z",
           "first_failure_at": null,
           "persistent_failure": false
         }
@@ -5797,7 +5797,7 @@
           "error": null,
           "skipped": false,
           "consecutive_failures": 0,
-          "last_success_at": "2026-12-25T23:11:35.019Z",
+          "last_success_at": "2026-12-26T06:08:31.160Z",
           "first_failure_at": null,
           "persistent_failure": false
         }
@@ -5821,7 +5821,7 @@
           "error": null,
           "skipped": false,
           "consecutive_failures": 0,
-          "last_success_at": "2026-12-25T23:11:35.019Z",
+          "last_success_at": "2026-12-26T06:08:31.160Z",
           "first_failure_at": null,
           "persistent_failure": false
         }
@@ -5845,7 +5845,7 @@
           "error": null,
           "skipped": false,
           "consecutive_failures": 0,
-          "last_success_at": "2026-12-25T23:11:35.019Z",
+          "last_success_at": "2026-12-26T06:08:31.160Z",
           "first_failure_at": null,
           "persistent_failure": false
         }
@@ -6037,7 +6037,7 @@
           "error": null,
           "skipped": false,
           "consecutive_failures": 0,
-          "last_success_at": "2026-12-25T23:11:35.019Z",
+          "last_success_at": "2026-12-26T06:08:31.160Z",
           "first_failure_at": null,
           "persistent_failure": false
         }
@@ -6085,7 +6085,7 @@
           "error": null,
           "skipped": false,
           "consecutive_failures": 0,
-          "last_success_at": "2026-12-25T23:11:35.019Z",
+          "last_success_at": "2026-12-26T06:08:31.160Z",
           "first_failure_at": null,
           "persistent_failure": false
         }
@@ -6109,7 +6109,7 @@
           "error": null,
           "skipped": false,
           "consecutive_failures": 0,
-          "last_success_at": "2026-12-25T23:11:35.019Z",
+          "last_success_at": "2026-12-26T06:08:31.160Z",
           "first_failure_at": null,
           "persistent_failure": false
         }
@@ -6150,7 +6150,7 @@
           "ats_token": "faculty-emory",
           "error": "iCIMS listing unreachable for emory-university: search paging failed (fetch failed); sitemap also failed (fetch failed)",
           "skipped": false,
-          "consecutive_failures": 26,
+          "consecutive_failures": 27,
           "last_success_at": "2026-12-17T13:03:51.475Z",
           "first_failure_at": "2026-12-17T22:08:34.129Z",
           "persistent_failure": true
@@ -6160,7 +6160,7 @@
           "ats_token": "staff-emory",
           "error": "iCIMS listing unreachable for emory-university: search paging failed (fetch failed); sitemap also failed (fetch failed)",
           "skipped": false,
-          "consecutive_failures": 26,
+          "consecutive_failures": 27,
           "last_success_at": "2026-12-17T13:03:51.475Z",
           "first_failure_at": "2026-12-17T22:08:34.129Z",
           "persistent_failure": true
@@ -6202,7 +6202,7 @@
           "ats_token": "facultycareers-ohsu",
           "error": "iCIMS listing unreachable for oregon-health-science-university: search paging failed (fetch failed); sitemap also failed (fetch failed)",
           "skipped": false,
-          "consecutive_failures": 26,
+          "consecutive_failures": 27,
           "last_success_at": "2026-12-17T13:03:51.475Z",
           "first_failure_at": "2026-12-17T22:08:34.129Z",
           "persistent_failure": true
@@ -6212,7 +6212,7 @@
           "ats_token": "careersat-ohsu",
           "error": "iCIMS listing unreachable for oregon-health-science-university: search paging failed (fetch failed); sitemap also failed (fetch failed)",
           "skipped": false,
-          "consecutive_failures": 26,
+          "consecutive_failures": 27,
           "last_success_at": "2026-12-17T13:03:51.475Z",
           "first_failure_at": "2026-12-17T22:08:34.129Z",
           "persistent_failure": true
@@ -6262,7 +6262,7 @@
           "ats_token": "careerhub-clarkson",
           "error": "iCIMS listing unreachable for clarkson-university: search paging failed (fetch failed); sitemap also failed (fetch failed)",
           "skipped": false,
-          "consecutive_failures": 26,
+          "consecutive_failures": 27,
           "last_success_at": "2026-12-17T13:03:51.475Z",
           "first_failure_at": "2026-12-17T22:08:34.129Z",
           "persistent_failure": true
@@ -6286,7 +6286,7 @@
           "ats_token": "tcnycareers-touro",
           "error": "iCIMS listing unreachable for touro-university: search paging failed (fetch failed); sitemap also failed (fetch failed)",
           "skipped": false,
-          "consecutive_failures": 26,
+          "consecutive_failures": 27,
           "last_success_at": "2026-12-17T13:03:51.475Z",
           "first_failure_at": "2026-12-17T22:08:34.129Z",
           "persistent_failure": true
@@ -6310,7 +6310,7 @@
           "ats_token": "tuncareers-touro",
           "error": "iCIMS listing unreachable for touro-university-nevada: search paging failed (fetch failed); sitemap also failed (fetch failed)",
           "skipped": false,
-          "consecutive_failures": 26,
+          "consecutive_failures": 27,
           "last_success_at": "2026-12-17T13:03:51.475Z",
           "first_failure_at": "2026-12-17T22:08:34.129Z",
           "persistent_failure": true
@@ -6322,22 +6322,22 @@
       "name": "Norfolk State University",
       "ats_provider": "workday",
       "ats_token": "nsu",
-      "fetched_jobs": 0,
-      "prefiltered_count": 0,
-      "prefilter_survived_count": null,
-      "skipped": true,
+      "fetched_jobs": 7,
+      "prefiltered_count": 37,
+      "prefilter_survived_count": 19,
+      "skipped": false,
       "error": null,
-      "closed_jobs": 0,
+      "closed_jobs": 1,
       "feed_health": [
         {
           "ats_provider": "workday",
           "ats_token": "nsu",
           "error": null,
-          "skipped": true,
-          "consecutive_failures": 63,
-          "last_success_at": "2026-11-15T19:06:25.529Z",
-          "first_failure_at": "2026-11-16T06:28:33.422Z",
-          "persistent_failure": true
+          "skipped": false,
+          "consecutive_failures": 0,
+          "last_success_at": "2026-12-26T06:08:31.160Z",
+          "first_failure_at": null,
+          "persistent_failure": false
         }
       ]
     },
@@ -6359,7 +6359,7 @@
           "error": null,
           "skipped": false,
           "consecutive_failures": 0,
-          "last_success_at": "2026-12-25T23:11:35.019Z",
+          "last_success_at": "2026-12-26T06:08:31.160Z",
           "first_failure_at": null,
           "persistent_failure": false
         }
@@ -6383,7 +6383,7 @@
           "error": null,
           "skipped": false,
           "consecutive_failures": 0,
-          "last_success_at": "2026-12-25T23:11:35.019Z",
+          "last_success_at": "2026-12-26T06:08:31.160Z",
           "first_failure_at": null,
           "persistent_failure": false
         }
@@ -6407,7 +6407,7 @@
           "error": null,
           "skipped": false,
           "consecutive_failures": 0,
-          "last_success_at": "2026-12-25T23:11:35.019Z",
+          "last_success_at": "2026-12-26T06:08:31.160Z",
           "first_failure_at": null,
           "persistent_failure": false
         }
@@ -6431,7 +6431,7 @@
           "error": null,
           "skipped": false,
           "consecutive_failures": 0,
-          "last_success_at": "2026-12-25T23:11:35.019Z",
+          "last_success_at": "2026-12-26T06:08:31.160Z",
           "first_failure_at": null,
           "persistent_failure": false
         }
@@ -6455,7 +6455,7 @@
           "error": null,
           "skipped": false,
           "consecutive_failures": 0,
-          "last_success_at": "2026-12-25T23:11:35.019Z",
+          "last_success_at": "2026-12-26T06:08:31.160Z",
           "first_failure_at": null,
           "persistent_failure": false
         }
@@ -6479,7 +6479,7 @@
           "error": null,
           "skipped": false,
           "consecutive_failures": 0,
-          "last_success_at": "2026-12-25T23:11:35.019Z",
+          "last_success_at": "2026-12-26T06:08:31.160Z",
           "first_failure_at": null,
           "persistent_failure": false
         }
@@ -6503,7 +6503,7 @@
           "error": null,
           "skipped": false,
           "consecutive_failures": 0,
-          "last_success_at": "2026-12-25T23:11:35.019Z",
+          "last_success_at": "2026-12-26T06:08:31.160Z",
           "first_failure_at": null,
           "persistent_failure": false
         }
@@ -6527,7 +6527,7 @@
           "error": null,
           "skipped": false,
           "consecutive_failures": 0,
-          "last_success_at": "2026-12-25T23:11:35.019Z",
+          "last_success_at": "2026-12-26T06:08:31.160Z",
           "first_failure_at": null,
           "persistent_failure": false
         }
@@ -6551,7 +6551,7 @@
           "error": null,
           "skipped": false,
           "consecutive_failures": 0,
-          "last_success_at": "2026-12-25T23:11:35.019Z",
+          "last_success_at": "2026-12-26T06:08:31.160Z",
           "first_failure_at": null,
           "persistent_failure": false
         }
@@ -6575,7 +6575,7 @@
           "error": null,
           "skipped": false,
           "consecutive_failures": 0,
-          "last_success_at": "2026-12-25T23:11:35.019Z",
+          "last_success_at": "2026-12-26T06:08:31.160Z",
           "first_failure_at": null,
           "persistent_failure": false
         }
@@ -6599,7 +6599,7 @@
           "error": null,
           "skipped": false,
           "consecutive_failures": 0,
-          "last_success_at": "2026-12-25T23:11:35.019Z",
+          "last_success_at": "2026-12-26T06:08:31.160Z",
           "first_failure_at": null,
           "persistent_failure": false
         }
@@ -6623,7 +6623,7 @@
           "error": null,
           "skipped": false,
           "consecutive_failures": 0,
-          "last_success_at": "2026-12-25T23:11:35.019Z",
+          "last_success_at": "2026-12-26T06:08:31.160Z",
           "first_failure_at": null,
           "persistent_failure": false
         }
@@ -6634,12 +6634,12 @@
       "name": "Icahn School of Medicine at Mount Sinai",
       "ats_provider": "oracle",
       "ats_token": "icahn-school-of-medicine-at-mount-sinai",
-      "fetched_jobs": 154,
-      "prefiltered_count": 1233,
-      "prefilter_survived_count": 266,
+      "fetched_jobs": 153,
+      "prefiltered_count": 1237,
+      "prefilter_survived_count": 262,
       "skipped": false,
       "error": null,
-      "closed_jobs": 55,
+      "closed_jobs": 56,
       "feed_health": [
         {
           "ats_provider": "oracle",
@@ -6647,7 +6647,7 @@
           "error": null,
           "skipped": false,
           "consecutive_failures": 0,
-          "last_success_at": "2026-12-25T23:11:35.019Z",
+          "last_success_at": "2026-12-26T06:08:31.160Z",
           "first_failure_at": null,
           "persistent_failure": false
         }
@@ -6671,7 +6671,7 @@
           "error": null,
           "skipped": false,
           "consecutive_failures": 0,
-          "last_success_at": "2026-12-25T23:11:35.019Z",
+          "last_success_at": "2026-12-26T06:08:31.160Z",
           "first_failure_at": null,
           "persistent_failure": false
         }
@@ -6695,7 +6695,7 @@
           "error": null,
           "skipped": false,
           "consecutive_failures": 0,
-          "last_success_at": "2026-12-25T23:11:35.019Z",
+          "last_success_at": "2026-12-26T06:08:31.160Z",
           "first_failure_at": null,
           "persistent_failure": false
         }
@@ -6719,7 +6719,7 @@
           "error": null,
           "skipped": false,
           "consecutive_failures": 0,
-          "last_success_at": "2026-12-25T23:11:35.019Z",
+          "last_success_at": "2026-12-26T06:08:31.160Z",
           "first_failure_at": null,
           "persistent_failure": false
         }
@@ -6743,7 +6743,7 @@
           "error": null,
           "skipped": false,
           "consecutive_failures": 0,
-          "last_success_at": "2026-12-25T23:11:35.019Z",
+          "last_success_at": "2026-12-26T06:08:31.160Z",
           "first_failure_at": null,
           "persistent_failure": false
         }
@@ -6767,7 +6767,7 @@
           "error": null,
           "skipped": false,
           "consecutive_failures": 0,
-          "last_success_at": "2026-12-25T23:11:35.019Z",
+          "last_success_at": "2026-12-26T06:08:31.160Z",
           "first_failure_at": null,
           "persistent_failure": false
         }
@@ -6791,7 +6791,7 @@
           "error": null,
           "skipped": false,
           "consecutive_failures": 0,
-          "last_success_at": "2026-12-25T23:11:35.019Z",
+          "last_success_at": "2026-12-26T06:08:31.160Z",
           "first_failure_at": null,
           "persistent_failure": false
         }
@@ -6815,7 +6815,7 @@
           "error": null,
           "skipped": false,
           "consecutive_failures": 0,
-          "last_success_at": "2026-12-25T23:11:35.019Z",
+          "last_success_at": "2026-12-26T06:08:31.160Z",
           "first_failure_at": null,
           "persistent_failure": false
         }
@@ -6839,7 +6839,7 @@
           "error": null,
           "skipped": false,
           "consecutive_failures": 0,
-          "last_success_at": "2026-12-25T23:11:35.019Z",
+          "last_success_at": "2026-12-26T06:08:31.160Z",
           "first_failure_at": null,
           "persistent_failure": false
         }
@@ -6863,7 +6863,7 @@
           "error": null,
           "skipped": false,
           "consecutive_failures": 0,
-          "last_success_at": "2026-12-25T23:11:35.019Z",
+          "last_success_at": "2026-12-26T06:08:31.160Z",
           "first_failure_at": null,
           "persistent_failure": false
         }
@@ -6887,7 +6887,7 @@
           "error": null,
           "skipped": false,
           "consecutive_failures": 0,
-          "last_success_at": "2026-12-25T23:11:35.019Z",
+          "last_success_at": "2026-12-26T06:08:31.160Z",
           "first_failure_at": null,
           "persistent_failure": false
         }
@@ -6911,7 +6911,7 @@
           "error": null,
           "skipped": false,
           "consecutive_failures": 0,
-          "last_success_at": "2026-12-25T23:11:35.019Z",
+          "last_success_at": "2026-12-26T06:08:31.160Z",
           "first_failure_at": null,
           "persistent_failure": false
         }
@@ -6935,7 +6935,7 @@
           "error": null,
           "skipped": false,
           "consecutive_failures": 0,
-          "last_success_at": "2026-12-25T23:11:35.019Z",
+          "last_success_at": "2026-12-26T06:08:31.160Z",
           "first_failure_at": null,
           "persistent_failure": false
         }
@@ -6959,7 +6959,7 @@
           "error": null,
           "skipped": false,
           "consecutive_failures": 0,
-          "last_success_at": "2026-12-25T23:11:35.019Z",
+          "last_success_at": "2026-12-26T06:08:31.160Z",
           "first_failure_at": null,
           "persistent_failure": false
         }
@@ -6971,7 +6971,7 @@
       "ats_provider": "oracle",
       "ats_token": "bank-street-college-of-education",
       "fetched_jobs": 0,
-      "prefiltered_count": 50,
+      "prefiltered_count": 51,
       "prefilter_survived_count": 1,
       "skipped": false,
       "error": null,
@@ -6983,7 +6983,7 @@
           "error": null,
           "skipped": false,
           "consecutive_failures": 0,
-          "last_success_at": "2026-12-25T23:11:35.019Z",
+          "last_success_at": "2026-12-26T06:08:31.160Z",
           "first_failure_at": null,
           "persistent_failure": false
         }
@@ -7007,7 +7007,7 @@
           "error": null,
           "skipped": false,
           "consecutive_failures": 0,
-          "last_success_at": "2026-12-25T23:11:35.019Z",
+          "last_success_at": "2026-12-26T06:08:31.160Z",
           "first_failure_at": null,
           "persistent_failure": false
         }
@@ -7031,7 +7031,7 @@
           "error": null,
           "skipped": false,
           "consecutive_failures": 0,
-          "last_success_at": "2026-12-25T23:11:35.019Z",
+          "last_success_at": "2026-12-26T06:08:31.160Z",
           "first_failure_at": null,
           "persistent_failure": false
         }
@@ -7055,7 +7055,7 @@
           "error": null,
           "skipped": false,
           "consecutive_failures": 0,
-          "last_success_at": "2026-12-25T23:11:35.019Z",
+          "last_success_at": "2026-12-26T06:08:31.160Z",
           "first_failure_at": null,
           "persistent_failure": false
         }
@@ -7079,7 +7079,7 @@
           "error": null,
           "skipped": false,
           "consecutive_failures": 0,
-          "last_success_at": "2026-12-25T23:11:35.019Z",
+          "last_success_at": "2026-12-26T06:08:31.160Z",
           "first_failure_at": null,
           "persistent_failure": false
         }
@@ -7159,7 +7159,7 @@
           "ats_token": "careers-sdsurf",
           "error": "iCIMS listing unreachable for san-diego-state-university: search paging failed (fetch failed); sitemap also failed (fetch failed)",
           "skipped": false,
-          "consecutive_failures": 26,
+          "consecutive_failures": 27,
           "last_success_at": "2026-12-17T13:03:51.475Z",
           "first_failure_at": "2026-12-17T22:08:34.129Z",
           "persistent_failure": true
@@ -7170,7 +7170,7 @@
           "error": null,
           "skipped": false,
           "consecutive_failures": 0,
-          "last_success_at": "2026-12-25T23:11:35.019Z",
+          "last_success_at": "2026-12-26T06:08:31.160Z",
           "first_failure_at": null,
           "persistent_failure": false
         }
@@ -7193,7 +7193,7 @@
           "ats_token": "careers-evms",
           "error": "iCIMS listing unreachable for eastern-virginia-medical-school: search paging failed (fetch failed); sitemap also failed (fetch failed)",
           "skipped": false,
-          "consecutive_failures": 26,
+          "consecutive_failures": 27,
           "last_success_at": "2026-12-17T13:03:51.475Z",
           "first_failure_at": "2026-12-17T22:08:34.129Z",
           "persistent_failure": true
@@ -7217,7 +7217,7 @@
           "ats_token": "careers-nyit",
           "error": "iCIMS listing unreachable for new-york-institute-of-technology: search paging failed (fetch failed); sitemap also failed (fetch failed)",
           "skipped": false,
-          "consecutive_failures": 26,
+          "consecutive_failures": 27,
           "last_success_at": "2026-12-17T13:03:51.475Z",
           "first_failure_at": "2026-12-17T22:08:34.129Z",
           "persistent_failure": true
@@ -7241,7 +7241,7 @@
           "ats_token": "careers-hackensackmeridianhealth",
           "error": "iCIMS listing unreachable for hackensack-meridian-school-of-medicine: search paging failed (fetch failed); sitemap also failed (fetch failed)",
           "skipped": false,
-          "consecutive_failures": 26,
+          "consecutive_failures": 27,
           "last_success_at": "2026-12-17T13:03:51.475Z",
           "first_failure_at": "2026-12-17T22:08:34.129Z",
           "persistent_failure": true
@@ -7265,7 +7265,7 @@
           "ats_token": "careers-sri",
           "error": "iCIMS listing unreachable for sri-international: search paging failed (fetch failed); sitemap also failed (fetch failed)",
           "skipped": false,
-          "consecutive_failures": 26,
+          "consecutive_failures": 27,
           "last_success_at": "2026-12-17T13:03:51.475Z",
           "first_failure_at": "2026-12-17T22:08:34.129Z",
           "persistent_failure": true
@@ -7289,7 +7289,7 @@
           "ats_token": "careers-aei",
           "error": "iCIMS listing unreachable for american-enterprise-institute-for-public-policy-: search paging failed (fetch failed); sitemap also failed (fetch failed)",
           "skipped": false,
-          "consecutive_failures": 26,
+          "consecutive_failures": 27,
           "last_success_at": "2026-12-17T13:03:51.475Z",
           "first_failure_at": "2026-12-17T22:08:34.129Z",
           "persistent_failure": true
@@ -7313,7 +7313,7 @@
           "ats_token": "careers-lrri",
           "error": "iCIMS listing unreachable for lovelace-biomedical-research-institute: search paging failed (fetch failed); sitemap also failed (fetch failed)",
           "skipped": false,
-          "consecutive_failures": 26,
+          "consecutive_failures": 27,
           "last_success_at": "2026-12-17T13:03:51.475Z",
           "first_failure_at": "2026-12-17T22:08:34.129Z",
           "persistent_failure": true
@@ -7338,7 +7338,7 @@
           "error": null,
           "skipped": false,
           "consecutive_failures": 0,
-          "last_success_at": "2026-12-25T23:11:35.019Z",
+          "last_success_at": "2026-12-26T06:08:31.160Z",
           "first_failure_at": null,
           "persistent_failure": false
         }
@@ -7423,7 +7423,7 @@
           "error": null,
           "skipped": false,
           "consecutive_failures": 0,
-          "last_success_at": "2026-12-25T23:11:35.019Z",
+          "last_success_at": "2026-12-26T06:08:31.160Z",
           "first_failure_at": null,
           "persistent_failure": false
         }
@@ -7447,7 +7447,7 @@
           "error": null,
           "skipped": false,
           "consecutive_failures": 0,
-          "last_success_at": "2026-12-25T23:11:35.019Z",
+          "last_success_at": "2026-12-26T06:08:31.160Z",
           "first_failure_at": null,
           "persistent_failure": false
         }
@@ -7471,7 +7471,7 @@
           "error": null,
           "skipped": false,
           "consecutive_failures": 0,
-          "last_success_at": "2026-12-25T23:11:35.019Z",
+          "last_success_at": "2026-12-26T06:08:31.160Z",
           "first_failure_at": null,
           "persistent_failure": false
         }
@@ -7495,7 +7495,7 @@
           "error": null,
           "skipped": false,
           "consecutive_failures": 0,
-          "last_success_at": "2026-12-25T23:11:35.019Z",
+          "last_success_at": "2026-12-26T06:08:31.160Z",
           "first_failure_at": null,
           "persistent_failure": false
         }
@@ -7519,7 +7519,7 @@
           "error": null,
           "skipped": false,
           "consecutive_failures": 0,
-          "last_success_at": "2026-12-25T23:11:35.019Z",
+          "last_success_at": "2026-12-26T06:08:31.160Z",
           "first_failure_at": null,
           "persistent_failure": false
         }
@@ -7543,7 +7543,7 @@
           "error": null,
           "skipped": false,
           "consecutive_failures": 0,
-          "last_success_at": "2026-12-25T23:11:35.019Z",
+          "last_success_at": "2026-12-26T06:08:31.160Z",
           "first_failure_at": null,
           "persistent_failure": false
         }
@@ -7567,7 +7567,7 @@
           "error": null,
           "skipped": false,
           "consecutive_failures": 0,
-          "last_success_at": "2026-12-25T23:11:35.019Z",
+          "last_success_at": "2026-12-26T06:08:31.160Z",
           "first_failure_at": null,
           "persistent_failure": false
         }
@@ -7591,7 +7591,7 @@
           "error": null,
           "skipped": false,
           "consecutive_failures": 0,
-          "last_success_at": "2026-12-25T23:11:35.019Z",
+          "last_success_at": "2026-12-26T06:08:31.160Z",
           "first_failure_at": null,
           "persistent_failure": false
         }
@@ -7615,7 +7615,7 @@
           "error": null,
           "skipped": false,
           "consecutive_failures": 0,
-          "last_success_at": "2026-12-25T23:11:35.019Z",
+          "last_success_at": "2026-12-26T06:08:31.160Z",
           "first_failure_at": null,
           "persistent_failure": false
         }
@@ -7663,7 +7663,7 @@
           "error": null,
           "skipped": false,
           "consecutive_failures": 0,
-          "last_success_at": "2026-12-25T23:11:35.019Z",
+          "last_success_at": "2026-12-26T06:08:31.160Z",
           "first_failure_at": null,
           "persistent_failure": false
         }
@@ -7687,7 +7687,7 @@
           "error": null,
           "skipped": false,
           "consecutive_failures": 0,
-          "last_success_at": "2026-12-25T23:11:35.019Z",
+          "last_success_at": "2026-12-26T06:08:31.160Z",
           "first_failure_at": null,
           "persistent_failure": false
         }
@@ -7711,7 +7711,7 @@
           "error": null,
           "skipped": false,
           "consecutive_failures": 0,
-          "last_success_at": "2026-12-25T23:11:35.019Z",
+          "last_success_at": "2026-12-26T06:08:31.160Z",
           "first_failure_at": null,
           "persistent_failure": false
         }
@@ -7735,7 +7735,7 @@
           "error": null,
           "skipped": false,
           "consecutive_failures": 0,
-          "last_success_at": "2026-12-25T23:11:35.019Z",
+          "last_success_at": "2026-12-26T06:08:31.160Z",
           "first_failure_at": null,
           "persistent_failure": false
         }
@@ -7759,7 +7759,7 @@
           "error": null,
           "skipped": false,
           "consecutive_failures": 0,
-          "last_success_at": "2026-12-25T23:11:35.019Z",
+          "last_success_at": "2026-12-26T06:08:31.160Z",
           "first_failure_at": null,
           "persistent_failure": false
         }
@@ -7783,7 +7783,7 @@
           "error": null,
           "skipped": false,
           "consecutive_failures": 0,
-          "last_success_at": "2026-12-25T23:11:35.019Z",
+          "last_success_at": "2026-12-26T06:08:31.160Z",
           "first_failure_at": null,
           "persistent_failure": false
         }
@@ -7807,7 +7807,7 @@
           "error": null,
           "skipped": false,
           "consecutive_failures": 0,
-          "last_success_at": "2026-12-25T23:11:35.019Z",
+          "last_success_at": "2026-12-26T06:08:31.160Z",
           "first_failure_at": null,
           "persistent_failure": false
         }
@@ -7831,7 +7831,7 @@
           "error": null,
           "skipped": false,
           "consecutive_failures": 0,
-          "last_success_at": "2026-12-25T23:11:35.019Z",
+          "last_success_at": "2026-12-26T06:08:31.160Z",
           "first_failure_at": null,
           "persistent_failure": false
         }
@@ -7855,7 +7855,7 @@
           "error": null,
           "skipped": false,
           "consecutive_failures": 0,
-          "last_success_at": "2026-12-25T23:11:35.019Z",
+          "last_success_at": "2026-12-26T06:08:31.160Z",
           "first_failure_at": null,
           "persistent_failure": false
         }
@@ -7903,7 +7903,7 @@
           "error": null,
           "skipped": false,
           "consecutive_failures": 0,
-          "last_success_at": "2026-12-25T23:11:35.019Z",
+          "last_success_at": "2026-12-26T06:08:31.160Z",
           "first_failure_at": null,
           "persistent_failure": false
         }
@@ -7927,7 +7927,7 @@
           "error": null,
           "skipped": false,
           "consecutive_failures": 0,
-          "last_success_at": "2026-12-25T23:11:35.019Z",
+          "last_success_at": "2026-12-26T06:08:31.160Z",
           "first_failure_at": null,
           "persistent_failure": false
         }
@@ -7975,7 +7975,7 @@
           "error": null,
           "skipped": false,
           "consecutive_failures": 0,
-          "last_success_at": "2026-12-25T23:11:35.019Z",
+          "last_success_at": "2026-12-26T06:08:31.160Z",
           "first_failure_at": null,
           "persistent_failure": false
         }
@@ -7999,7 +7999,7 @@
           "error": null,
           "skipped": false,
           "consecutive_failures": 0,
-          "last_success_at": "2026-12-25T23:11:35.019Z",
+          "last_success_at": "2026-12-26T06:08:31.160Z",
           "first_failure_at": null,
           "persistent_failure": false
         }
@@ -8023,7 +8023,7 @@
           "error": null,
           "skipped": false,
           "consecutive_failures": 0,
-          "last_success_at": "2026-12-25T23:11:35.019Z",
+          "last_success_at": "2026-12-26T06:08:31.160Z",
           "first_failure_at": null,
           "persistent_failure": false
         }
@@ -8095,7 +8095,7 @@
           "error": null,
           "skipped": false,
           "consecutive_failures": 0,
-          "last_success_at": "2026-12-25T23:11:35.019Z",
+          "last_success_at": "2026-12-26T06:08:31.160Z",
           "first_failure_at": null,
           "persistent_failure": false
         }
@@ -8119,7 +8119,7 @@
           "error": null,
           "skipped": false,
           "consecutive_failures": 0,
-          "last_success_at": "2026-12-25T23:11:35.019Z",
+          "last_success_at": "2026-12-26T06:08:31.160Z",
           "first_failure_at": null,
           "persistent_failure": false
         }
@@ -8167,7 +8167,7 @@
           "error": null,
           "skipped": false,
           "consecutive_failures": 0,
-          "last_success_at": "2026-12-25T23:11:35.019Z",
+          "last_success_at": "2026-12-26T06:08:31.160Z",
           "first_failure_at": null,
           "persistent_failure": false
         }
@@ -8191,7 +8191,7 @@
           "error": null,
           "skipped": false,
           "consecutive_failures": 0,
-          "last_success_at": "2026-12-25T23:11:35.019Z",
+          "last_success_at": "2026-12-26T06:08:31.160Z",
           "first_failure_at": null,
           "persistent_failure": false
         }
@@ -8215,7 +8215,7 @@
           "error": null,
           "skipped": false,
           "consecutive_failures": 0,
-          "last_success_at": "2026-12-25T23:11:35.019Z",
+          "last_success_at": "2026-12-26T06:08:31.160Z",
           "first_failure_at": null,
           "persistent_failure": false
         }
@@ -8239,7 +8239,7 @@
           "error": null,
           "skipped": false,
           "consecutive_failures": 0,
-          "last_success_at": "2026-12-25T23:11:35.019Z",
+          "last_success_at": "2026-12-26T06:08:31.160Z",
           "first_failure_at": null,
           "persistent_failure": false
         }
@@ -8263,7 +8263,7 @@
           "error": null,
           "skipped": false,
           "consecutive_failures": 0,
-          "last_success_at": "2026-12-25T23:11:35.019Z",
+          "last_success_at": "2026-12-26T06:08:31.160Z",
           "first_failure_at": null,
           "persistent_failure": false
         }
@@ -8287,7 +8287,7 @@
           "error": null,
           "skipped": false,
           "consecutive_failures": 0,
-          "last_success_at": "2026-12-25T23:11:35.019Z",
+          "last_success_at": "2026-12-26T06:08:31.160Z",
           "first_failure_at": null,
           "persistent_failure": false
         }
@@ -8394,22 +8394,22 @@
       "name": "Pensacola State College",
       "ats_provider": "workday",
       "ats_token": "pensacolastate",
-      "fetched_jobs": 0,
-      "prefiltered_count": 0,
-      "prefilter_survived_count": null,
-      "skipped": true,
+      "fetched_jobs": 1,
+      "prefiltered_count": 35,
+      "prefilter_survived_count": 5,
+      "skipped": false,
       "error": null,
-      "closed_jobs": 0,
+      "closed_jobs": 1,
       "feed_health": [
         {
           "ats_provider": "workday",
           "ats_token": "pensacolastate",
           "error": null,
-          "skipped": true,
-          "consecutive_failures": 63,
-          "last_success_at": "2026-11-15T19:06:25.529Z",
-          "first_failure_at": "2026-11-16T06:28:33.422Z",
-          "persistent_failure": true
+          "skipped": false,
+          "consecutive_failures": 0,
+          "last_success_at": "2026-12-26T06:08:31.160Z",
+          "first_failure_at": null,
+          "persistent_failure": false
         }
       ]
     },
@@ -8431,7 +8431,7 @@
           "error": null,
           "skipped": false,
           "consecutive_failures": 0,
-          "last_success_at": "2026-12-25T23:11:35.019Z",
+          "last_success_at": "2026-12-26T06:08:31.160Z",
           "first_failure_at": null,
           "persistent_failure": false
         }
@@ -8455,7 +8455,7 @@
           "error": null,
           "skipped": false,
           "consecutive_failures": 0,
-          "last_success_at": "2026-12-25T23:11:35.019Z",
+          "last_success_at": "2026-12-26T06:08:31.160Z",
           "first_failure_at": null,
           "persistent_failure": false
         }
@@ -8478,7 +8478,7 @@
           "ats_token": "htccareers-touro",
           "error": "iCIMS listing unreachable for hebrew-theological-college: search paging failed (fetch failed); sitemap also failed (fetch failed)",
           "skipped": false,
-          "consecutive_failures": 26,
+          "consecutive_failures": 27,
           "last_success_at": "2026-12-17T13:03:51.475Z",
           "first_failure_at": "2026-12-17T22:08:34.129Z",
           "persistent_failure": true
@@ -8514,12 +8514,12 @@
       "name": "Youngstown State University",
       "ats_provider": "governmentjobs",
       "ats_token": "ysu",
-      "fetched_jobs": 12,
+      "fetched_jobs": 11,
       "prefiltered_count": 36,
-      "prefilter_survived_count": 102,
+      "prefilter_survived_count": 101,
       "skipped": false,
       "error": null,
-      "closed_jobs": 0,
+      "closed_jobs": 1,
       "feed_health": [
         {
           "ats_provider": "governmentjobs",
@@ -8527,7 +8527,7 @@
           "error": null,
           "skipped": false,
           "consecutive_failures": 0,
-          "last_success_at": "2026-12-25T23:11:35.019Z",
+          "last_success_at": "2026-12-26T06:08:31.160Z",
           "first_failure_at": null,
           "persistent_failure": false
         }
@@ -8551,7 +8551,7 @@
           "error": null,
           "skipped": false,
           "consecutive_failures": 0,
-          "last_success_at": "2026-12-25T23:11:35.019Z",
+          "last_success_at": "2026-12-26T06:08:31.160Z",
           "first_failure_at": null,
           "persistent_failure": false
         }
@@ -8575,7 +8575,7 @@
           "error": null,
           "skipped": false,
           "consecutive_failures": 0,
-          "last_success_at": "2026-12-25T23:11:35.019Z",
+          "last_success_at": "2026-12-26T06:08:31.160Z",
           "first_failure_at": null,
           "persistent_failure": false
         }
@@ -8623,7 +8623,7 @@
           "error": null,
           "skipped": false,
           "consecutive_failures": 0,
-          "last_success_at": "2026-12-25T23:11:35.019Z",
+          "last_success_at": "2026-12-26T06:08:31.160Z",
           "first_failure_at": null,
           "persistent_failure": false
         }
@@ -8647,7 +8647,7 @@
           "error": null,
           "skipped": false,
           "consecutive_failures": 0,
-          "last_success_at": "2026-12-25T23:11:35.019Z",
+          "last_success_at": "2026-12-26T06:08:31.160Z",
           "first_failure_at": null,
           "persistent_failure": false
         }
@@ -8671,7 +8671,7 @@
           "error": null,
           "skipped": false,
           "consecutive_failures": 0,
-          "last_success_at": "2026-12-25T23:11:35.019Z",
+          "last_success_at": "2026-12-26T06:08:31.160Z",
           "first_failure_at": null,
           "persistent_failure": false
         }
@@ -8695,7 +8695,7 @@
           "error": null,
           "skipped": false,
           "consecutive_failures": 0,
-          "last_success_at": "2026-12-25T23:11:35.019Z",
+          "last_success_at": "2026-12-26T06:08:31.160Z",
           "first_failure_at": null,
           "persistent_failure": false
         }
@@ -8719,7 +8719,7 @@
           "error": null,
           "skipped": false,
           "consecutive_failures": 0,
-          "last_success_at": "2026-12-25T23:11:35.019Z",
+          "last_success_at": "2026-12-26T06:08:31.160Z",
           "first_failure_at": null,
           "persistent_failure": false
         }
@@ -8767,7 +8767,7 @@
           "error": null,
           "skipped": false,
           "consecutive_failures": 0,
-          "last_success_at": "2026-12-25T23:11:35.019Z",
+          "last_success_at": "2026-12-26T06:08:31.160Z",
           "first_failure_at": null,
           "persistent_failure": false
         }
@@ -8791,7 +8791,7 @@
           "error": null,
           "skipped": false,
           "consecutive_failures": 0,
-          "last_success_at": "2026-12-25T23:11:35.019Z",
+          "last_success_at": "2026-12-26T06:08:31.160Z",
           "first_failure_at": null,
           "persistent_failure": false
         }
@@ -8815,7 +8815,7 @@
           "error": null,
           "skipped": false,
           "consecutive_failures": 0,
-          "last_success_at": "2026-12-25T23:11:35.019Z",
+          "last_success_at": "2026-12-26T06:08:31.160Z",
           "first_failure_at": null,
           "persistent_failure": false
         }
@@ -8839,7 +8839,7 @@
           "error": null,
           "skipped": false,
           "consecutive_failures": 0,
-          "last_success_at": "2026-12-25T23:11:35.019Z",
+          "last_success_at": "2026-12-26T06:08:31.160Z",
           "first_failure_at": null,
           "persistent_failure": false
         }
@@ -8863,7 +8863,7 @@
           "error": null,
           "skipped": false,
           "consecutive_failures": 0,
-          "last_success_at": "2026-12-25T23:11:35.019Z",
+          "last_success_at": "2026-12-26T06:08:31.160Z",
           "first_failure_at": null,
           "persistent_failure": false
         }
@@ -8887,7 +8887,7 @@
           "error": null,
           "skipped": false,
           "consecutive_failures": 0,
-          "last_success_at": "2026-12-25T23:11:35.019Z",
+          "last_success_at": "2026-12-26T06:08:31.160Z",
           "first_failure_at": null,
           "persistent_failure": false
         }
@@ -8911,7 +8911,7 @@
           "error": null,
           "skipped": false,
           "consecutive_failures": 0,
-          "last_success_at": "2026-12-25T23:11:35.019Z",
+          "last_success_at": "2026-12-26T06:08:31.160Z",
           "first_failure_at": null,
           "persistent_failure": false
         }
@@ -8935,7 +8935,7 @@
           "error": null,
           "skipped": false,
           "consecutive_failures": 0,
-          "last_success_at": "2026-12-25T23:11:35.019Z",
+          "last_success_at": "2026-12-26T06:08:31.160Z",
           "first_failure_at": null,
           "persistent_failure": false
         }
@@ -8972,8 +8972,8 @@
       "ats_token": "centrecollege",
       "fetched_jobs": 0,
       "prefiltered_count": 0,
-      "prefilter_survived_count": null,
-      "skipped": true,
+      "prefilter_survived_count": 3,
+      "skipped": false,
       "error": null,
       "closed_jobs": 0,
       "feed_health": [
@@ -8981,11 +8981,11 @@
           "ats_provider": "workday",
           "ats_token": "centrecollege",
           "error": null,
-          "skipped": true,
-          "consecutive_failures": 63,
-          "last_success_at": "2026-11-15T19:06:25.529Z",
-          "first_failure_at": "2026-11-16T06:28:33.422Z",
-          "persistent_failure": true
+          "skipped": false,
+          "consecutive_failures": 0,
+          "last_success_at": "2026-12-26T06:08:31.160Z",
+          "first_failure_at": null,
+          "persistent_failure": false
         }
       ]
     },
@@ -9055,7 +9055,7 @@
           "error": null,
           "skipped": false,
           "consecutive_failures": 0,
-          "last_success_at": "2026-12-25T23:11:35.019Z",
+          "last_success_at": "2026-12-26T06:08:31.160Z",
           "first_failure_at": null,
           "persistent_failure": false
         }
@@ -9127,7 +9127,7 @@
           "error": null,
           "skipped": false,
           "consecutive_failures": 0,
-          "last_success_at": "2026-12-25T23:11:35.019Z",
+          "last_success_at": "2026-12-26T06:08:31.160Z",
           "first_failure_at": null,
           "persistent_failure": false
         }
@@ -9175,7 +9175,7 @@
           "error": null,
           "skipped": false,
           "consecutive_failures": 0,
-          "last_success_at": "2026-12-25T23:11:35.019Z",
+          "last_success_at": "2026-12-26T06:08:31.160Z",
           "first_failure_at": null,
           "persistent_failure": false
         }
@@ -9247,7 +9247,7 @@
           "error": null,
           "skipped": false,
           "consecutive_failures": 0,
-          "last_success_at": "2026-12-25T23:11:35.019Z",
+          "last_success_at": "2026-12-26T06:08:31.160Z",
           "first_failure_at": null,
           "persistent_failure": false
         }
@@ -9271,7 +9271,7 @@
           "error": null,
           "skipped": false,
           "consecutive_failures": 0,
-          "last_success_at": "2026-12-25T23:11:35.019Z",
+          "last_success_at": "2026-12-26T06:08:31.160Z",
           "first_failure_at": null,
           "persistent_failure": false
         }
@@ -9319,7 +9319,7 @@
           "error": null,
           "skipped": false,
           "consecutive_failures": 0,
-          "last_success_at": "2026-12-25T23:11:35.019Z",
+          "last_success_at": "2026-12-26T06:08:31.160Z",
           "first_failure_at": null,
           "persistent_failure": false
         }
@@ -9367,7 +9367,7 @@
           "error": null,
           "skipped": false,
           "consecutive_failures": 0,
-          "last_success_at": "2026-12-25T23:11:35.019Z",
+          "last_success_at": "2026-12-26T06:08:31.160Z",
           "first_failure_at": null,
           "persistent_failure": false
         }
@@ -9415,7 +9415,7 @@
           "error": null,
           "skipped": false,
           "consecutive_failures": 0,
-          "last_success_at": "2026-12-25T23:11:35.019Z",
+          "last_success_at": "2026-12-26T06:08:31.160Z",
           "first_failure_at": null,
           "persistent_failure": false
         }
@@ -9463,7 +9463,7 @@
           "error": null,
           "skipped": false,
           "consecutive_failures": 0,
-          "last_success_at": "2026-12-25T23:11:35.019Z",
+          "last_success_at": "2026-12-26T06:08:31.160Z",
           "first_failure_at": null,
           "persistent_failure": false
         }
@@ -9487,7 +9487,7 @@
           "error": null,
           "skipped": false,
           "consecutive_failures": 0,
-          "last_success_at": "2026-12-25T23:11:35.019Z",
+          "last_success_at": "2026-12-26T06:08:31.160Z",
           "first_failure_at": null,
           "persistent_failure": false
         }
@@ -9511,7 +9511,7 @@
           "error": null,
           "skipped": false,
           "consecutive_failures": 0,
-          "last_success_at": "2026-12-25T23:11:35.019Z",
+          "last_success_at": "2026-12-26T06:08:31.160Z",
           "first_failure_at": null,
           "persistent_failure": false
         }
@@ -9535,7 +9535,7 @@
           "error": null,
           "skipped": false,
           "consecutive_failures": 0,
-          "last_success_at": "2026-12-25T23:11:35.019Z",
+          "last_success_at": "2026-12-26T06:08:31.160Z",
           "first_failure_at": null,
           "persistent_failure": false
         }
@@ -9596,7 +9596,7 @@
           "error": null,
           "skipped": false,
           "consecutive_failures": 0,
-          "last_success_at": "2026-12-25T23:11:35.019Z",
+          "last_success_at": "2026-12-26T06:08:31.160Z",
           "first_failure_at": null,
           "persistent_failure": false
         }
@@ -9620,7 +9620,7 @@
           "error": null,
           "skipped": false,
           "consecutive_failures": 0,
-          "last_success_at": "2026-12-25T23:11:35.019Z",
+          "last_success_at": "2026-12-26T06:08:31.160Z",
           "first_failure_at": null,
           "persistent_failure": false
         }
@@ -9644,7 +9644,7 @@
           "error": null,
           "skipped": false,
           "consecutive_failures": 0,
-          "last_success_at": "2026-12-25T23:11:35.019Z",
+          "last_success_at": "2026-12-26T06:08:31.160Z",
           "first_failure_at": null,
           "persistent_failure": false
         }
@@ -9692,7 +9692,7 @@
           "error": null,
           "skipped": false,
           "consecutive_failures": 0,
-          "last_success_at": "2026-12-25T23:11:35.019Z",
+          "last_success_at": "2026-12-26T06:08:31.160Z",
           "first_failure_at": null,
           "persistent_failure": false
         }
@@ -9788,7 +9788,7 @@
           "error": null,
           "skipped": false,
           "consecutive_failures": 0,
-          "last_success_at": "2026-12-25T23:11:35.019Z",
+          "last_success_at": "2026-12-26T06:08:31.160Z",
           "first_failure_at": null,
           "persistent_failure": false
         }
@@ -9812,7 +9812,7 @@
           "error": null,
           "skipped": false,
           "consecutive_failures": 0,
-          "last_success_at": "2026-12-25T23:11:35.019Z",
+          "last_success_at": "2026-12-26T06:08:31.160Z",
           "first_failure_at": null,
           "persistent_failure": false
         }
@@ -9836,7 +9836,7 @@
           "error": null,
           "skipped": false,
           "consecutive_failures": 0,
-          "last_success_at": "2026-12-25T23:11:35.019Z",
+          "last_success_at": "2026-12-26T06:08:31.160Z",
           "first_failure_at": null,
           "persistent_failure": false
         }
@@ -9860,7 +9860,7 @@
           "error": null,
           "skipped": false,
           "consecutive_failures": 0,
-          "last_success_at": "2026-12-25T23:11:35.019Z",
+          "last_success_at": "2026-12-26T06:08:31.160Z",
           "first_failure_at": null,
           "persistent_failure": false
         }
@@ -9884,7 +9884,7 @@
           "error": null,
           "skipped": false,
           "consecutive_failures": 0,
-          "last_success_at": "2026-12-25T23:11:35.019Z",
+          "last_success_at": "2026-12-26T06:08:31.160Z",
           "first_failure_at": null,
           "persistent_failure": false
         }
@@ -9908,7 +9908,7 @@
           "error": null,
           "skipped": false,
           "consecutive_failures": 0,
-          "last_success_at": "2026-12-25T23:11:35.019Z",
+          "last_success_at": "2026-12-26T06:08:31.160Z",
           "first_failure_at": null,
           "persistent_failure": false
         }
@@ -9932,7 +9932,7 @@
           "error": null,
           "skipped": false,
           "consecutive_failures": 0,
-          "last_success_at": "2026-12-25T23:11:35.019Z",
+          "last_success_at": "2026-12-26T06:08:31.160Z",
           "first_failure_at": null,
           "persistent_failure": false
         }
@@ -9956,7 +9956,7 @@
           "error": null,
           "skipped": false,
           "consecutive_failures": 0,
-          "last_success_at": "2026-12-25T23:11:35.019Z",
+          "last_success_at": "2026-12-26T06:08:31.160Z",
           "first_failure_at": null,
           "persistent_failure": false
         }
@@ -9980,7 +9980,7 @@
           "error": null,
           "skipped": false,
           "consecutive_failures": 0,
-          "last_success_at": "2026-12-25T23:11:35.019Z",
+          "last_success_at": "2026-12-26T06:08:31.160Z",
           "first_failure_at": null,
           "persistent_failure": false
         }
@@ -10004,7 +10004,7 @@
           "error": null,
           "skipped": false,
           "consecutive_failures": 0,
-          "last_success_at": "2026-12-25T23:11:35.019Z",
+          "last_success_at": "2026-12-26T06:08:31.160Z",
           "first_failure_at": null,
           "persistent_failure": false
         }
@@ -10028,7 +10028,7 @@
           "error": null,
           "skipped": false,
           "consecutive_failures": 0,
-          "last_success_at": "2026-12-25T23:11:35.019Z",
+          "last_success_at": "2026-12-26T06:08:31.160Z",
           "first_failure_at": null,
           "persistent_failure": false
         }
@@ -10052,7 +10052,7 @@
           "error": null,
           "skipped": false,
           "consecutive_failures": 0,
-          "last_success_at": "2026-12-25T23:11:35.019Z",
+          "last_success_at": "2026-12-26T06:08:31.160Z",
           "first_failure_at": null,
           "persistent_failure": false
         }
@@ -10076,7 +10076,7 @@
           "error": null,
           "skipped": false,
           "consecutive_failures": 0,
-          "last_success_at": "2026-12-25T23:11:35.019Z",
+          "last_success_at": "2026-12-26T06:08:31.160Z",
           "first_failure_at": null,
           "persistent_failure": false
         }
@@ -10100,7 +10100,7 @@
           "error": null,
           "skipped": false,
           "consecutive_failures": 0,
-          "last_success_at": "2026-12-25T23:11:35.019Z",
+          "last_success_at": "2026-12-26T06:08:31.160Z",
           "first_failure_at": null,
           "persistent_failure": false
         }
@@ -10124,7 +10124,7 @@
           "error": null,
           "skipped": false,
           "consecutive_failures": 0,
-          "last_success_at": "2026-12-25T23:11:35.019Z",
+          "last_success_at": "2026-12-26T06:08:31.160Z",
           "first_failure_at": null,
           "persistent_failure": false
         }
@@ -10148,7 +10148,7 @@
           "error": null,
           "skipped": false,
           "consecutive_failures": 0,
-          "last_success_at": "2026-12-25T23:11:35.019Z",
+          "last_success_at": "2026-12-26T06:08:31.160Z",
           "first_failure_at": null,
           "persistent_failure": false
         }
@@ -10185,7 +10185,7 @@
           "error": null,
           "skipped": false,
           "consecutive_failures": 0,
-          "last_success_at": "2026-12-25T23:11:35.019Z",
+          "last_success_at": "2026-12-26T06:08:31.160Z",
           "first_failure_at": null,
           "persistent_failure": false
         }
@@ -10209,7 +10209,7 @@
           "error": null,
           "skipped": false,
           "consecutive_failures": 0,
-          "last_success_at": "2026-12-25T23:11:35.019Z",
+          "last_success_at": "2026-12-26T06:08:31.160Z",
           "first_failure_at": null,
           "persistent_failure": false
         }
@@ -10233,7 +10233,7 @@
           "error": null,
           "skipped": false,
           "consecutive_failures": 0,
-          "last_success_at": "2026-12-25T23:11:35.019Z",
+          "last_success_at": "2026-12-26T06:08:31.160Z",
           "first_failure_at": null,
           "persistent_failure": false
         }
@@ -10257,7 +10257,7 @@
           "error": null,
           "skipped": false,
           "consecutive_failures": 0,
-          "last_success_at": "2026-12-25T23:11:35.019Z",
+          "last_success_at": "2026-12-26T06:08:31.160Z",
           "first_failure_at": null,
           "persistent_failure": false
         }
@@ -10281,7 +10281,7 @@
           "error": null,
           "skipped": false,
           "consecutive_failures": 0,
-          "last_success_at": "2026-12-25T23:11:35.019Z",
+          "last_success_at": "2026-12-26T06:08:31.160Z",
           "first_failure_at": null,
           "persistent_failure": false
         }
@@ -10305,7 +10305,7 @@
           "error": null,
           "skipped": false,
           "consecutive_failures": 0,
-          "last_success_at": "2026-12-25T23:11:35.019Z",
+          "last_success_at": "2026-12-26T06:08:31.160Z",
           "first_failure_at": null,
           "persistent_failure": false
         }
@@ -10317,7 +10317,7 @@
       "ats_provider": "adp",
       "ats_token": "78334d6d-1342-4b7f-9674-a7916c71caa7",
       "fetched_jobs": 0,
-      "prefiltered_count": 11,
+      "prefiltered_count": 9,
       "prefilter_survived_count": 0,
       "skipped": false,
       "error": null,
@@ -10329,7 +10329,7 @@
           "error": null,
           "skipped": false,
           "consecutive_failures": 0,
-          "last_success_at": "2026-12-25T23:11:35.019Z",
+          "last_success_at": "2026-12-26T06:08:31.160Z",
           "first_failure_at": null,
           "persistent_failure": false
         }
@@ -10353,7 +10353,7 @@
           "error": null,
           "skipped": false,
           "consecutive_failures": 0,
-          "last_success_at": "2026-12-25T23:11:35.019Z",
+          "last_success_at": "2026-12-26T06:08:31.160Z",
           "first_failure_at": null,
           "persistent_failure": false
         }
@@ -10377,7 +10377,7 @@
           "error": null,
           "skipped": false,
           "consecutive_failures": 0,
-          "last_success_at": "2026-12-25T23:11:35.019Z",
+          "last_success_at": "2026-12-26T06:08:31.160Z",
           "first_failure_at": null,
           "persistent_failure": false
         }
@@ -10401,7 +10401,7 @@
           "error": null,
           "skipped": false,
           "consecutive_failures": 0,
-          "last_success_at": "2026-12-25T23:11:35.019Z",
+          "last_success_at": "2026-12-26T06:08:31.160Z",
           "first_failure_at": null,
           "persistent_failure": false
         }
@@ -10425,7 +10425,7 @@
           "error": null,
           "skipped": false,
           "consecutive_failures": 0,
-          "last_success_at": "2026-12-25T23:11:35.019Z",
+          "last_success_at": "2026-12-26T06:08:31.160Z",
           "first_failure_at": null,
           "persistent_failure": false
         }
@@ -10449,7 +10449,7 @@
           "error": null,
           "skipped": false,
           "consecutive_failures": 0,
-          "last_success_at": "2026-12-25T23:11:35.019Z",
+          "last_success_at": "2026-12-26T06:08:31.160Z",
           "first_failure_at": null,
           "persistent_failure": false
         }
@@ -10473,7 +10473,7 @@
           "error": null,
           "skipped": false,
           "consecutive_failures": 0,
-          "last_success_at": "2026-12-25T23:11:35.019Z",
+          "last_success_at": "2026-12-26T06:08:31.160Z",
           "first_failure_at": null,
           "persistent_failure": false
         }
@@ -10497,7 +10497,7 @@
           "error": null,
           "skipped": false,
           "consecutive_failures": 0,
-          "last_success_at": "2026-12-25T23:11:35.019Z",
+          "last_success_at": "2026-12-26T06:08:31.160Z",
           "first_failure_at": null,
           "persistent_failure": false
         }
@@ -10521,7 +10521,7 @@
           "error": null,
           "skipped": false,
           "consecutive_failures": 0,
-          "last_success_at": "2026-12-25T23:11:35.019Z",
+          "last_success_at": "2026-12-26T06:08:31.160Z",
           "first_failure_at": null,
           "persistent_failure": false
         }
@@ -10545,7 +10545,7 @@
           "error": null,
           "skipped": false,
           "consecutive_failures": 0,
-          "last_success_at": "2026-12-25T23:11:35.019Z",
+          "last_success_at": "2026-12-26T06:08:31.160Z",
           "first_failure_at": null,
           "persistent_failure": false
         }
@@ -10569,7 +10569,7 @@
           "error": null,
           "skipped": false,
           "consecutive_failures": 0,
-          "last_success_at": "2026-12-25T23:11:35.019Z",
+          "last_success_at": "2026-12-26T06:08:31.160Z",
           "first_failure_at": null,
           "persistent_failure": false
         }
@@ -10593,7 +10593,7 @@
           "error": null,
           "skipped": false,
           "consecutive_failures": 0,
-          "last_success_at": "2026-12-25T23:11:35.019Z",
+          "last_success_at": "2026-12-26T06:08:31.160Z",
           "first_failure_at": null,
           "persistent_failure": false
         }
@@ -10617,7 +10617,7 @@
           "error": null,
           "skipped": false,
           "consecutive_failures": 0,
-          "last_success_at": "2026-12-25T23:11:35.019Z",
+          "last_success_at": "2026-12-26T06:08:31.160Z",
           "first_failure_at": null,
           "persistent_failure": false
         }
@@ -10641,7 +10641,7 @@
           "error": null,
           "skipped": false,
           "consecutive_failures": 0,
-          "last_success_at": "2026-12-25T23:11:35.019Z",
+          "last_success_at": "2026-12-26T06:08:31.160Z",
           "first_failure_at": null,
           "persistent_failure": false
         }
@@ -10665,7 +10665,7 @@
           "error": null,
           "skipped": false,
           "consecutive_failures": 0,
-          "last_success_at": "2026-12-25T23:11:35.019Z",
+          "last_success_at": "2026-12-26T06:08:31.160Z",
           "first_failure_at": null,
           "persistent_failure": false
         }
@@ -10689,7 +10689,7 @@
           "error": null,
           "skipped": false,
           "consecutive_failures": 0,
-          "last_success_at": "2026-12-25T23:11:35.019Z",
+          "last_success_at": "2026-12-26T06:08:31.160Z",
           "first_failure_at": null,
           "persistent_failure": false
         }
@@ -10713,7 +10713,7 @@
           "error": null,
           "skipped": false,
           "consecutive_failures": 0,
-          "last_success_at": "2026-12-25T23:11:35.019Z",
+          "last_success_at": "2026-12-26T06:08:31.160Z",
           "first_failure_at": null,
           "persistent_failure": false
         }
@@ -10737,7 +10737,7 @@
           "error": null,
           "skipped": false,
           "consecutive_failures": 0,
-          "last_success_at": "2026-12-25T23:11:35.019Z",
+          "last_success_at": "2026-12-26T06:08:31.160Z",
           "first_failure_at": null,
           "persistent_failure": false
         }
@@ -10761,7 +10761,7 @@
           "error": null,
           "skipped": false,
           "consecutive_failures": 0,
-          "last_success_at": "2026-12-25T23:11:35.019Z",
+          "last_success_at": "2026-12-26T06:08:31.160Z",
           "first_failure_at": null,
           "persistent_failure": false
         }
@@ -10785,7 +10785,7 @@
           "error": null,
           "skipped": false,
           "consecutive_failures": 0,
-          "last_success_at": "2026-12-25T23:11:35.019Z",
+          "last_success_at": "2026-12-26T06:08:31.160Z",
           "first_failure_at": null,
           "persistent_failure": false
         }
@@ -10809,7 +10809,7 @@
           "error": null,
           "skipped": false,
           "consecutive_failures": 0,
-          "last_success_at": "2026-12-25T23:11:35.019Z",
+          "last_success_at": "2026-12-26T06:08:31.160Z",
           "first_failure_at": null,
           "persistent_failure": false
         }
@@ -10833,7 +10833,7 @@
           "error": null,
           "skipped": false,
           "consecutive_failures": 0,
-          "last_success_at": "2026-12-25T23:11:35.019Z",
+          "last_success_at": "2026-12-26T06:08:31.160Z",
           "first_failure_at": null,
           "persistent_failure": false
         }
@@ -10857,7 +10857,7 @@
           "error": null,
           "skipped": false,
           "consecutive_failures": 0,
-          "last_success_at": "2026-12-25T23:11:35.019Z",
+          "last_success_at": "2026-12-26T06:08:31.160Z",
           "first_failure_at": null,
           "persistent_failure": false
         }
@@ -10881,7 +10881,7 @@
           "error": null,
           "skipped": false,
           "consecutive_failures": 0,
-          "last_success_at": "2026-12-25T23:11:35.019Z",
+          "last_success_at": "2026-12-26T06:08:31.160Z",
           "first_failure_at": null,
           "persistent_failure": false
         }
@@ -10905,7 +10905,7 @@
           "error": null,
           "skipped": false,
           "consecutive_failures": 0,
-          "last_success_at": "2026-12-25T23:11:35.019Z",
+          "last_success_at": "2026-12-26T06:08:31.160Z",
           "first_failure_at": null,
           "persistent_failure": false
         }
@@ -10929,7 +10929,7 @@
           "error": null,
           "skipped": false,
           "consecutive_failures": 0,
-          "last_success_at": "2026-12-25T23:11:35.019Z",
+          "last_success_at": "2026-12-26T06:08:31.160Z",
           "first_failure_at": null,
           "persistent_failure": false
         }
@@ -10953,7 +10953,7 @@
           "error": null,
           "skipped": false,
           "consecutive_failures": 0,
-          "last_success_at": "2026-12-25T23:11:35.019Z",
+          "last_success_at": "2026-12-26T06:08:31.160Z",
           "first_failure_at": null,
           "persistent_failure": false
         }
@@ -10977,7 +10977,7 @@
           "error": null,
           "skipped": false,
           "consecutive_failures": 0,
-          "last_success_at": "2026-12-25T23:11:35.019Z",
+          "last_success_at": "2026-12-26T06:08:31.160Z",
           "first_failure_at": null,
           "persistent_failure": false
         }
@@ -11001,7 +11001,7 @@
           "error": null,
           "skipped": false,
           "consecutive_failures": 0,
-          "last_success_at": "2026-12-25T23:11:35.019Z",
+          "last_success_at": "2026-12-26T06:08:31.160Z",
           "first_failure_at": null,
           "persistent_failure": false
         }
@@ -11012,12 +11012,12 @@
       "name": "Alamo Colleges District",
       "ats_provider": "csod",
       "ats_token": "alamo",
-      "fetched_jobs": 183,
+      "fetched_jobs": 182,
       "prefiltered_count": 17,
-      "prefilter_survived_count": 183,
+      "prefilter_survived_count": 182,
       "skipped": false,
       "error": null,
-      "closed_jobs": 41,
+      "closed_jobs": 42,
       "feed_health": [
         {
           "ats_provider": "csod",
@@ -11025,7 +11025,7 @@
           "error": null,
           "skipped": false,
           "consecutive_failures": 0,
-          "last_success_at": "2026-12-25T23:11:35.019Z",
+          "last_success_at": "2026-12-26T06:08:31.160Z",
           "first_failure_at": null,
           "persistent_failure": false
         }
@@ -11049,7 +11049,7 @@
           "error": null,
           "skipped": false,
           "consecutive_failures": 0,
-          "last_success_at": "2026-12-25T23:11:35.019Z",
+          "last_success_at": "2026-12-26T06:08:31.160Z",
           "first_failure_at": null,
           "persistent_failure": false
         }
@@ -11060,12 +11060,12 @@
       "name": "Wayne State University",
       "ats_provider": "csod",
       "ats_token": "waynetalent",
-      "fetched_jobs": 83,
+      "fetched_jobs": 82,
       "prefiltered_count": 96,
-      "prefilter_survived_count": 83,
+      "prefilter_survived_count": 82,
       "skipped": false,
       "error": null,
-      "closed_jobs": 27,
+      "closed_jobs": 28,
       "feed_health": [
         {
           "ats_provider": "csod",
@@ -11073,7 +11073,7 @@
           "error": null,
           "skipped": false,
           "consecutive_failures": 0,
-          "last_success_at": "2026-12-25T23:11:35.019Z",
+          "last_success_at": "2026-12-26T06:08:31.160Z",
           "first_failure_at": null,
           "persistent_failure": false
         }
@@ -11097,7 +11097,7 @@
           "error": null,
           "skipped": false,
           "consecutive_failures": 0,
-          "last_success_at": "2026-12-25T23:11:35.019Z",
+          "last_success_at": "2026-12-26T06:08:31.160Z",
           "first_failure_at": null,
           "persistent_failure": false
         }
@@ -11121,7 +11121,7 @@
           "error": null,
           "skipped": false,
           "consecutive_failures": 0,
-          "last_success_at": "2026-12-25T23:11:35.019Z",
+          "last_success_at": "2026-12-26T06:08:31.160Z",
           "first_failure_at": null,
           "persistent_failure": false
         }
@@ -11145,7 +11145,7 @@
           "error": null,
           "skipped": false,
           "consecutive_failures": 0,
-          "last_success_at": "2026-12-25T23:11:35.019Z",
+          "last_success_at": "2026-12-26T06:08:31.160Z",
           "first_failure_at": null,
           "persistent_failure": false
         }
@@ -11157,7 +11157,7 @@
       "ats_provider": "csod",
       "ats_token": "usm",
       "fetched_jobs": 64,
-      "prefiltered_count": 80,
+      "prefiltered_count": 79,
       "prefilter_survived_count": 64,
       "skipped": false,
       "error": null,
@@ -11169,7 +11169,7 @@
           "error": null,
           "skipped": false,
           "consecutive_failures": 0,
-          "last_success_at": "2026-12-25T23:11:35.019Z",
+          "last_success_at": "2026-12-26T06:08:31.160Z",
           "first_failure_at": null,
           "persistent_failure": false
         }
@@ -11193,7 +11193,7 @@
           "error": null,
           "skipped": false,
           "consecutive_failures": 0,
-          "last_success_at": "2026-12-25T23:11:35.019Z",
+          "last_success_at": "2026-12-26T06:08:31.160Z",
           "first_failure_at": null,
           "persistent_failure": false
         }
@@ -11216,7 +11216,7 @@
           "ats_token": "careers-brookdalecc",
           "error": "iCIMS listing unreachable for brookdale-community-college: search paging failed (fetch failed); sitemap also failed (fetch failed)",
           "skipped": false,
-          "consecutive_failures": 26,
+          "consecutive_failures": 27,
           "last_success_at": "2026-12-17T13:03:51.475Z",
           "first_failure_at": "2026-12-17T22:08:34.129Z",
           "persistent_failure": true
@@ -11241,7 +11241,7 @@
           "error": null,
           "skipped": false,
           "consecutive_failures": 0,
-          "last_success_at": "2026-12-25T23:11:35.019Z",
+          "last_success_at": "2026-12-26T06:08:31.160Z",
           "first_failure_at": null,
           "persistent_failure": false
         }
@@ -11265,7 +11265,7 @@
           "error": null,
           "skipped": false,
           "consecutive_failures": 0,
-          "last_success_at": "2026-12-25T23:11:35.019Z",
+          "last_success_at": "2026-12-26T06:08:31.160Z",
           "first_failure_at": null,
           "persistent_failure": false
         }
@@ -11289,7 +11289,7 @@
           "error": null,
           "skipped": false,
           "consecutive_failures": 0,
-          "last_success_at": "2026-12-25T23:11:35.019Z",
+          "last_success_at": "2026-12-26T06:08:31.160Z",
           "first_failure_at": null,
           "persistent_failure": false
         }
@@ -11313,7 +11313,7 @@
           "error": null,
           "skipped": false,
           "consecutive_failures": 0,
-          "last_success_at": "2026-12-25T23:11:35.019Z",
+          "last_success_at": "2026-12-26T06:08:31.160Z",
           "first_failure_at": null,
           "persistent_failure": false
         }
@@ -11337,7 +11337,7 @@
           "error": null,
           "skipped": false,
           "consecutive_failures": 0,
-          "last_success_at": "2026-12-25T23:11:35.019Z",
+          "last_success_at": "2026-12-26T06:08:31.160Z",
           "first_failure_at": null,
           "persistent_failure": false
         }
@@ -11361,7 +11361,7 @@
           "error": null,
           "skipped": false,
           "consecutive_failures": 0,
-          "last_success_at": "2026-12-25T23:11:35.019Z",
+          "last_success_at": "2026-12-26T06:08:31.160Z",
           "first_failure_at": null,
           "persistent_failure": false
         }
@@ -11385,7 +11385,7 @@
           "error": null,
           "skipped": false,
           "consecutive_failures": 0,
-          "last_success_at": "2026-12-25T23:11:35.019Z",
+          "last_success_at": "2026-12-26T06:08:31.160Z",
           "first_failure_at": null,
           "persistent_failure": false
         }
@@ -11409,7 +11409,7 @@
           "error": null,
           "skipped": false,
           "consecutive_failures": 0,
-          "last_success_at": "2026-12-25T23:11:35.019Z",
+          "last_success_at": "2026-12-26T06:08:31.160Z",
           "first_failure_at": null,
           "persistent_failure": false
         }
@@ -11432,7 +11432,7 @@
           "ats_token": "tuccareers-touro",
           "error": "iCIMS listing unreachable for touro-university-california: search paging failed (fetch failed); sitemap also failed (fetch failed)",
           "skipped": false,
-          "consecutive_failures": 26,
+          "consecutive_failures": 27,
           "last_success_at": "2026-12-17T13:03:51.475Z",
           "first_failure_at": "2026-12-17T22:08:34.129Z",
           "persistent_failure": true
@@ -11457,7 +11457,7 @@
           "error": null,
           "skipped": false,
           "consecutive_failures": 0,
-          "last_success_at": "2026-12-25T23:11:35.019Z",
+          "last_success_at": "2026-12-26T06:08:31.160Z",
           "first_failure_at": null,
           "persistent_failure": false
         }
@@ -11481,7 +11481,7 @@
           "error": null,
           "skipped": false,
           "consecutive_failures": 0,
-          "last_success_at": "2026-12-25T23:11:35.019Z",
+          "last_success_at": "2026-12-26T06:08:31.160Z",
           "first_failure_at": null,
           "persistent_failure": false
         }
@@ -11505,7 +11505,7 @@
           "error": null,
           "skipped": false,
           "consecutive_failures": 0,
-          "last_success_at": "2026-12-25T23:11:35.019Z",
+          "last_success_at": "2026-12-26T06:08:31.160Z",
           "first_failure_at": null,
           "persistent_failure": false
         }
@@ -11529,7 +11529,7 @@
           "error": null,
           "skipped": false,
           "consecutive_failures": 0,
-          "last_success_at": "2026-12-25T23:11:35.019Z",
+          "last_success_at": "2026-12-26T06:08:31.160Z",
           "first_failure_at": null,
           "persistent_failure": false
         }
@@ -11553,7 +11553,7 @@
           "error": null,
           "skipped": false,
           "consecutive_failures": 0,
-          "last_success_at": "2026-12-25T23:11:35.019Z",
+          "last_success_at": "2026-12-26T06:08:31.160Z",
           "first_failure_at": null,
           "persistent_failure": false
         }
@@ -11577,7 +11577,7 @@
           "error": null,
           "skipped": false,
           "consecutive_failures": 0,
-          "last_success_at": "2026-12-25T23:11:35.019Z",
+          "last_success_at": "2026-12-26T06:08:31.160Z",
           "first_failure_at": null,
           "persistent_failure": false
         }
@@ -11601,7 +11601,7 @@
           "error": null,
           "skipped": false,
           "consecutive_failures": 0,
-          "last_success_at": "2026-12-25T23:11:35.019Z",
+          "last_success_at": "2026-12-26T06:08:31.160Z",
           "first_failure_at": null,
           "persistent_failure": false
         }
@@ -11625,7 +11625,7 @@
           "error": null,
           "skipped": false,
           "consecutive_failures": 0,
-          "last_success_at": "2026-12-25T23:11:35.019Z",
+          "last_success_at": "2026-12-26T06:08:31.160Z",
           "first_failure_at": null,
           "persistent_failure": false
         }
@@ -11648,7 +11648,7 @@
           "ats_token": "careers-morainepark",
           "error": "iCIMS listing unreachable for moraine-park-technical-college: search paging failed (fetch failed); sitemap also failed (fetch failed)",
           "skipped": false,
-          "consecutive_failures": 26,
+          "consecutive_failures": 27,
           "last_success_at": "2026-12-17T13:03:51.475Z",
           "first_failure_at": "2026-12-17T22:08:34.129Z",
           "persistent_failure": true
@@ -11673,7 +11673,7 @@
           "error": null,
           "skipped": false,
           "consecutive_failures": 0,
-          "last_success_at": "2026-12-25T23:11:35.019Z",
+          "last_success_at": "2026-12-26T06:08:31.160Z",
           "first_failure_at": null,
           "persistent_failure": false
         }
@@ -11697,7 +11697,7 @@
           "error": null,
           "skipped": false,
           "consecutive_failures": 0,
-          "last_success_at": "2026-12-25T23:11:35.019Z",
+          "last_success_at": "2026-12-26T06:08:31.160Z",
           "first_failure_at": null,
           "persistent_failure": false
         }
@@ -11721,7 +11721,7 @@
           "error": null,
           "skipped": false,
           "consecutive_failures": 0,
-          "last_success_at": "2026-12-25T23:11:35.019Z",
+          "last_success_at": "2026-12-26T06:08:31.160Z",
           "first_failure_at": null,
           "persistent_failure": false
         }
@@ -11745,7 +11745,7 @@
           "error": null,
           "skipped": false,
           "consecutive_failures": 0,
-          "last_success_at": "2026-12-25T23:11:35.019Z",
+          "last_success_at": "2026-12-26T06:08:31.160Z",
           "first_failure_at": null,
           "persistent_failure": false
         }
@@ -11769,7 +11769,7 @@
           "error": null,
           "skipped": false,
           "consecutive_failures": 0,
-          "last_success_at": "2026-12-25T23:11:35.019Z",
+          "last_success_at": "2026-12-26T06:08:31.160Z",
           "first_failure_at": null,
           "persistent_failure": false
         }
@@ -11792,7 +11792,7 @@
           "ats_token": "canisiusuniversity-puzzlehr",
           "error": "iCIMS listing unreachable for canisius-university: search paging failed (fetch failed); sitemap also failed (fetch failed)",
           "skipped": false,
-          "consecutive_failures": 26,
+          "consecutive_failures": 27,
           "last_success_at": "2026-12-17T13:03:51.475Z",
           "first_failure_at": "2026-12-17T22:08:34.129Z",
           "persistent_failure": true
@@ -11817,7 +11817,7 @@
           "error": null,
           "skipped": false,
           "consecutive_failures": 0,
-          "last_success_at": "2026-12-25T23:11:35.019Z",
+          "last_success_at": "2026-12-26T06:08:31.160Z",
           "first_failure_at": null,
           "persistent_failure": false
         }
@@ -11828,12 +11828,12 @@
       "name": "Alabama A and M University",
       "ats_provider": "governmentjobs",
       "ats_token": "aamu",
-      "fetched_jobs": 49,
-      "prefiltered_count": 128,
-      "prefilter_survived_count": 50,
+      "fetched_jobs": 51,
+      "prefiltered_count": 130,
+      "prefilter_survived_count": 51,
       "skipped": false,
       "error": null,
-      "closed_jobs": 4,
+      "closed_jobs": 2,
       "feed_health": [
         {
           "ats_provider": "governmentjobs",
@@ -11841,7 +11841,7 @@
           "error": null,
           "skipped": false,
           "consecutive_failures": 0,
-          "last_success_at": "2026-12-25T23:11:35.019Z",
+          "last_success_at": "2026-12-26T06:08:31.160Z",
           "first_failure_at": null,
           "persistent_failure": false
         }
@@ -11865,7 +11865,7 @@
           "error": null,
           "skipped": false,
           "consecutive_failures": 0,
-          "last_success_at": "2026-12-25T23:11:35.019Z",
+          "last_success_at": "2026-12-26T06:08:31.160Z",
           "first_failure_at": null,
           "persistent_failure": false
         }
@@ -11889,7 +11889,7 @@
           "error": null,
           "skipped": false,
           "consecutive_failures": 0,
-          "last_success_at": "2026-12-25T23:11:35.019Z",
+          "last_success_at": "2026-12-26T06:08:31.160Z",
           "first_failure_at": null,
           "persistent_failure": false
         }
@@ -11913,7 +11913,7 @@
           "error": null,
           "skipped": false,
           "consecutive_failures": 0,
-          "last_success_at": "2026-12-25T23:11:35.019Z",
+          "last_success_at": "2026-12-26T06:08:31.160Z",
           "first_failure_at": null,
           "persistent_failure": false
         }
@@ -11985,7 +11985,7 @@
           "error": null,
           "skipped": false,
           "consecutive_failures": 0,
-          "last_success_at": "2026-12-25T23:11:35.019Z",
+          "last_success_at": "2026-12-26T06:08:31.160Z",
           "first_failure_at": null,
           "persistent_failure": false
         }
@@ -12009,7 +12009,7 @@
           "error": null,
           "skipped": false,
           "consecutive_failures": 0,
-          "last_success_at": "2026-12-25T23:11:35.019Z",
+          "last_success_at": "2026-12-26T06:08:31.160Z",
           "first_failure_at": null,
           "persistent_failure": false
         }
@@ -12033,7 +12033,7 @@
           "error": null,
           "skipped": false,
           "consecutive_failures": 0,
-          "last_success_at": "2026-12-25T23:11:35.019Z",
+          "last_success_at": "2026-12-26T06:08:31.160Z",
           "first_failure_at": null,
           "persistent_failure": false
         }
@@ -12057,7 +12057,7 @@
           "error": null,
           "skipped": false,
           "consecutive_failures": 0,
-          "last_success_at": "2026-12-25T23:11:35.019Z",
+          "last_success_at": "2026-12-26T06:08:31.160Z",
           "first_failure_at": null,
           "persistent_failure": false
         }
@@ -12081,7 +12081,7 @@
           "error": null,
           "skipped": false,
           "consecutive_failures": 0,
-          "last_success_at": "2026-12-25T23:11:35.019Z",
+          "last_success_at": "2026-12-26T06:08:31.160Z",
           "first_failure_at": null,
           "persistent_failure": false
         }
@@ -12105,7 +12105,7 @@
           "error": null,
           "skipped": false,
           "consecutive_failures": 0,
-          "last_success_at": "2026-12-25T23:11:35.019Z",
+          "last_success_at": "2026-12-26T06:08:31.160Z",
           "first_failure_at": null,
           "persistent_failure": false
         }
@@ -12129,7 +12129,7 @@
           "error": null,
           "skipped": false,
           "consecutive_failures": 0,
-          "last_success_at": "2026-12-25T23:11:35.019Z",
+          "last_success_at": "2026-12-26T06:08:31.160Z",
           "first_failure_at": null,
           "persistent_failure": false
         }
@@ -12164,12 +12164,12 @@
       "name": "Governors State University",
       "ats_provider": "governmentjobs",
       "ats_token": "govst",
-      "fetched_jobs": 42,
+      "fetched_jobs": 41,
       "prefiltered_count": 13,
-      "prefilter_survived_count": 43,
+      "prefilter_survived_count": 41,
       "skipped": false,
       "error": null,
-      "closed_jobs": 1,
+      "closed_jobs": 2,
       "feed_health": [
         {
           "ats_provider": "governmentjobs",
@@ -12177,7 +12177,7 @@
           "error": null,
           "skipped": false,
           "consecutive_failures": 0,
-          "last_success_at": "2026-12-25T23:11:35.019Z",
+          "last_success_at": "2026-12-26T06:08:31.160Z",
           "first_failure_at": null,
           "persistent_failure": false
         }
@@ -12189,7 +12189,7 @@
       "ats_provider": "governmentjobs",
       "ats_token": "jsums",
       "fetched_jobs": 36,
-      "prefiltered_count": 81,
+      "prefiltered_count": 78,
       "prefilter_survived_count": 36,
       "skipped": false,
       "error": null,
@@ -12201,7 +12201,7 @@
           "error": null,
           "skipped": false,
           "consecutive_failures": 0,
-          "last_success_at": "2026-12-25T23:11:35.019Z",
+          "last_success_at": "2026-12-26T06:08:31.160Z",
           "first_failure_at": null,
           "persistent_failure": false
         }
@@ -12225,7 +12225,7 @@
           "error": null,
           "skipped": false,
           "consecutive_failures": 0,
-          "last_success_at": "2026-12-25T23:11:35.019Z",
+          "last_success_at": "2026-12-26T06:08:31.160Z",
           "first_failure_at": null,
           "persistent_failure": false
         }
@@ -12284,21 +12284,21 @@
       "name": "Mcneese State University",
       "ats_provider": "governmentjobs",
       "ats_token": "louisiana",
-      "fetched_jobs": 0,
-      "prefiltered_count": 0,
-      "prefilter_survived_count": null,
+      "fetched_jobs": 63,
+      "prefiltered_count": 471,
+      "prefilter_survived_count": 64,
       "skipped": false,
-      "error": "fetch failed",
-      "closed_jobs": 86,
+      "error": null,
+      "closed_jobs": 83,
       "feed_health": [
         {
           "ats_provider": "governmentjobs",
           "ats_token": "louisiana",
-          "error": "fetch failed",
+          "error": null,
           "skipped": false,
-          "consecutive_failures": 2,
-          "last_success_at": "2026-12-25T06:15:40.101Z",
-          "first_failure_at": "2026-12-25T14:00:23.328Z",
+          "consecutive_failures": 0,
+          "last_success_at": "2026-12-26T06:08:31.160Z",
+          "first_failure_at": null,
           "persistent_failure": false
         }
       ]
@@ -12345,7 +12345,7 @@
           "error": null,
           "skipped": false,
           "consecutive_failures": 0,
-          "last_success_at": "2026-12-25T23:11:35.019Z",
+          "last_success_at": "2026-12-26T06:08:31.160Z",
           "first_failure_at": null,
           "persistent_failure": false
         }
@@ -12369,7 +12369,7 @@
           "error": null,
           "skipped": false,
           "consecutive_failures": 0,
-          "last_success_at": "2026-12-25T23:11:35.019Z",
+          "last_success_at": "2026-12-26T06:08:31.160Z",
           "first_failure_at": null,
           "persistent_failure": false
         }
@@ -12380,12 +12380,12 @@
       "name": "Rider University",
       "ats_provider": "governmentjobs",
       "ats_token": "rideru",
-      "fetched_jobs": 7,
+      "fetched_jobs": 6,
       "prefiltered_count": 16,
       "prefilter_survived_count": 7,
       "skipped": false,
       "error": null,
-      "closed_jobs": 4,
+      "closed_jobs": 5,
       "feed_health": [
         {
           "ats_provider": "governmentjobs",
@@ -12393,7 +12393,7 @@
           "error": null,
           "skipped": false,
           "consecutive_failures": 0,
-          "last_success_at": "2026-12-25T23:11:35.019Z",
+          "last_success_at": "2026-12-26T06:08:31.160Z",
           "first_failure_at": null,
           "persistent_failure": false
         }
@@ -12417,7 +12417,7 @@
           "error": null,
           "skipped": false,
           "consecutive_failures": 0,
-          "last_success_at": "2026-12-25T23:11:35.019Z",
+          "last_success_at": "2026-12-26T06:08:31.160Z",
           "first_failure_at": null,
           "persistent_failure": false
         }
@@ -12465,7 +12465,7 @@
           "error": null,
           "skipped": false,
           "consecutive_failures": 0,
-          "last_success_at": "2026-12-25T23:11:35.019Z",
+          "last_success_at": "2026-12-26T06:08:31.160Z",
           "first_failure_at": null,
           "persistent_failure": false
         }
@@ -12513,7 +12513,7 @@
           "error": null,
           "skipped": false,
           "consecutive_failures": 0,
-          "last_success_at": "2026-12-25T23:11:35.019Z",
+          "last_success_at": "2026-12-26T06:08:31.160Z",
           "first_failure_at": null,
           "persistent_failure": false
         }
@@ -12537,7 +12537,7 @@
           "error": null,
           "skipped": false,
           "consecutive_failures": 0,
-          "last_success_at": "2026-12-25T23:11:35.019Z",
+          "last_success_at": "2026-12-26T06:08:31.160Z",
           "first_failure_at": null,
           "persistent_failure": false
         }
@@ -12561,7 +12561,7 @@
           "error": null,
           "skipped": false,
           "consecutive_failures": 0,
-          "last_success_at": "2026-12-25T23:11:35.019Z",
+          "last_success_at": "2026-12-26T06:08:31.160Z",
           "first_failure_at": null,
           "persistent_failure": false
         }
@@ -12585,7 +12585,7 @@
           "error": null,
           "skipped": false,
           "consecutive_failures": 0,
-          "last_success_at": "2026-12-25T23:11:35.019Z",
+          "last_success_at": "2026-12-26T06:08:31.160Z",
           "first_failure_at": null,
           "persistent_failure": false
         }
@@ -12633,7 +12633,7 @@
           "error": null,
           "skipped": false,
           "consecutive_failures": 0,
-          "last_success_at": "2026-12-25T23:11:35.019Z",
+          "last_success_at": "2026-12-26T06:08:31.160Z",
           "first_failure_at": null,
           "persistent_failure": false
         }
@@ -12657,7 +12657,7 @@
           "error": null,
           "skipped": false,
           "consecutive_failures": 0,
-          "last_success_at": "2026-12-25T23:11:35.019Z",
+          "last_success_at": "2026-12-26T06:08:31.160Z",
           "first_failure_at": null,
           "persistent_failure": false
         }
@@ -12681,7 +12681,7 @@
           "error": null,
           "skipped": false,
           "consecutive_failures": 0,
-          "last_success_at": "2026-12-25T23:11:35.019Z",
+          "last_success_at": "2026-12-26T06:08:31.160Z",
           "first_failure_at": null,
           "persistent_failure": false
         }
@@ -12728,7 +12728,7 @@
           "ats_token": "careers-uuhc",
           "error": "iCIMS listing unreachable for university-of-utah: search paging failed (fetch failed); sitemap also failed (fetch failed)",
           "skipped": false,
-          "consecutive_failures": 26,
+          "consecutive_failures": 27,
           "last_success_at": "2026-12-17T13:03:51.475Z",
           "first_failure_at": "2026-12-17T22:08:34.129Z",
           "persistent_failure": true
@@ -12741,7 +12741,7 @@
       "ats_provider": "governmentjobs",
       "ats_token": "uvu",
       "fetched_jobs": 14,
-      "prefiltered_count": 70,
+      "prefiltered_count": 69,
       "prefilter_survived_count": 14,
       "skipped": false,
       "error": null,
@@ -12753,7 +12753,7 @@
           "error": null,
           "skipped": false,
           "consecutive_failures": 0,
-          "last_success_at": "2026-12-25T23:11:35.019Z",
+          "last_success_at": "2026-12-26T06:08:31.160Z",
           "first_failure_at": null,
           "persistent_failure": false
         }
@@ -12777,7 +12777,7 @@
           "error": null,
           "skipped": false,
           "consecutive_failures": 0,
-          "last_success_at": "2026-12-25T23:11:35.019Z",
+          "last_success_at": "2026-12-26T06:08:31.160Z",
           "first_failure_at": null,
           "persistent_failure": false
         }
@@ -12825,7 +12825,7 @@
           "error": null,
           "skipped": false,
           "consecutive_failures": 0,
-          "last_success_at": "2026-12-25T23:11:35.019Z",
+          "last_success_at": "2026-12-26T06:08:31.160Z",
           "first_failure_at": null,
           "persistent_failure": false
         }
@@ -12849,7 +12849,7 @@
           "error": null,
           "skipped": false,
           "consecutive_failures": 0,
-          "last_success_at": "2026-12-25T23:11:35.019Z",
+          "last_success_at": "2026-12-26T06:08:31.160Z",
           "first_failure_at": null,
           "persistent_failure": false
         }
@@ -12873,7 +12873,7 @@
           "error": null,
           "skipped": false,
           "consecutive_failures": 0,
-          "last_success_at": "2026-12-25T23:11:35.019Z",
+          "last_success_at": "2026-12-26T06:08:31.160Z",
           "first_failure_at": null,
           "persistent_failure": false
         }
@@ -12897,7 +12897,7 @@
           "error": null,
           "skipped": false,
           "consecutive_failures": 0,
-          "last_success_at": "2026-12-25T23:11:35.019Z",
+          "last_success_at": "2026-12-26T06:08:31.160Z",
           "first_failure_at": null,
           "persistent_failure": false
         }
@@ -12921,7 +12921,7 @@
           "error": null,
           "skipped": false,
           "consecutive_failures": 0,
-          "last_success_at": "2026-12-25T23:11:35.019Z",
+          "last_success_at": "2026-12-26T06:08:31.160Z",
           "first_failure_at": null,
           "persistent_failure": false
         }
@@ -12945,7 +12945,7 @@
           "error": null,
           "skipped": false,
           "consecutive_failures": 0,
-          "last_success_at": "2026-12-25T23:11:35.019Z",
+          "last_success_at": "2026-12-26T06:08:31.160Z",
           "first_failure_at": null,
           "persistent_failure": false
         }
@@ -12969,7 +12969,7 @@
           "error": null,
           "skipped": false,
           "consecutive_failures": 0,
-          "last_success_at": "2026-12-25T23:11:35.019Z",
+          "last_success_at": "2026-12-26T06:08:31.160Z",
           "first_failure_at": null,
           "persistent_failure": false
         }
@@ -12993,7 +12993,7 @@
           "error": null,
           "skipped": false,
           "consecutive_failures": 0,
-          "last_success_at": "2026-12-25T23:11:35.019Z",
+          "last_success_at": "2026-12-26T06:08:31.160Z",
           "first_failure_at": null,
           "persistent_failure": false
         }
@@ -13017,7 +13017,7 @@
           "error": null,
           "skipped": false,
           "consecutive_failures": 0,
-          "last_success_at": "2026-12-25T23:11:35.019Z",
+          "last_success_at": "2026-12-26T06:08:31.160Z",
           "first_failure_at": null,
           "persistent_failure": false
         }
@@ -13041,7 +13041,7 @@
           "error": null,
           "skipped": false,
           "consecutive_failures": 0,
-          "last_success_at": "2026-12-25T23:11:35.019Z",
+          "last_success_at": "2026-12-26T06:08:31.160Z",
           "first_failure_at": null,
           "persistent_failure": false
         }
@@ -13089,7 +13089,7 @@
           "error": null,
           "skipped": false,
           "consecutive_failures": 0,
-          "last_success_at": "2026-12-25T23:11:35.019Z",
+          "last_success_at": "2026-12-26T06:08:31.160Z",
           "first_failure_at": null,
           "persistent_failure": false
         }
@@ -13112,7 +13112,7 @@
           "ats_token": "careers-benaroyaresearch",
           "error": "iCIMS listing unreachable for benaroya-research-institute-at-virginia-mason: search paging failed (fetch failed); sitemap also failed (fetch failed)",
           "skipped": false,
-          "consecutive_failures": 26,
+          "consecutive_failures": 27,
           "last_success_at": "2026-12-17T13:03:51.475Z",
           "first_failure_at": "2026-12-17T22:08:34.129Z",
           "persistent_failure": true
@@ -13136,7 +13136,7 @@
           "ats_token": "careers-brookings",
           "error": "iCIMS listing unreachable for brookings-institution: search paging failed (fetch failed); sitemap also failed (fetch failed)",
           "skipped": false,
-          "consecutive_failures": 26,
+          "consecutive_failures": 27,
           "last_success_at": "2026-12-17T13:03:51.475Z",
           "first_failure_at": "2026-12-17T22:08:34.129Z",
           "persistent_failure": true
@@ -13161,7 +13161,7 @@
           "error": null,
           "skipped": false,
           "consecutive_failures": 0,
-          "last_success_at": "2026-12-25T23:11:35.019Z",
+          "last_success_at": "2026-12-26T06:08:31.160Z",
           "first_failure_at": null,
           "persistent_failure": false
         }
@@ -13185,7 +13185,7 @@
           "error": null,
           "skipped": false,
           "consecutive_failures": 0,
-          "last_success_at": "2026-12-25T23:11:35.019Z",
+          "last_success_at": "2026-12-26T06:08:31.160Z",
           "first_failure_at": null,
           "persistent_failure": false
         }
@@ -13208,7 +13208,7 @@
           "ats_token": "careers-atcc",
           "error": "iCIMS listing unreachable for american-type-culture-collection-atcc: search paging failed (fetch failed); sitemap also failed (fetch failed)",
           "skipped": false,
-          "consecutive_failures": 26,
+          "consecutive_failures": 27,
           "last_success_at": "2026-12-17T13:03:51.475Z",
           "first_failure_at": "2026-12-17T22:08:34.129Z",
           "persistent_failure": true
@@ -13257,7 +13257,7 @@
           "error": null,
           "skipped": false,
           "consecutive_failures": 0,
-          "last_success_at": "2026-12-25T23:11:35.019Z",
+          "last_success_at": "2026-12-26T06:08:31.160Z",
           "first_failure_at": null,
           "persistent_failure": false
         }
@@ -13280,7 +13280,7 @@
           "ats_token": "careers-riversideresearch",
           "error": "iCIMS listing unreachable for riverside-research-institute: search paging failed (fetch failed); sitemap also failed (fetch failed)",
           "skipped": false,
-          "consecutive_failures": 26,
+          "consecutive_failures": 27,
           "last_success_at": "2026-12-17T13:03:51.475Z",
           "first_failure_at": "2026-12-17T22:08:34.129Z",
           "persistent_failure": true
@@ -13329,7 +13329,7 @@
           "error": null,
           "skipped": false,
           "consecutive_failures": 0,
-          "last_success_at": "2026-12-25T23:11:35.019Z",
+          "last_success_at": "2026-12-26T06:08:31.160Z",
           "first_failure_at": null,
           "persistent_failure": false
         }
@@ -13338,11 +13338,11 @@
   ],
   "supabase_sync": {
     "mode": "diff",
-    "upserted": 27,
-    "deleted": 89,
+    "upserted": 57,
+    "deleted": 0,
     "retained_for_triage": 138,
-    "unchanged": 26652,
-    "total": 26679
+    "unchanged": 26636,
+    "total": 26693
   },
   "supabase_sync_status": "ok"
 }
