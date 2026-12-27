@@ -72,7 +72,18 @@
    * these providers still degrades the run, and other vendors are unchanged. */
   const OUTAGE_WARNING_PROVIDERS = ['icims'];
 
+  /* A vendor's DNS saying its tenants' names have no address is the vendor
+   * down, whichever vendor it is (owner's call, 2026-12-26: "I don't want it
+   * to fail anymore"). From about 2026-12-20 every *.icims.com career site
+   * pointed to dist-sdl-prd.cloud.icims.tools, which had no address on any
+   * resolver, so the 504s turned into "fetch failed: ENOTFOUND" and the run
+   * failed on every refresh again. */
+  function isDnsOutage(circuit) {
+    return String((circuit && circuit.signature) || '') === 'dns:ENOTFOUND';
+  }
+
   function isWarningOutage(circuit) {
+    if (isDnsOutage(circuit)) return true;
     return OUTAGE_WARNING_PROVIDERS.includes(circuit && circuit.provider)
       && /^http:5\d\d$/.test(String((circuit && circuit.signature) || ''));
   }
@@ -81,17 +92,30 @@
   // degrades a run and what is only a warning outage.
   function outageSplit(report) {
     const circuits = Array.isArray(report && report.provider_circuits) ? report.provider_circuits : [];
-    const warnings = circuits.filter(isWarningOutage);
+    const employers = (report && report.employers) || [];
+    let warnings = circuits.filter(isWarningOutage);
+    /* A DNS outage is only believable while the other vendors answered. If
+     * most of them failed too, the runner lost its DNS, and that degrades the
+     * run like any other broken refresh. */
+    const dnsProviders = new Set(warnings.filter(isDnsOutage).map((circuit) => circuit.provider));
+    if (dnsProviders.size) {
+      const others = employers.filter((entry) => !dnsProviders.has(entry.ats_provider) && !entry.skipped);
+      const healthy = others.filter((entry) => !entry.error).length;
+      if (!others.length || healthy * 2 < others.length) {
+        warnings = warnings.filter((circuit) => !isDnsOutage(circuit));
+      }
+    }
     const outageProviders = new Set(warnings.map((circuit) => circuit.provider));
-    const outageErrored = ((report && report.employers) || [])
+    const outageErrored = employers
       .filter((entry) => entry.error && outageProviders.has(entry.ats_provider)).length;
     return {
-      critical: circuits.filter((circuit) => !isWarningOutage(circuit)),
+      critical: circuits.filter((circuit) => !warnings.includes(circuit)),
       warnings,
+      outageProviders,
       outageErrored,
       errored: Math.max(0, Number((report && report.errored_employers) || 0) - outageErrored)
     };
   }
 
-  return { FAILURE_THRESHOLD, updateFeedHealth, failures, persistentFailures, forJob, retryDelay, OUTAGE_WARNING_PROVIDERS, isWarningOutage, outageSplit };
+  return { FAILURE_THRESHOLD, updateFeedHealth, failures, persistentFailures, forJob, retryDelay, OUTAGE_WARNING_PROVIDERS, isDnsOutage, isWarningOutage, outageSplit };
 }));
