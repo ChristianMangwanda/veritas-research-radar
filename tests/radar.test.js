@@ -3648,6 +3648,96 @@ function testProviderBreaker() {
   assert.strictEqual(flaky.openSignature('workday'), null);
 }
 
+async function testDroppedFeeds() {
+  const {
+    liveFeeds, fetchEmployerJobs, applyJobLifecycle, unreadFeedPrefixes, detectRecallAnomalies,
+    workdayReadingReport, validateEmployer, hostLane, providerLane
+  } = require('../radar/scripts/refresh.js');
+  const FeedHealth = require('../radar/public/feed-health.js');
+  const dropped = { on: '2026-12-27', reason: 'cluster refuses the runner', last_read: '2026-11-15T19:06:25.529Z' };
+  const solo = {
+    id: 'solo-u', name: 'Solo University', type: 'institution_of_higher_education', cap_exempt_status: 'likely',
+    evidence_sources: ['manual'], careers_url: 'https://solo.wd1.myworkdayjobs.com/x',
+    ats_provider: 'workday', ats_token: 'solo', ats_config: { host: 'solo.wd1.myworkdayjobs.com', tenant: 'solo', site: 'x' },
+    ats_dropped: dropped
+  };
+  const dual = {
+    ...solo, id: 'dual-u', name: 'Dual University', ats_token: 'dual',
+    ats_config: { host: 'dual.wd1.myworkdayjobs.com', tenant: 'dual', site: 'x' },
+    secondary_ats_feeds: [{ ats_provider: 'interfolio', ats_token: 'dual', ats_config: { tenant_id: 9 } }]
+  };
+
+  // A dropped primary is never fetched, and is not an outage or a skip.
+  assert.deepStrictEqual(liveFeeds(solo), []);
+  let called = 0;
+  let result = await fetchEmployerJobs(solo, { workday: async () => { called += 1; return []; } });
+  assert.strictEqual(called, 0, 'a dropped Workday feed is not read');
+  assert.strictEqual(result.skipped, false);
+  assert.strictEqual(result.error, null);
+  assert.deepStrictEqual(result.feeds, []);
+  assert.strictEqual(hostLane(solo), null);
+  assert.strictEqual(providerLane(solo), null);
+
+  // Its old postings close: the employer counts as read with nothing open.
+  const now = '2026-12-27T12:00:00.000Z';
+  const previousJobs = [
+    { id: 'workday:solo:1', employer_id: 'solo-u', status: 'active' },
+    { id: 'workday:dual:1', employer_id: 'dual-u', status: 'active' },
+    { id: 'interfolio:dual:7', employer_id: 'dual-u', status: 'active' }
+  ];
+  const outcomeOf = (r) => ({ attempted: !r.skipped, ok: !r.error, carryPrefixes: unreadFeedPrefixes(r) });
+  const soloOutcome = outcomeOf(result);
+
+  // The other feed of a two-feed employer is still read, and is labeled as itself.
+  result = await fetchEmployerJobs(dual, {
+    workday: async () => { called += 1; return []; },
+    interfolio: async () => [{ id: 'interfolio:dual:7', employer_id: 'dual-u', url: 'u', description_text: 'd' }]
+  });
+  assert.strictEqual(called, 0);
+  assert.strictEqual(result.feeds.length, 1);
+  assert.strictEqual(result.feeds[0].ats_provider, 'interfolio');
+  assert.strictEqual(hostLane(dual), 'interfolio:dual');
+  assert.strictEqual(providerLane(dual), 'interfolio');
+  const lifecycle = applyJobLifecycle({
+    previousJobs,
+    fetchedJobs: result.jobs,
+    employerOutcomes: new Map([['solo-u', soloOutcome], ['dual-u', outcomeOf(result)]]),
+    now
+  });
+  const status = Object.fromEntries(lifecycle.map((job) => [job.id, job.status]));
+  assert.deepStrictEqual(status, { 'interfolio:dual:7': 'active', 'workday:solo:1': 'closed', 'workday:dual:1': 'closed' });
+
+  // No feed-health entry, no recall alarm, and no place in the Workday summary.
+  const rows = [
+    { employer_id: 'solo-u', name: 'Solo University', ats_provider: 'workday', ats_token: 'solo', ats_dropped: true, fetched_jobs: 0, skipped: false, error: null, feeds: [] },
+    { employer_id: 'dual-u', name: 'Dual University', ats_provider: 'workday', ats_token: 'dual', ats_dropped: true, fetched_jobs: 1, skipped: false, error: null,
+      feeds: [{ ats_provider: 'interfolio', ats_token: 'dual', ok: true, skipped: false, error: null, fetchedCount: 1 }] }
+  ];
+  const previousReport = { refreshed_at: '2026-12-27T06:00:00.000Z', employers: [{ employer_id: 'solo-u', feed_health: [
+    { ats_provider: 'workday', ats_token: 'solo', skipped: true, consecutive_failures: 63, last_success_at: dropped.last_read, persistent_failure: true }
+  ] }] };
+  FeedHealth.updateFeedHealth(rows, previousReport, now);
+  assert.deepStrictEqual(rows[0].feed_health, []);
+  assert.deepStrictEqual(rows[1].feed_health.map((feed) => feed.ats_provider), ['interfolio']);
+  assert.strictEqual(FeedHealth.persistentFailures({ employers: rows }).length, 0, 'the dead-man switch has nothing to report');
+  const outcomes = new Map([['solo-u', soloOutcome]]);
+  assert.deepStrictEqual(detectRecallAnomalies({ previousJobs: [...Array(20)].map((_, i) => ({ id: `workday:solo:${i}`, employer_id: 'solo-u', status: 'active' })),
+    employerReports: [rows[0]], employerOutcomes: outcomes }), [], 'dropping a feed is not a recall loss');
+  const reading = workdayReadingReport([...rows, { employer_id: 'live-u', ats_provider: 'workday', skipped: false, error: null,
+    feed_health: [{ ats_provider: 'workday', last_success_at: now }] }], null);
+  assert.strictEqual(reading.tenants, 1, 'dropped tenants are not Workday tenants any more');
+  assert.strictEqual(reading.read, 1);
+
+  // A drop needs a feed to drop and a reason a person can read.
+  assert.doesNotThrow(() => validateEmployer(solo));
+  assert.throws(() => validateEmployer({ ...solo, ats_dropped: { on: '2026-12-27' } }), /ats_dropped/);
+  assert.throws(() => validateEmployer({ ...solo, ats_provider: null, ats_token: null, ats_config: undefined }), /ats_dropped/);
+
+  // Every drop in the registry passes the same check.
+  const registry = JSON.parse(fs.readFileSync(path.resolve(__dirname, '../radar/employers.json'), 'utf8'));
+  for (const employer of registry.filter((entry) => entry.ats_dropped)) validateEmployer(employer);
+}
+
 function testDnsOutageSignature() {
   const { createProviderBreaker, breakerSignature, labelNetworkError, notYetReported } = require('../radar/scripts/refresh.js');
 
@@ -5470,6 +5560,7 @@ async function main() {
   await testRefreshPool();
   testProviderBreaker();
   testDnsOutageSignature();
+  await testDroppedFeeds();
   testPageUpAdapter();
   testAdpAdapter();
   testCsodAdapter();
