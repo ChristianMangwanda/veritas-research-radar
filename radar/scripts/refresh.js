@@ -157,6 +157,16 @@ async function pushNtfy({ title, body, tags = 'satellite' }) {
 }
 
 /**
+ * The entries of `current` that `previous` (the last run's report list) did
+ * not already contain, by key. A missing or malformed previous list means
+ * everything is new, so a first run or a lost report still alerts.
+ */
+function notYetReported(current, previous, keyOf) {
+  const seen = new Set((Array.isArray(previous) ? previous : []).map(keyOf));
+  return (Array.isArray(current) ? current : []).filter((entry) => !seen.has(keyOf(entry)));
+}
+
+/**
  * Merges the generated enrichment overlay onto the hand-curated registry.
  * Upgrades cap_exempt_status (never downgrades), unions evidence, attaches
  * the score — and never touches identity fields. Missing overlay -> no-op.
@@ -389,6 +399,22 @@ function isRetryableFetchError(error) {
   return error.status === undefined || error.status === 429 || error.status === 408 || error.status >= 500;
 }
 
+/* Node's fetch reports every network failure as the bare "fetch failed" and
+ * keeps the reason in error.cause. Put the code (ENOTFOUND, ECONNRESET, ...)
+ * into the message, so the report says why a feed failed and breakerSignature
+ * can tell a vendor whose own DNS stopped answering for its tenants from a
+ * runner that lost its network. Observed 2026-12-20 onward: every *.icims.com
+ * career site pointed to a name with no address, and the run only saw
+ * "fetch failed". */
+function labelNetworkError(error) {
+  const code = error?.cause?.code;
+  if (error && error.status === undefined && typeof code === 'string'
+    && error.message === 'fetch failed') {
+    error.message = `fetch failed: ${code}`;
+  }
+  return error;
+}
+
 async function fetchJson(url, options = {}) {
   const { method = 'GET', body, retries = 1, retryDelayMs = 1000, headers = {} } = options;
   let lastError;
@@ -428,6 +454,7 @@ async function fetchJson(url, options = {}) {
         throw error;
       }
     } catch (error) {
+      labelNetworkError(error);
       lastError = error;
       if (attempt < retries && isRetryableFetchError(error)) {
         await sleep(FeedHealth.retryDelay(error, attempt, retryDelayMs));
@@ -1758,6 +1785,7 @@ async function fetchText(url, options = {}) {
       }
       return await response.text();
     } catch (error) {
+      labelNetworkError(error);
       lastError = error;
       if (attempt < retries && isRetryableFetchError(error)) {
         await sleep(FeedHealth.retryDelay(error, attempt, retryDelayMs));
@@ -3085,16 +3113,21 @@ function createProviderPacer(delayMs = EMPLOYER_DELAY_MS, overrides = PROVIDER_D
  * provider has gone down rather than one tenant.
  *
  * Only failures a vendor produces IDENTICALLY across unrelated tenants count:
- * a challenge page served as a 200, or the same HTTP status everywhere. Network
- * errors and timeouts deliberately return null — a wedged CI runner shows up as
- * timeouts on everything, and mistaking that for a vendor outage would stop the
- * refresh from even trying.
+ * a challenge page served as a 200, the same HTTP status everywhere, or the
+ * vendor's DNS answering that its tenants' names have no address (ENOTFOUND).
+ * Other network errors and timeouts deliberately return null: a wedged CI
+ * runner shows up as timeouts or EAI_AGAIN on everything, and mistaking that
+ * for a vendor outage would stop the refresh from even trying. ENOTFOUND is a
+ * definite answer from the vendor's own DNS, not a missing network; and
+ * FeedHealth.outageSplit still treats a DNS outage as the runner's fault when
+ * the other vendors did not answer either.
  */
 function breakerSignature(errorText) {
   const text = String(errorText || '');
   if (/non-JSON response/.test(text)) return 'non-json';
   const status = /HTTP (\d{3})/.exec(text);
-  return status ? `http:${status[1]}` : null;
+  if (status) return `http:${status[1]}`;
+  return /\bENOTFOUND\b/.test(text) ? 'dns:ENOTFOUND' : null;
 }
 
 /**
@@ -3439,27 +3472,39 @@ async function runRefresh() {
   if (report.errored_employers) {
     console.log(`${report.errored_employers} employers had fetch errors; see ${path.relative(ROOT, REPORT_PATH)}`);
   }
+  /* Every alarm below describes a state, and a state that lasts is not news:
+   * the log says it on every run, but the phone only hears about entries the
+   * previous run did not already report. One over-filtered college or one
+   * vendor outage used to push every six hours for as long as it lasted. */
+  const recallNews = notYetReported(recallAnomalies, previousReport?.recall_anomalies,
+    (a) => a.employer_id || a.name);
   if (recallAnomalies.length) {
     const summary = recallAnomalies
       .map((a) => `${a.name} (${a.previous_active} → 0)`)
       .join(', ');
     console.warn(`Zero-job recall alarm: ${recallAnomalies.length} employer(s) dropped to zero on an OK fetch: ${summary}`);
+  }
+  if (recallNews.length) {
     await pushNtfy({
-      title: `Radar recall alarm: ${recallAnomalies.length} feed(s) went to zero`,
-      body: recallAnomalies
+      title: `Radar recall alarm: ${recallNews.length} feed(s) went to zero`,
+      body: recallNews
         .map((a) => `• ${a.name} [${a.ats_provider || 'n/a'}]: ${a.previous_active} active → 0`)
         .join('\n'),
       tags: 'warning'
     });
   }
+  const prefilterNews = notYetReported(prefilterAnomalies, previousReport?.prefilter_anomalies,
+    (a) => a.employer_id || a.name);
   if (prefilterAnomalies.length) {
     const summary = prefilterAnomalies
       .map((a) => `${a.name} (${a.prefiltered_count} excluded, ${a.fetched_jobs} fetched)`)
       .join(', ');
     console.warn(`Prefilter alarm: ${prefilterAnomalies.length} employer(s) excluded almost every title this run: ${summary}`);
+  }
+  if (prefilterNews.length) {
     await pushNtfy({
-      title: `Radar prefilter alarm: ${prefilterAnomalies.length} feed(s) look over-filtered`,
-      body: prefilterAnomalies
+      title: `Radar prefilter alarm: ${prefilterNews.length} feed(s) look over-filtered`,
+      body: prefilterNews
         .map((a) => `• ${a.name} [${a.ats_provider || 'n/a'}]: ${a.prefiltered_count} excluded vs ${a.fetched_jobs} fetched`)
         .join('\n'),
       tags: 'warning'
@@ -3467,19 +3512,24 @@ async function runRefresh() {
   }
   const trippedCircuits = report.provider_circuits;
   if (trippedCircuits.length) {
-    // Deliberately loud. This also pushes errored_employers well past the
-    // dead-man threshold, which is correct — a vendor answering the same way
-    // for every tenant is exactly the thing nobody should learn about a week
-    // later from a dashboard that quietly stopped changing.
+    // Deliberately loud the first time. A vendor answering the same way for
+    // every tenant is exactly the thing nobody should learn about a week later
+    // from a dashboard that quietly stopped changing.
     const summary = trippedCircuits.map((c) => `${c.provider} (${c.signature})`).join(', ');
     console.warn(`Provider circuit opened: ${summary} — remaining tenants skipped, their jobs carried forward.`);
-    // A warning outage alone (FeedHealth.isWarningOutage) is pushed as a warning, not an alarm.
-    const onlyWarnings = trippedCircuits.every((c) => FeedHealth.isWarningOutage(c));
+  }
+  const circuitNews = notYetReported(trippedCircuits, previousReport?.provider_circuits,
+    (c) => `${c.provider} ${c.signature}`);
+  if (circuitNews.length) {
+    // A warning outage alone (FeedHealth.outageSplit) is pushed as a warning, not an alarm.
+    const { warnings } = FeedHealth.outageSplit(report);
+    const isWarning = (c) => warnings.includes(c);
+    const onlyWarnings = circuitNews.every(isWarning);
     await pushNtfy({
-      title: `${onlyWarnings ? 'Radar warning, vendor outage' : 'Radar provider outage'}: ${summary}`,
-      body: trippedCircuits
+      title: `${onlyWarnings ? 'Radar warning, vendor outage' : 'Radar provider outage'}: ${circuitNews.map((c) => `${c.provider} (${c.signature})`).join(', ')}`,
+      body: circuitNews
         .map((c) => `• ${c.provider}: multiple unrelated tenants returned ${c.signature}; remaining tenants not queried`
-          + (FeedHealth.isWarningOutage(c) ? ' (warning only: the run is not degraded by it)' : ''))
+          + (isWarning(c) ? ' (warning only: the run is not degraded by it; no repeat alert while it lasts)' : ''))
         .join('\n'),
       tags: onlyWarnings ? 'warning' : 'rotating_light'
     });
@@ -3635,6 +3685,8 @@ module.exports = {
   createProviderPacer,
   createProviderBreaker,
   breakerSignature,
+  labelNetworkError,
+  notYetReported,
   parsePeopleAdminAtom,
   mapPeopleAdminEntry,
   fetchPeopleAdminJobs,

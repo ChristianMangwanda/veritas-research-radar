@@ -3648,6 +3648,37 @@ function testProviderBreaker() {
   assert.strictEqual(flaky.openSignature('workday'), null);
 }
 
+function testDnsOutageSignature() {
+  const { createProviderBreaker, breakerSignature, labelNetworkError, notYetReported } = require('../radar/scripts/refresh.js');
+
+  // Node's fetch hides the reason in error.cause; the message must carry it.
+  const dns = labelNetworkError(Object.assign(new TypeError('fetch failed'), { cause: { code: 'ENOTFOUND' } }));
+  assert.strictEqual(dns.message, 'fetch failed: ENOTFOUND');
+  const http = Object.assign(new Error('HTTP 504 Gateway Time-out'), { status: 504, cause: { code: 'X' } });
+  assert.strictEqual(labelNetworkError(http).message, 'HTTP 504 Gateway Time-out', 'an HTTP error keeps its message');
+  assert.strictEqual(labelNetworkError(new TypeError('fetch failed')).message, 'fetch failed', 'no cause, no change');
+
+  // The vendor's DNS saying "no such address" is the vendor. A runner that lost
+  // its network looks like EAI_AGAIN, resets or timeouts, which never count.
+  const icims = 'iCIMS listing unreachable for x: search paging failed (fetch failed: ENOTFOUND); sitemap also failed (fetch failed: ENOTFOUND)';
+  assert.strictEqual(breakerSignature(icims), 'dns:ENOTFOUND');
+  assert.strictEqual(breakerSignature('fetch failed: ENOTFOUND'), 'dns:ENOTFOUND');
+  assert.strictEqual(breakerSignature('search paging failed (HTTP 504 Gateway Time-out); sitemap also failed (fetch failed: ENOTFOUND)'), 'http:504');
+  for (const text of ['fetch failed: EAI_AGAIN', 'fetch failed: ECONNRESET', 'fetch failed: UND_ERR_CONNECT_TIMEOUT']) {
+    assert.strictEqual(breakerSignature(text), null, `${text} must not count as a vendor outage`);
+  }
+  const breaker = createProviderBreaker({ threshold: 5 });
+  for (const id of ['a', 'b', 'c', 'd', 'e']) breaker.record('icims', id, icims);
+  assert.strictEqual(breaker.openSignature('icims'), 'dns:ENOTFOUND');
+
+  // Alarms push only what the previous run did not already report.
+  const previous = [{ employer_id: 'bank-street' }, { employer_id: 'blinn' }];
+  const current = [{ employer_id: 'bank-street' }, { employer_id: 'blinn' }, { employer_id: 'new-one' }];
+  assert.deepStrictEqual(notYetReported(current, previous, (a) => a.employer_id), [{ employer_id: 'new-one' }]);
+  assert.deepStrictEqual(notYetReported(current, null, (a) => a.employer_id), current, 'no previous report: all new');
+  assert.deepStrictEqual(notYetReported(current, current, (a) => a.employer_id), []);
+}
+
 function testFitAudit() {
   const { histogram, variantCeilings, sampleBlocked, seededShuffle, parseArgs } = require('../radar/scripts/fit-audit.js');
 
@@ -5037,6 +5068,60 @@ function testDeadmanExitContract() {
   run({ GITHUB_STEP_SUMMARY: summaryPath });
   assert(/Radar dead-man alert/.test(fs.readFileSync(summaryPath, 'utf8')), 'step summary must carry the alert');
 
+  // With a memory file, a problem that lasts pages once, not every two hours.
+  const counterStub = path.join(root, 'ntfy-count.js');
+  const pushLog = path.join(root, 'pushes.txt');
+  fs.writeFileSync(counterStub, `globalThis.fetch = async (url, init) => { require('fs').appendFileSync(${JSON.stringify(pushLog)}, String(init.body).replace(/\\n/g, ' ') + '\\n'); return { ok: true, status: 200, statusText: 'OK' }; };\n`);
+  const statePath = path.join(root, 'state', 'deadman.json');
+  const remembered = (extraEnv = {}) => run({ NTFY_TOPIC: 'test-topic', NODE_OPTIONS: `--require ${counterStub}`,
+    DEADMAN_STATE_PATH: statePath, ...extraEnv });
+  const pushes = () => (fs.existsSync(pushLog) ? fs.readFileSync(pushLog, 'utf8').trim().split('\n').filter(Boolean) : []);
+  const broken = (id) => ({ employer_id: id, name: id, feed_health: [{ ats_provider: 'workday', ats_token: id,
+    error: 'HTTP 503', consecutive_failures: 4, persistent_failure: true }] });
+  writeReport({ employers: [broken('one')] });
+  assert.strictEqual(remembered().status, 0);
+  assert.strictEqual(pushes().length, 1, 'the first check sends the problem');
+  assert.strictEqual(remembered().status, 0);
+  assert.strictEqual(remembered().status, 0);
+  assert.strictEqual(pushes().length, 1, 'the same open problem is not sent again');
+  writeReport({ employers: [broken('one'), broken('two')] });
+  assert.strictEqual(remembered().status, 0);
+  assert.strictEqual(pushes().length, 2, 'a new problem is sent');
+  assert.match(pushes()[1], /two \(workday\).*1 problem\(s\) already reported/);
+  assert.doesNotMatch(pushes()[1], /one \(workday\)/, 'the old problem is not repeated in full');
+  assert.strictEqual(remembered({ DEADMAN_REMIND_HOURS: '0.000001' }).status, 0);
+  assert.strictEqual(pushes().length, 3, 'a problem still open after the reminder interval is sent again');
+  writeReport();
+  assert.strictEqual(remembered().status, 0);
+  writeReport({ employers: [broken('one')] });
+  assert.strictEqual(remembered().status, 0);
+  assert.strictEqual(pushes().length, 4, 'a problem that cleared and came back is sent again');
+  // Undelivered alerts are not remembered: the next check tries again.
+  const undeliveredState = path.join(root, 'state', 'undelivered.json');
+  writeReport({ employers: [broken('three')] });
+  assert.strictEqual(run({ DEADMAN_STATE_PATH: undeliveredState }).status, 1);
+  assert.deepStrictEqual(JSON.parse(fs.readFileSync(undeliveredState, 'utf8')).alerted, {});
+
+  // A vendor-wide DNS outage is a warning: its tenants are neither "errored"
+  // nor persistently broken feeds, while the other vendors answered.
+  const icimsDown = Array.from({ length: 21 }, (_, i) => ({ employer_id: `i${i}`, name: `i${i}`, ats_provider: 'icims',
+    error: 'fetch failed: ENOTFOUND', feed_health: [{ ats_provider: 'icims', ats_token: `i${i}`,
+      error: 'fetch failed: ENOTFOUND', consecutive_failures: 12, persistent_failure: true }] }));
+  const healthyOthers = Array.from({ length: 30 }, (_, i) => ({ employer_id: `g${i}`, name: `g${i}`, ats_provider: 'greenhouse' }));
+  writeReport({ errored_employers: 21, employers: [...icimsDown, ...healthyOthers],
+    provider_circuits: [{ provider: 'icims', signature: 'dns:ENOTFOUND' }] });
+  const outage = run();
+  assert.strictEqual(outage.status, 0, 'an iCIMS DNS outage alone must not alarm');
+  assert.match(outage.stdout, /Warning: icims outage \(dns:ENOTFOUND\)/);
+
+  // Rested feeds (not tried on the last refresh) are one line per vendor, not one per school.
+  const restedFeed = (id) => ({ employer_id: id, name: id, feed_health: [{ ats_provider: 'workday', ats_token: id,
+    error: null, skipped: true, consecutive_failures: 40, persistent_failure: true, last_success_at: `2026-11-1${id.length}T00:00:00.000Z` }] });
+  writeReport({ employers: [restedFeed('a'), restedFeed('bb'), restedFeed('ccc')] });
+  const restedRun = run();
+  assert.match(restedRun.stdout, /3 workday feed\(s\) not read since they last failed.*oldest success 2026-11-11/);
+  assert.doesNotMatch(restedRun.stdout, /consecutive failed refreshes/);
+
   // An unreadable report is still a failure, not a silent pass.
   fs.writeFileSync(reportPath, 'not json');
   assert.strictEqual(run().status, 1, 'an unreadable report must fail the run');
@@ -5384,6 +5469,7 @@ async function main() {
   testProfileV2();
   await testRefreshPool();
   testProviderBreaker();
+  testDnsOutageSignature();
   testPageUpAdapter();
   testAdpAdapter();
   testCsodAdapter();

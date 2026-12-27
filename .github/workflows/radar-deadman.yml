@@ -28,15 +28,32 @@ jobs:
       - uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020 # v7.0.0
         with:
           node-version: "24"
+      # Which problems were already sent, so a problem that lasts pages once (and
+      # again weekly) instead of every two hours. Restores the newest saved copy.
+      - name: Restore alert memory
+        continue-on-error: true
+        uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: ${{ runner.temp }}/deadman-state
+          key: radar-deadman-state-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: radar-deadman-state-
       - name: Check pipeline liveness
         id: health
         run: node radar/scripts/deadman-check.js
         env:
           NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
+          DEADMAN_STATE_PATH: ${{ runner.temp }}/deadman-state/state.json
           # The refresh runs every 6 hours, but GitHub can start it hours late and a
           # run can take ~1.5 hours. At the default 8 hours a single late run tripped
           # the alarm (2026-10-07, 8.8h). 13 hours means two refreshes in a row were missed.
           DEADMAN_MAX_AGE_HOURS: "13"
+      - name: Save alert memory
+        if: always()
+        continue-on-error: true
+        uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: ${{ runner.temp }}/deadman-state
+          key: radar-deadman-state-${{ github.run_id }}-${{ github.run_attempt }}
       - name: Alert on failure
         # The checker sends a detailed health alert itself. Use this generic
         # fallback only when that delivery did not succeed (including crashes

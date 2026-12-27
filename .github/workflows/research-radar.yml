@@ -14,6 +14,8 @@ jobs:
     timeout-minutes: 90
     permissions:
       contents: write
+      # Read-only, for the failure alert to see how the previous run ended.
+      actions: read
     # The group covers every job that writes Supabase or commits radar data, so
     # their pushes serialize instead of racing to a non-fast-forward failure. It
     # is declared per JOB, not per workflow. queue:max preserves every pending
@@ -110,8 +112,19 @@ jobs:
           WORKFLOW_NAME: ${{ github.workflow }}
           REF_NAME: ${{ github.ref_name }}
           RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+          GH_TOKEN: ${{ github.token }}
         run: |
           [ -z "$NTFY_TOPIC" ] && { echo "NTFY_TOPIC not set; skipping alert"; exit 0; }
+          # One push when the refresh starts failing, not one every six hours
+          # while it stays broken (owner's call, 2026-12-26). The dead-man switch
+          # still sends each new problem it finds in the committed report. If the
+          # previous run cannot be read, alert anyway.
+          previous=$(gh api "repos/$GITHUB_REPOSITORY/actions/workflows/research-radar.yml/runs?branch=main&status=completed&per_page=1" \
+            --jq '.workflow_runs[0].conclusion' 2>/dev/null || true)
+          if [ "$previous" = "failure" ]; then
+            echo "The previous refresh also failed and was already alerted; not alerting again."
+            exit 0
+          fi
           curl -sS -H "Title: $WORKFLOW_NAME failed" \
             -H "Tags: rotating_light" \
             -d "Workflow '$WORKFLOW_NAME' failed on $REF_NAME. Run: $RUN_URL" \

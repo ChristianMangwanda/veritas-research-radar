@@ -87,3 +87,28 @@ test('an iCIMS-wide 5xx outage warns but does not degrade the run', () => {
   assert(criticalRefreshProblems({ ...outage, errored_employers: 33, employers: [...employers, ...others] })
     .some((problem) => /11 employers errored/.test(problem)));
 });
+
+test('a vendor-wide DNS outage warns, unless the runner lost DNS for everyone', () => {
+  const { refreshWarnings } = require('../radar/scripts/refresh.js');
+  const down = Array.from({ length: 21 }, (_, i) => ({ employer_id: `i${i}`, ats_provider: 'icims',
+    error: 'iCIMS listing unreachable: search paging failed (fetch failed: ENOTFOUND)' }));
+  const ok = Array.from({ length: 40 }, (_, i) => ({ employer_id: `g${i}`, ats_provider: 'greenhouse', error: null }));
+  const circuit = { provider: 'icims', signature: 'dns:ENOTFOUND' };
+  const outage = { errored_employers: 21, recall_anomalies: [], supabase_sync_status: 'ok',
+    employers: [...down, ...ok], provider_circuits: [circuit] };
+  assert.equal(health.isWarningOutage(circuit), true);
+  assert.equal(health.isWarningOutage({ provider: 'oracle', signature: 'dns:ENOTFOUND' }), true, 'any vendor whose DNS is gone');
+  const split = health.outageSplit(outage);
+  assert.equal(split.errored, 0);
+  assert.deepEqual(split.critical, []);
+  assert.deepEqual(criticalRefreshProblems(outage), [], 'the 2026-12-20 iCIMS case must not fail the run');
+  assert.match(refreshWarnings(outage)[0], /icims outage \(dns:ENOTFOUND.*21 tenant/);
+
+  // Most other vendors failing too means the runner, not iCIMS.
+  const broken = ok.map((entry, i) => (i < 25 ? { ...entry, error: 'fetch failed: ENOTFOUND' } : entry));
+  const runner = { ...outage, errored_employers: 46, employers: [...down, ...broken],
+    provider_circuits: [circuit, { provider: 'greenhouse', signature: 'dns:ENOTFOUND' }] };
+  const problems = criticalRefreshProblems(runner);
+  assert(problems.some((problem) => /circuit/.test(problem)), 'a runner without DNS must still degrade the run');
+  assert(problems.some((problem) => /46 employers errored/.test(problem)));
+});
