@@ -48,7 +48,8 @@ function detectRecallAnomalies({ previousJobs, employerReports, employerOutcomes
     const before = previousActive.get(report.employer_id) || 0;
     const outcome = employerOutcomes.get(report.employer_id);
     const okFetch = Boolean(outcome && outcome.attempted && outcome.ok);
-    if (okFetch && report.fetched_jobs === 0 && before >= minActive) {
+    // A dropped feed (ats_dropped) going to zero is the point, not a recall loss.
+    if (okFetch && !report.ats_dropped && report.fetched_jobs === 0 && before >= minActive) {
       anomalies.push({
         employer_id: report.employer_id,
         name: report.name,
@@ -702,7 +703,7 @@ function workdayReadOrder(workdayEmployers, previousReport) {
 }
 
 function workdayReadingReport(employerReports, gate) {
-  const rows = employerReports.filter((entry) => entry.ats_provider === 'workday');
+  const rows = employerReports.filter((entry) => entry.ats_provider === 'workday' && !entry.ats_dropped);
   const lastReads = rows
     .map((entry) => (entry.feed_health || []).find((health) => health.ats_provider === 'workday')?.last_success_at)
     .filter(Boolean)
@@ -805,6 +806,9 @@ function validateEmployer(employer) {
   const label = `Employer ${employer.id}`;
   if (employer.ats_provider) {
     validateAtsFeedConfig(label, employer.ats_provider, employer.ats_token, employer.ats_config);
+  }
+  if (employer.ats_dropped && (!employer.ats_provider || typeof employer.ats_dropped.reason !== 'string' || !employer.ats_dropped.reason)) {
+    throw new Error(`${label} has ats_dropped without a primary feed to drop or a reason`);
   }
   (employer.secondary_ats_feeds || []).forEach((feed, index) => {
     validateAtsFeedConfig(`${label} secondary_ats_feeds[${index}]`, feed.ats_provider, feed.ats_token, feed.ats_config);
@@ -2919,13 +2923,29 @@ const SUPPORTED_ATS_PROVIDERS = Object.keys(ATS_FETCHERS);
 // Workday "Staff" site plus a 353-posting Interfolio faculty board the
 // registry couldn't represent at all before this). secondary_ats_feeds is
 // optional and absent for nearly every employer.
-async function fetchEmployerJobs(employer, fetchers = ATS_FETCHERS) {
-  const descriptors = [
-    { ats_provider: employer.ats_provider, ats_token: employer.ats_token, ats_config: employer.ats_config },
+//
+// ats_dropped marks a primary feed the refresh no longer reads (2026-12-27: 152
+// Workday tenants on clusters that refuse GitHub's runners had not been read
+// once since 2026-11-15). The wiring stays in the registry, so the scout and
+// ATS discovery still treat the employer as wired and do not rewire it, and
+// deleting ats_dropped brings the feed back.
+function liveFeeds(employer) {
+  return [
+    ...(employer.ats_dropped ? [] : [{ ats_provider: employer.ats_provider, ats_token: employer.ats_token, ats_config: employer.ats_config }]),
     ...(employer.secondary_ats_feeds || [])
   ].filter((feed) => feed.ats_provider);
+}
+
+async function fetchEmployerJobs(employer, fetchers = ATS_FETCHERS) {
+  const descriptors = liveFeeds(employer);
 
   if (descriptors.length === 0) {
+    // A dropped feed is a decision, not an outage: the employer counts as read
+    // with no jobs and no feeds, so its old postings close and no feed-health
+    // alarm counts it.
+    if (employer.ats_dropped) {
+      return { jobs: [], skipped: false, error: null, prefilteredCount: 0, prefilterSurvivedCount: null, feeds: [] };
+    }
     return { jobs: [], skipped: true, error: null, prefilteredCount: 0, prefilterSurvivedCount: null, feeds: undefined };
   }
 
@@ -2980,7 +3000,9 @@ async function fetchEmployerJobs(employer, fetchers = ATS_FETCHERS) {
     // catch one feed of a multi-feed employer silently dying — without it,
     // fetched_jobs is a sum across feeds and can stay nonzero even if a
     // secondary feed is broken.
-    feeds: feeds.length > 1 ? feeds : undefined
+    // A dropped primary keeps the list too: without it the report would label
+    // the secondary feed's health with the dropped primary's provider.
+    feeds: feeds.length > 1 || employer.ats_dropped ? feeds : undefined
   };
 }
 
@@ -2992,10 +3014,7 @@ async function fetchEmployerJobs(employer, fetchers = ATS_FETCHERS) {
  * and is free to run in parallel.
  */
 function hostLane(employer) {
-  const feeds = [
-    { ats_provider: employer.ats_provider, ats_token: employer.ats_token },
-    ...(employer.secondary_ats_feeds || [])
-  ].filter((feed) => feed.ats_provider);
+  const feeds = liveFeeds(employer);
   if (!feeds.length) return null;
   /* ADP is the exception the token-keyed lane gets wrong: every tenant is a
    * "cid" on ONE host, so keying on the token invents 47 lanes over a single
@@ -3004,8 +3023,8 @@ function hostLane(employer) {
   if (feeds[0].ats_provider === 'adp') return `adp:${ADP_HOST}`;
   /* Workday tenants have their own host names, but Workday throttles per
    * cluster (wd1, wd5, ...), so a cluster is read one tenant at a time. */
-  if (feeds[0].ats_provider === 'workday' && employer.ats_config?.host) {
-    return `workday:${workdayCluster(employer.ats_config.host)}`;
+  if (feeds[0].ats_provider === 'workday' && feeds[0].ats_config?.host) {
+    return `workday:${workdayCluster(feeds[0].ats_config.host)}`;
   }
   // The primary feed decides the lane; a secondary feed on a busy host is rare
   // enough that serializing on the primary is the right trade.
@@ -3013,7 +3032,7 @@ function hostLane(employer) {
 }
 
 function providerLane(employer) {
-  return employer.ats_provider || null;
+  return liveFeeds(employer)[0]?.ats_provider || null;
 }
 
 /**
@@ -3209,7 +3228,8 @@ async function runRefresh() {
     // This provider is already known to be answering the same way for everyone.
     // Reporting it as an error (not "skipped") is what makes applyJobLifecycle
     // carry the employer's existing jobs forward instead of tombstoning them.
-    const openSignature = breaker.openSignature(employer.ats_provider);
+    const provider = providerLane(employer);
+    const openSignature = breaker.openSignature(provider);
     if (openSignature) {
       completed.count += 1;
       return {
@@ -3217,14 +3237,14 @@ async function runRefresh() {
         enriched: [],
         result: {
           jobs: [], skipped: false, prefilteredCount: 0, prefilterSurvivedCount: 0,
-          error: `${employer.ats_provider} circuit open (${openSignature} from multiple tenants)`
+          error: `${provider} circuit open (${openSignature} from multiple tenants)`
             + ' — not queried; previous jobs carried forward'
         }
       };
     }
-    await pace(employer.ats_provider);
+    await pace(provider);
     const result = await fetchEmployerJobs(employer);
-    if (result.error) breaker.record(employer.ats_provider, employer.id, result.error);
+    if (result.error) breaker.record(provider, employer.id, result.error);
     let enriched = result.jobs
       .filter((job) => job.url && job.description_text)
       .map((job) => enrichJob(job, employer, previousById, dolSignals[employer.id]));
@@ -3244,7 +3264,7 @@ async function runRefresh() {
 
   // Workday is read in its own slow pass (see WORKDAY_REQUEST_GAP_MS), alongside
   // the other providers so its pauses never hold their workers.
-  const isWorkday = (employer) => employer.ats_provider === 'workday';
+  const isWorkday = (employer) => providerLane(employer) === 'workday';
   const workdayEmployers = workdayReadOrder(employers.filter(isWorkday), previousReport);
   const workdayGate = createWorkdayGate({ deadline: Date.now() + WORKDAY_BUDGET_MINUTES * 60 * 1000 });
   workdayRun = { gate: workdayGate, known: workdayKnownPostings(previousJobs) };
@@ -3287,6 +3307,7 @@ async function runRefresh() {
       name: employer.name,
       ats_provider: employer.ats_provider,
       ats_token: employer.ats_token,
+      ...(employer.ats_dropped ? { ats_dropped: true } : {}),
       fetched_jobs: enriched.length,
       prefiltered_count: result.prefilteredCount,
       prefilter_survived_count: result.prefilterSurvivedCount,
@@ -3439,7 +3460,8 @@ async function runRefresh() {
   const report = {
     refreshed_at: now,
     employer_count: employers.length,
-    ats_enabled_employer_count: employers.filter((employer) => employer.ats_provider).length,
+    ats_enabled_employer_count: employers.filter((employer) => liveFeeds(employer).length).length,
+    ats_dropped_employer_count: employers.filter((employer) => employer.ats_dropped).length,
     job_count: allJobs.length,
     active_job_count: allJobs.length - closedJobs.length,
     closed_job_count: closedJobs.length,
@@ -3655,6 +3677,7 @@ if (require.main === module) {
 }
 
 module.exports = {
+  liveFeeds,
   parseSitemapUrls,
   extractJsonLdJobPosting,
   isChallengeResponse,
