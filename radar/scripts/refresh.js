@@ -2578,6 +2578,23 @@ function extractCsodToken(html) {
   return context.token;
 }
 
+/* When Cornerstone itself is failing, a career site that worked hours earlier
+ * redirects (302 to /ui/error, then error.aspx) to a generic "An error occurred
+ * while processing your request" page with HTTP 200, so the shell carries no
+ * csod.context. Measured 2026-12-27 08:20 to 15:03 UTC: 12 to 15 of 29 school
+ * sites at once (arizona, sanjac, rosehulman, parkland...), all fine again by
+ * 22:10 UTC. Saying so, instead of "the site id is probably wrong", lets the
+ * provider breaker see one vendor failure across tenants (signature error-page). */
+const CSOD_ERROR_MARKER = 'Cornerstone error page';
+function csodErrorPage(finalUrl, html) {
+  const path = (() => { try { return new URL(finalUrl).pathname; } catch { return ''; } })();
+  if (/^\/(error\.aspx|ui\/error)\b/i.test(path)
+    || /An error occurred while processing your request/i.test(html || '')) {
+    return `csod career site redirected to the ${CSOD_ERROR_MARKER} (${path || 'error text'}): Cornerstone is failing, not the site id`;
+  }
+  return null;
+}
+
 // Returns the bearer token plus the cookie header the same page handed out.
 // Uses fetch directly rather than fetchText because the Set-Cookie headers are
 // as load-bearing as the body here.
@@ -2597,6 +2614,8 @@ async function csodBootstrap(employer) {
       throw error;
     }
     const html = await response.text();
+    const vendorError = csodErrorPage(response.url, html);
+    if (vendorError) throw new Error(vendorError);
     const cookie = (response.headers.getSetCookie?.() || [])
       .map((entry) => entry.split(';')[0])
       .filter(Boolean)
@@ -3132,8 +3151,9 @@ function createProviderPacer(delayMs = EMPLOYER_DELAY_MS, overrides = PROVIDER_D
  * provider has gone down rather than one tenant.
  *
  * Only failures a vendor produces IDENTICALLY across unrelated tenants count:
- * a challenge page served as a 200, the same HTTP status everywhere, or the
- * vendor's DNS answering that its tenants' names have no address (ENOTFOUND).
+ * a challenge page served as a 200, the same HTTP status everywhere, the
+ * vendor's own error page (Cornerstone, see csodErrorPage), or the vendor's
+ * DNS answering that its tenants' names have no address (ENOTFOUND).
  * Other network errors and timeouts deliberately return null: a wedged CI
  * runner shows up as timeouts or EAI_AGAIN on everything, and mistaking that
  * for a vendor outage would stop the refresh from even trying. ENOTFOUND is a
@@ -3144,6 +3164,7 @@ function createProviderPacer(delayMs = EMPLOYER_DELAY_MS, overrides = PROVIDER_D
 function breakerSignature(errorText) {
   const text = String(errorText || '');
   if (/non-JSON response/.test(text)) return 'non-json';
+  if (text.includes(CSOD_ERROR_MARKER)) return 'error-page';
   const status = /HTTP (\d{3})/.exec(text);
   if (status) return `http:${status[1]}`;
   return /\bENOTFOUND\b/.test(text) ? 'dns:ENOTFOUND' : null;
@@ -3613,7 +3634,7 @@ async function runRefresh() {
 
 function criticalRefreshProblems(report, { maxErrored = 10 } = {}) {
   const problems = [];
-  // A warning outage (FeedHealth.isWarningOutage: iCIMS down for everyone)
+  // A warning outage (FeedHealth.isWarningOutage: a vendor down for everyone)
   // neither counts toward the errored employers nor degrades the run as a
   // circuit; refreshWarnings reports it instead.
   const split = FeedHealth.outageSplit(report);
@@ -3691,6 +3712,7 @@ module.exports = {
   csodLocation,
   csodPostedAt,
   extractCsodToken,
+  csodErrorPage,
   csodBootstrap,
   csodAuthHeaders,
   fetchCsodJobs,

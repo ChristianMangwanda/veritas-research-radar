@@ -77,14 +77,19 @@ test('an iCIMS-wide 5xx outage warns but does not degrade the run', () => {
   assert.equal(refreshWarnings(outage).length, 1);
   assert.match(refreshWarnings(outage)[0], /icims outage \(http:504.*22 tenant/);
 
-  // Still degrading: an iCIMS 429 or challenge page, another vendor's outage,
+  // Still degrading: a 429 or challenge page (the vendor refusing the radar),
   // and enough errors elsewhere.
-  for (const circuit of [{ provider: 'icims', signature: 'http:429' }, { provider: 'icims', signature: 'non-json' }, { provider: 'oracle', signature: 'http:504' }]) {
+  for (const circuit of [{ provider: 'icims', signature: 'http:429' }, { provider: 'icims', signature: 'non-json' }, { provider: 'oracle', signature: 'http:429' }]) {
     assert(criticalRefreshProblems({ ...outage, provider_circuits: [circuit] }).some((problem) => /circuit/.test(problem)),
       `${circuit.provider} ${circuit.signature} must still degrade the run`);
   }
+  // Since 2026-12-28 any vendor's own 5xx or error page is an outage warning.
+  for (const signature of ['http:504', 'http:503', 'error-page']) {
+    assert.equal(health.isWarningOutage({ provider: 'oracle', signature }), true, `oracle ${signature}`);
+  }
   const others = Array.from({ length: 10 }, (_, i) => ({ employer_id: `o${i}`, ats_provider: 'oracle', error: 'HTTP 500' }));
-  assert(criticalRefreshProblems({ ...outage, errored_employers: 33, employers: [...employers, ...others] })
+  const healthy = Array.from({ length: 40 }, (_, i) => ({ employer_id: `h${i}`, ats_provider: 'greenhouse', error: null }));
+  assert(criticalRefreshProblems({ ...outage, errored_employers: 33, employers: [...employers, ...others, ...healthy] })
     .some((problem) => /11 employers errored/.test(problem)));
 });
 
@@ -111,4 +116,43 @@ test('a vendor-wide DNS outage warns, unless the runner lost DNS for everyone', 
   const problems = criticalRefreshProblems(runner);
   assert(problems.some((problem) => /circuit/.test(problem)), 'a runner without DNS must still degrade the run');
   assert(problems.some((problem) => /46 employers errored/.test(problem)));
+});
+
+test('a PeopleAdmin-wide 503 and a Cornerstone error page warn, unless most other vendors failed too', () => {
+  const { refreshWarnings, breakerSignature, csodErrorPage } = require('../radar/scripts/refresh.js');
+  // 2026-12-28 06:14 UTC: PeopleAdmin answered 503 for 112 schools.
+  const pa = [
+    ...Array.from({ length: 5 }, (_, i) => ({ employer_id: `p${i}`, ats_provider: 'peopleadmin', error: 'HTTP 503 Service Temporarily Unavailable' })),
+    ...Array.from({ length: 107 }, (_, i) => ({ employer_id: `q${i}`, ats_provider: 'peopleadmin', error: 'peopleadmin circuit open (http:503 from multiple tenants) — not queried; previous jobs carried forward' }))
+  ];
+  // 2026-12-27 08:20 UTC: 12 of 29 Cornerstone sites on Cornerstone's error page.
+  const message = csodErrorPage('https://arizona.csod.com/error.aspx', '<p>An error occurred while processing your request</p>');
+  assert.match(message, /Cornerstone error page/);
+  assert.equal(breakerSignature(message), 'error-page');
+  const cs = Array.from({ length: 12 }, (_, i) => ({ employer_id: `c${i}`, ats_provider: 'csod', error: message }));
+  const ok = Array.from({ length: 300 }, (_, i) => ({ employer_id: `g${i}`, ats_provider: 'greenhouse', error: null }));
+  const circuits = [{ provider: 'peopleadmin', signature: 'http:503' }, { provider: 'csod', signature: 'error-page' }];
+  const outage = { errored_employers: 124, recall_anomalies: [], supabase_sync_status: 'ok', employers: [...pa, ...cs, ...ok], provider_circuits: circuits };
+  const split = health.outageSplit(outage);
+  assert.equal(split.outageErrored, 124);
+  assert.equal(split.errored, 0);
+  assert.deepEqual(criticalRefreshProblems(outage), [], 'vendor outages alone must not fail the run');
+  assert.equal(refreshWarnings(outage).length, 2);
+
+  // The Supabase safety stop is not an outage: it still fails the run.
+  assert(criticalRefreshProblems({ ...outage, supabase_sync_status: 'failed', supabase_sync_error: 'previous-state read failed' })
+    .some((problem) => /Supabase/i.test(problem)));
+
+  // Most other vendors failing too means the runner lost its network.
+  const broken = ok.map((entry, i) => (i < 200 ? { ...entry, error: 'fetch failed: ETIMEDOUT' } : entry));
+  const runner = { ...outage, errored_employers: 324, employers: [...pa, ...cs, ...broken] };
+  assert(criticalRefreshProblems(runner).some((problem) => /circuit/.test(problem)));
+});
+
+test('csodErrorPage tells the Cornerstone error page apart from a real career site', () => {
+  const { csodErrorPage } = require('../radar/scripts/refresh.js');
+  assert.equal(csodErrorPage('https://waynetalent.csod.com/ux/ats/careersite/2/home?c=waynetalent', '<script>csod.context={"token":"x"};</script>'), null);
+  assert.match(csodErrorPage('https://sanjac.csod.com/ui/error', ''), /Cornerstone error page/);
+  assert.match(csodErrorPage('https://parkland.csod.com/ux/ats/careersite/7/home?c=parkland', 'An error occurred while processing your request'), /Cornerstone error page/);
+  assert.equal(csodErrorPage('not a url', ''), null);
 });
