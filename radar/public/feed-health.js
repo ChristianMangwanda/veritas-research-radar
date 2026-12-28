@@ -62,15 +62,12 @@
     return Math.min(60000, Math.max(0, Number.isFinite(requested) ? requested : baseMs * 2 ** attempt));
   }
 
-  /* Vendor outages that WARN instead of degrading a run (owner's call,
-   * 2026-12-19: "make iCIMS outages a warning"). When one of these providers'
-   * circuit opens on a server error (HTTP 5xx) from several unrelated tenants,
-   * the vendor itself is down: from about 2026-12-17 every *.icims.com career
-   * site, iCIMS's own included, answered 504 to everyone. The refresh already
-   * carries those tenants' jobs forward; degrading the run only stopped the
-   * healthy sources from being judged. A 429 or a challenge page (non-json) on
-   * these providers still degrades the run, and other vendors are unchanged. */
-  const OUTAGE_WARNING_PROVIDERS = ['icims'];
+  /* Vendor outages WARN instead of degrading a run. First iCIMS only (owner's
+   * call, 2026-12-19: "make iCIMS outages a warning"): from about 2026-12-17
+   * every *.icims.com career site answered 504 to everyone. The refresh already
+   * carries an outage's tenants' jobs forward; degrading the run only stopped
+   * the healthy sources from being judged. Since 2026-12-28 any vendor counts
+   * (isWarningOutage below). */
 
   /* A vendor's DNS saying its tenants' names have no address is the vendor
    * down, whichever vendor it is (owner's call, 2026-12-26: "I don't want it
@@ -82,10 +79,19 @@
     return String((circuit && circuit.signature) || '') === 'dns:ENOTFOUND';
   }
 
+  /* Any vendor's own server failing the same way for several unrelated tenants
+   * is that vendor down, not the radar (owner's call, 2026-12-28: "make a
+   * site-wide outage at any job site a warning"). On 2026-12-27 Cornerstone sent
+   * 12 to 15 of its 29 school sites to its error page for about 14 hours
+   * (signature error-page, see csodErrorPage in refresh.js), and on 2026-12-28
+   * PeopleAdmin answered 503 for 112 schools. Both failed whole runs, and a
+   * failed run skips judging the healthy sources. A 429 or a challenge page
+   * (non-json) is a vendor refusing the radar, not a vendor down, so those still
+   * degrade the run, as do outages while most other vendors failed too. */
   function isWarningOutage(circuit) {
     if (isDnsOutage(circuit)) return true;
-    return OUTAGE_WARNING_PROVIDERS.includes(circuit && circuit.provider)
-      && /^http:5\d\d$/.test(String((circuit && circuit.signature) || ''));
+    const signature = String((circuit && circuit.signature) || '');
+    return /^http:5\d\d$/.test(signature) || signature === 'error-page';
   }
 
   // A report's open circuits and errored-employer count, split into what
@@ -94,16 +100,20 @@
     const circuits = Array.isArray(report && report.provider_circuits) ? report.provider_circuits : [];
     const employers = (report && report.employers) || [];
     let warnings = circuits.filter(isWarningOutage);
-    /* A DNS outage is only believable while the other vendors answered. If
-     * most of them failed too, the runner lost its DNS, and that degrades the
-     * run like any other broken refresh. */
-    const dnsProviders = new Set(warnings.filter(isDnsOutage).map((circuit) => circuit.provider));
-    if (dnsProviders.size) {
-      const others = employers.filter((entry) => !dnsProviders.has(entry.ats_provider) && !entry.skipped);
+    /* A vendor outage is only believable while the other vendors answered. If
+     * most of them failed too, the runner lost its network (or its DNS), and
+     * that degrades the run like any other broken refresh. */
+    const outageCandidates = new Set(warnings.map((circuit) => circuit.provider));
+    if (outageCandidates.size) {
+      const others = employers.filter((entry) => !outageCandidates.has(entry.ats_provider) && !entry.skipped);
       const healthy = others.filter((entry) => !entry.error).length;
-      if (!others.length || healthy * 2 < others.length) {
-        warnings = warnings.filter((circuit) => !isDnsOutage(circuit));
-      }
+      const mostFailed = healthy * 2 < others.length;
+      // A server error or error page is the vendor's own answer, so it takes a
+      // real sample of failures elsewhere (10+) to blame the runner; a DNS
+      // answer needs other vendors seen answering at all.
+      warnings = warnings.filter((circuit) => (isDnsOutage(circuit)
+        ? others.length > 0 && !mostFailed
+        : !(others.length >= 10 && mostFailed)));
     }
     const outageProviders = new Set(warnings.map((circuit) => circuit.provider));
     const outageErrored = employers
@@ -117,5 +127,5 @@
     };
   }
 
-  return { FAILURE_THRESHOLD, updateFeedHealth, failures, persistentFailures, forJob, retryDelay, OUTAGE_WARNING_PROVIDERS, isDnsOutage, isWarningOutage, outageSplit };
+  return { FAILURE_THRESHOLD, updateFeedHealth, failures, persistentFailures, forJob, retryDelay, isDnsOutage, isWarningOutage, outageSplit };
 }));
